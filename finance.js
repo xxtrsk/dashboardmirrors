@@ -85,17 +85,17 @@ export const CONTRACTOR_SCHEDULE = [
     id: 'crm_monster',
     name: 'OnlyMonster CRM',
     role: 'Единственный софт агентства (учет смен, чаттеров, фанов)',
-    terms: '220 USDT / месяц (единственный софт агентства). Оплата 2-го числа',
+    terms: 'Разовая оплата 1 раз в месяц (единственный софт агентства). Оплата 2-го числа',
     dueDateStr: '2 число каждого месяца',
-    defaultAmount: 220,
+    defaultAmount: 170,
     installments: 1,
-    installmentAmount: 220,
+    installmentAmount: 170,
     keywords: ['монстр', 'onlymonster', 'crm'],
     model: 'Agency Core (Общие)',
     category: 'Софт: OnlyMonster',
-    warning: '🟣 Единственная подписка агентства ($220). Оплачивать 2-го числа каждого месяца.',
+    warning: '🟣 Единственная подписка агентства. Оплачивается одним платежом 2-го числа каждого месяца.',
     urgencyColor: 'var(--accent-purple)',
-    urgencyBadge: '220$ / 2-го числа'
+    urgencyBadge: '1 платёж / 2-го числа'
   },
   {
     id: 'killerleon',
@@ -1822,19 +1822,23 @@ export function initFinanceModule() {
       });
 
       const paidSoFar = matchingTxs.reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
-      const remaining = Math.max(0, c.defaultAmount - paidSoFar);
+      const isSinglePayment = c.installments === 1;
+      const isFullyPaid = isSinglePayment ? (paidSoFar > 0) : (paidSoFar >= c.defaultAmount);
+      const remaining = isFullyPaid ? 0 : Math.max(0, c.defaultAmount - paidSoFar);
       totalContractorsRemaining += remaining;
 
-      const pct = c.defaultAmount > 0 ? Math.min(100, Math.round((paidSoFar / c.defaultAmount) * 100)) : 0;
+      const pct = isFullyPaid ? 100 : (c.defaultAmount > 0 ? Math.min(100, Math.round((paidSoFar / c.defaultAmount) * 100)) : 0);
 
       let statusBadge = '';
       let statusColor = '';
       let nextActionLabel = '';
       let suggestAmount = c.defaultAmount;
 
-      if (paidSoFar >= c.defaultAmount) {
+      if (isFullyPaid) {
         statusColor = 'var(--accent-green)';
-        statusBadge = `🟢 Оплачено 100% ($${paidSoFar} / $${c.defaultAmount})`;
+        statusBadge = isSinglePayment
+          ? `🟢 Оплачено ($${paidSoFar})`
+          : `🟢 Оплачено 100% ($${paidSoFar} / $${c.defaultAmount})`;
         nextActionLabel = '✓ Оплачено (добавить еще)';
         suggestAmount = c.installmentAmount || c.defaultAmount;
       } else if (paidSoFar > 0) {
@@ -1909,7 +1913,7 @@ export function initFinanceModule() {
             category: c.category,
             amount: amt,
             model: targetModel,
-            desc: `Выплата: ${c.name} (${amt >= c.defaultAmount ? 'Полная оплата' : 'Транш/Аванс'})`
+            desc: `Выплата: ${c.name} (${c.installments === 1 || amt >= c.defaultAmount ? 'Полная оплата' : 'Транш/Аванс'})`
           });
           renderAll();
           showToast(`✅ Выплата ${c.name} ($${amt}) внесена в расход (${targetModel})!`);
@@ -1918,73 +1922,6 @@ export function initFinanceModule() {
     });
 
     return { totalContractorsRemaining };
-  }
-
-  let userOverrodePayout = false;
-
-  function renderRunwayAlert(cashBalance, totalObligations = 0, contractorsDue = 0, modelRem = 0, chatterRem = 0) {
-    const alertContainer = document.getElementById('fin-runway-alert');
-    if (!alertContainer) return;
-
-    // Спокойное нейтральное состояние при нулевой кассе
-    if (cashBalance <= 0) {
-      alertContainer.innerHTML = `
-        <div style="background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: var(--radius-sm); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <span style="font-size: 22px;">⚖️</span>
-            <div>
-              <div style="font-weight: 700; color: var(--text-main); font-size: 14px;">
-                Касса ожидает пополнения: внесите остаток на кошельке (USDT) или первый вывод OnlyFans
-              </div>
-              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
-                Запланировано обязательств по графику на месяц: <strong style="color: var(--primary); font-family: var(--font-mono);">$${contractorsDue.toLocaleString()}</strong> (Оскар, Анастасия, софт, Леон)
-              </div>
-            </div>
-          </div>
-          <div style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);">
-            Баланс кассы: <strong style="color: var(--text-main);">$0.00</strong>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    const safeCash = cashBalance - totalObligations;
-    const nextPayoutLabel = new Date().getDate() <= 15 ? '15-го числа' : '30/31-го числа';
-
-    alertContainer.innerHTML = `
-      <div style="background: ${safeCash >= 0 ? 'rgba(52, 211, 153, 0.08)' : 'rgba(239, 68, 68, 0.12)'}; border: 1px solid ${safeCash >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)'}; border-radius: var(--radius-sm); padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <span style="font-size: 26px;">${safeCash >= 0 ? '🟢' : '🚨'}</span>
-            <div>
-              <div style="font-weight: 800; color: ${safeCash >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)'}; font-size: 15px;">
-                ${safeCash >= 0 ? 'Безопасный Runway: Касса полностью покрывает все зарплаты и обязательства' : 'Внимание: Риск кассового разрыва перед ближайшими выплатами!'}
-              </div>
-              <div style="font-size: 12px; color: var(--text-muted); margin-top: 3px;">
-                В кошельке (USDT): <strong style="color: var(--text-main); font-family: var(--font-mono);">$${cashBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> | 
-                Все обязательства: <strong style="color: #fbbf24; font-family: var(--font-mono);">$${totalObligations.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> 
-                (Модели: $${Math.round(modelRem).toLocaleString('en-US')}, Чаттеры: $${Math.round(chatterRem).toLocaleString('en-US')}, Подрядчики: $${Math.round(contractorsDue).toLocaleString('en-US')})
-              </div>
-            </div>
-          </div>
-          <div style="text-align: right;">
-            <div style="font-family: var(--font-mono); font-weight: 800; font-size: 18px; color: ${safeCash >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)'};">
-              Свободная касса: ${safeCash >= 0 ? '+' : '-'}$${Math.abs(safeCash).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </div>
-            <div style="font-size: 11px; color: var(--text-muted);">
-              ${safeCash >= 0 ? 'Чистые дивиденды овнера без риска разрыва' : 'Не выводить дивиденды до закрытия выплат!'}
-            </div>
-          </div>
-        </div>
-
-        <!-- Cash Flow Bar -->
-        <div style="background: rgba(0, 0, 0, 0.25); border-radius: 6px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); flex-wrap: wrap; gap: 8px;">
-          <span>📈 <strong>Cash Flow:</strong> График выплат команде (15 и 31 числа)</span>
-          <span>📅 Ближайшая выплата: ${nextPayoutLabel}</span>
-        </div>
-      </div>
-    `;
   }
 
   // === НОВЫЕ БЛОКИ ДЛЯ ОВНЕРА: СВЕРКИ И АНАЛИТИКА ТРАТ ===
@@ -2695,9 +2632,6 @@ export function initFinanceModule() {
     renderCashReconciliation(cashReconciliation);
     renderModelEarningsReconciliation(modelReconciliation, manager.selectedPeriod);
     renderDetailedExpenses(detailedExpenses);
-
-    // Показ индикатора кассового разрыва и безопасного Runway
-    renderRunwayAlert(cashBalance, totalObligations, contractorsRem, modelRem, chatterRem);
   }
 
   // Initial Run
