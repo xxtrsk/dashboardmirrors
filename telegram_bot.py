@@ -800,13 +800,13 @@ def send_balance_report(chat_id):
             elif "чаттер" in cat or "оператор" in cat:
                 chatters_paid += amt
 
-    # Начисления Моделям (25% OF, 30% Fansly) и Чаттерам (20% Net)
+    # Начисления Моделям (25% OF, 35% Fansly) и Чаттерам (20% Net)
     models_due = 0.0
     for t in txs:
         if t.get("type") == "Доход":
             amt = float(t.get("amount", 0))
             is_fansly = "fansly" in str(t.get("model", "")).lower() or "fansly" in str(t.get("desc", "")).lower()
-            models_due += amt * (0.30 if is_fansly else 0.25)
+            models_due += amt * (0.35 if is_fansly else 0.25)
 
     chatters_due = income * 0.20
     models_rem = max(0.0, models_due - models_paid)

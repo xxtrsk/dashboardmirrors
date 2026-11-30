@@ -450,7 +450,7 @@ class FinanceManager {
       if (t.type === 'Доход') {
         income += amt;
         const isFansly = (t.model || '').toLowerCase().includes('fansly') || (t.desc || '').toLowerCase().includes('fansly');
-        modelsAccrued += amt * (isFansly ? 0.30 : 0.25);
+        modelsAccrued += amt * (isFansly ? 0.35 : 0.25);
       } else if (t.type === 'Расход') {
         cashExpenses += amt;
         const cat = (t.category || '').toLowerCase();
@@ -469,7 +469,7 @@ class FinanceManager {
       }
     });
 
-    // P&L Accrual (Экономическая прибыль): себестоимость команды (25% OF / 30% Fansly модель + 20% чаттеры)
+    // P&L Accrual (Экономическая прибыль): себестоимость команды (25% OF / 35% Fansly модель + 20% чаттеры)
     // зафиксирована сразу, чтобы фактические выплаты на 31-е и 15-е число НЕ задваивали расход!
     const chattersAccrued = income * 0.20;
     const economicOpex = modelsAccrued + chattersAccrued + trafficExpense + withdrawalFees + otherOpex;
@@ -524,7 +524,7 @@ class FinanceManager {
       }
     });
 
-    // Расчет начислений: для Eva Pinky (Fansly) отдельный процент модели (30%), для остальных 25%
+    // Расчет начислений: для Eva Pinky (Fansly) отдельный процент модели (35%), для остальных 25%
     let p1ModelsDue = 0;
     let p2ModelsDue = 0;
     txList.forEach(t => {
@@ -532,7 +532,7 @@ class FinanceManager {
         const amt = Number(t.amount) || 0;
         const day = parseInt((t.date || '').split('-')[2], 10) || 1;
         const isFansly = (t.model || '').toLowerCase().includes('fansly') || (t.desc || '').toLowerCase().includes('fansly');
-        const modelPct = isFansly ? 0.30 : 0.25;
+        const modelPct = isFansly ? 0.35 : 0.25;
         if (day <= 15) {
           p1ModelsDue += amt * modelPct;
         } else {
@@ -876,9 +876,9 @@ class FinanceManager {
 
     const modelAuditList = modelRec.models.map(m => {
       const earned = m.totalEarned;
-      // Для Eva Pinky (Fansly) отдельный процент модели (30%), для OnlyFans - 25%
+      // Для Eva Pinky (Fansly) отдельный процент модели (35%), для OnlyFans - 25%
       const isFansly = m.name.toLowerCase().includes('fansly') || m.name.toLowerCase().includes('eva pinky');
-      const modelPct = isFansly ? 0.30 : 0.25;
+      const modelPct = isFansly ? 0.35 : 0.25;
       const chatterPct = 0.20;
       const modelPlan = earned * modelPct;
       const chatterPlan = earned * chatterPct;
@@ -1514,7 +1514,7 @@ export function initFinanceModule() {
             totalAgencyOverhead += amt;
           }
         } else if (cat.includes('модел') || cat.includes('чаттер') || cat.includes('оператор') || cat.includes('тимлид')) {
-          // Выплаты модели и чаттерам: факт выплат фиксируется в кассе, а в Unit-экономике их плановые доли (25%/30% и 20%) начисляются от выручки ниже
+          // Выплаты модели и чаттерам: факт выплат фиксируется в кассе, а в Unit-экономике их плановые доли (25%/35% и 20%) начисляются от выручки ниже
           // Не сбрасываем в маркетинг!
         } else if (cat.includes('софт') || cat.includes('monster') || cat.includes('монстр') || cat.includes('прочие') || tModel.includes('Agency Core') || tModel.includes('Общие')) {
           totalAgencyOverhead += amt;
@@ -1526,11 +1526,11 @@ export function initFinanceModule() {
       }
     });
 
-    // Начисление долей модели и операторов от заработанного (Fansly = 30%, OF = 25%, Чаттеры = 20%)
+    // Начисление долей модели и операторов от заработанного (Fansly = 35%, OF = 25%, Чаттеры = 20%)
     matrixModels.forEach(m => {
       const s = stats[m.name];
       const isFansly = m.id === 'fansly';
-      s.costsModel = s.earned * (isFansly ? 0.30 : 0.25);
+      s.costsModel = s.earned * (isFansly ? 0.35 : 0.25);
       s.costsOperators = s.earned * 0.20;
     });
 
@@ -1621,7 +1621,7 @@ export function initFinanceModule() {
           </thead>
           <tbody>
             ${renderRow('💵 Заработано на странице', totalAgency.earned, s => s.earned, { isBold: true, color: 'var(--accent-green)' })}
-            ${renderRow('👑 Costs model (Выплата 25% / Fansly 30%)', totalAgency.costsModel, s => s.costsModel, { color: '#ec4899' })}
+            ${renderRow('👑 Costs model (Выплата 25% / Fansly 35%)', totalAgency.costsModel, s => s.costsModel, { color: '#ec4899' })}
             ${renderRow('💬 Costs operators (Чаттеры 20%)', totalAgency.costsOperators, s => s.costsOperators, { color: '#a855f7' })}
             ${renderRow('🎯 Costs marketing (Трафик)', totalAgency.costsMarketing, s => s.costsMarketing, { color: 'var(--accent-rose)' })}
             ${renderRow('💳 Costs withdraw fee (Комиссия вывода)', totalAgency.costsFees, s => s.costsFees, { color: 'var(--accent-amber)' })}
