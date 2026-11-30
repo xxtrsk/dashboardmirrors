@@ -457,7 +457,7 @@ class FinanceManager {
         const desc = (t.desc || '').toLowerCase();
         if (cat.startsWith('трафик')) {
           trafficExpense += amt;
-        } else if (cat.includes('чаттер') || cat.includes('оператор')) {
+        } else if (cat.includes('чаттер') || cat.includes('оператор') || cat.includes('тимлид')) {
           chatterExpense += amt;
         } else if (cat.includes('модел')) {
           modelPayouts += amt;
@@ -518,7 +518,7 @@ class FinanceManager {
         const cat = (t.category || '').toLowerCase();
         if (cat.includes('модел')) {
           modelsPaid += amt;
-        } else if (cat.includes('чаттер') || cat.includes('оператор')) {
+        } else if (cat.includes('чаттер') || cat.includes('оператор') || cat.includes('тимлид')) {
           chattersPaid += amt;
         }
       }
@@ -1513,7 +1513,7 @@ export function initFinanceModule() {
           } else {
             totalAgencyOverhead += amt;
           }
-        } else if (cat.includes('модел') || cat.includes('чаттер') || cat.includes('оператор')) {
+        } else if (cat.includes('модел') || cat.includes('чаттер') || cat.includes('оператор') || cat.includes('тимлид')) {
           // Выплаты модели и чаттерам: факт выплат фиксируется в кассе, а в Unit-экономике их плановые доли (25%/30% и 20%) начисляются от выручки ниже
           // Не сбрасываем в маркетинг!
         } else if (cat.includes('софт') || cat.includes('monster') || cat.includes('монстр') || cat.includes('прочие') || tModel.includes('Agency Core') || tModel.includes('Общие')) {
