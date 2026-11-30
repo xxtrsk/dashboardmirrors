@@ -25,7 +25,7 @@ export const modelPlansByMonth = {
     { id: '47892', name: 'Lolly (1lollyhere)', plan: 3750, totalBonusPool: 75, teamBonusPool: 37.5, kpiBonusPool: 37.5, teamPct: '50%', accountId: '47892' },
     { id: '30201', name: 'Eva Blush', plan: 3200, totalBonusPool: 64, teamBonusPool: 64, kpiBonusPool: 0, teamPct: '100%', accountId: '30201' },
     { id: '4967', name: 'Lila (angelkiss)', plan: 1650, totalBonusPool: 33, teamBonusPool: 33, kpiBonusPool: 0, teamPct: '100%', accountId: '4967' },
-    { id: '77304', name: 'Eva Pinky (Fansly)', plan: 2200, totalBonusPool: 40, teamBonusPool: 40, kpiBonusPool: 0, teamPct: '100%', accountId: '77304' }
+    { id: '77304', name: 'Eva Pinky (Fansly)', plan: 2000, totalBonusPool: 40, teamBonusPool: 40, kpiBonusPool: 0, teamPct: '100%', accountId: '77304' }
   ],
   '2026-10': [
     { id: '39856', name: 'Lolly (Lollysunnery)', plan: 9000, totalBonusPool: 180, teamBonusPool: 90, kpiBonusPool: 90, teamPct: '50%', accountId: '39856' },
@@ -684,9 +684,9 @@ export const initialModelWeekly = [
     accountId: '77304', 
     modelName: 'Eva Pinky (Fansly)', 
     totalRevenue: 2105.08, 
-    plan: 2200.00, 
-    goalProgressPct: 95.69, 
-    goalStatusPct: -4.31, 
+    plan: 2000.00, 
+    goalProgressPct: 105.25, 
+    goalStatusPct: 5.25, 
     runRate: 2105.08, 
     newFans: 914, 
     spenders: 50, 
