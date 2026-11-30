@@ -1,6 +1,8 @@
 // MIRRORS Financial P&L Engine & Budgeting System (Plan vs Fact)
 // Compatible with Vercel Static Hosting & Client-side XLSX export/import
-import { initialModelWeekly, initialChatterWeekly } from './data.js';
+// Финансовая вкладка работает строго от реальных транзакций кассы (без статических CRM-массивов из data.js)
+const initialModelWeekly = [];
+const initialChatterWeekly = [];
 
 const STORAGE_KEY_TX = 'mirrors_finance_transactions_v4';
 const STORAGE_KEY_BUDGET = 'mirrors_finance_budgets_v4';
@@ -896,7 +898,7 @@ class FinanceManager {
         if (t.type !== 'Расход') return false;
         const cat = (t.category || '').toLowerCase();
         const desc = (t.desc || '').toLowerCase();
-        const isChatterCat = cat.includes('чаттер') || cat.includes('зарплат');
+        const isChatterCat = cat.includes('чаттер') || cat.includes('оператор');
         if (!isChatterCat && !desc.includes('чаттер')) return false;
         if (t.model === m.name) return true;
         const low = (t.model || '').toLowerCase();
@@ -1028,10 +1030,34 @@ class FinanceManager {
       };
     }).sort((a, b) => b.totalSales - a.totalSales);
 
-    const totalModelRemainingAll = modelAuditList.reduce((sum, m) => sum + m.modelRemaining, 0);
-    const totalChatterRemainingAll = modelAuditList.reduce((sum, m) => sum + m.chatterRemaining, 0);
+    // Учитываем общие выплаты чаттерам и моделям (например, с моделью Agency Core)
+    const totalChatterPaidGlobal = txList
+      .filter(t => {
+        if (t.type !== 'Расход') return false;
+        const cat = (t.category || '').toLowerCase();
+        const desc = (t.desc || '').toLowerCase();
+        return cat.includes('чаттер') || cat.includes('оператор') || desc.includes('чаттер');
+      })
+      .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+    const totalModelPaidGlobal = txList
+      .filter(t => {
+        if (t.type !== 'Расход') return false;
+        const cat = (t.category || '').toLowerCase();
+        const desc = (t.desc || '').toLowerCase();
+        return cat.includes('модел') || desc.includes('выплата модел');
+      })
+      .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+    const unallocatedModelPaid = Math.max(0, totalModelPaidGlobal - totalModelPaidAll);
+    const rawModelRemaining = modelAuditList.reduce((sum, m) => sum + m.modelRemaining, 0);
+    totalModelPaidAll = Math.max(totalModelPaidAll, totalModelPaidGlobal);
+    const totalModelRemainingAll = Math.max(0, rawModelRemaining - unallocatedModelPaid);
+
+    totalChatterPaidAll = Math.max(totalChatterPaidAll, totalChatterPaidGlobal);
+    const totalChatterRemainingAll = Math.max(0, totalChatterPlanAll - totalChatterPaidAll);
     const modelOverpaidAmount = modelAuditList.reduce((sum, m) => sum + (m.modelDelta > 5 ? m.modelDelta : 0), 0);
-    const chatterOverpaidAmount = modelAuditList.reduce((sum, m) => sum + (m.chatterDelta > 5 ? m.chatterDelta : 0), 0);
+    const chatterOverpaidAmount = Math.max(0, totalChatterPaidAll - totalChatterPlanAll > 5 ? totalChatterPaidAll - totalChatterPlanAll : 0);
 
     return {
       period: selectedPeriod,
@@ -1059,6 +1085,9 @@ export function initFinanceModule() {
 
   // DOM Elements
   const periodSelect = document.getElementById('finance-period-select');
+  if (periodSelect && periodSelect.value) {
+    manager.selectedPeriod = periodSelect.value;
+  }
   const modelSelect = document.getElementById('finance-model-select');
   const btnExportExcel = document.getElementById('btn-finance-export-excel');
   const fileImportInput = document.getElementById('finance-file-import');
@@ -1921,6 +1950,7 @@ export function initFinanceModule() {
     }
 
     const safeCash = cashBalance - totalObligations;
+    const nextPayoutLabel = new Date().getDate() <= 15 ? '15-го числа' : '30/31-го числа';
 
     alertContainer.innerHTML = `
       <div style="background: ${safeCash >= 0 ? 'rgba(52, 211, 153, 0.08)' : 'rgba(239, 68, 68, 0.12)'}; border: 1px solid ${safeCash >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)'}; border-radius: var(--radius-sm); padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;">
@@ -1932,15 +1962,15 @@ export function initFinanceModule() {
                 ${safeCash >= 0 ? 'Безопасный Runway: Касса полностью покрывает все зарплаты и обязательства' : 'Внимание: Риск кассового разрыва перед ближайшими выплатами!'}
               </div>
               <div style="font-size: 12px; color: var(--text-muted); margin-top: 3px;">
-                В кошельке (USDT): <strong style="color: var(--text-main); font-family: var(--font-mono);">$${cashBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong> | 
-                Все обязательства: <strong style="color: #fbbf24; font-family: var(--font-mono);">$${totalObligations.toLocaleString()}</strong> 
-                (Модели: $${Math.round(modelRem).toLocaleString()}, Чаттеры: $${Math.round(chatterRem).toLocaleString()}, Подрядчики: $${Math.round(contractorsDue).toLocaleString()})
+                В кошельке (USDT): <strong style="color: var(--text-main); font-family: var(--font-mono);">$${cashBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> | 
+                Все обязательства: <strong style="color: #fbbf24; font-family: var(--font-mono);">$${totalObligations.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> 
+                (Модели: $${Math.round(modelRem).toLocaleString('en-US')}, Чаттеры: $${Math.round(chatterRem).toLocaleString('en-US')}, Подрядчики: $${Math.round(contractorsDue).toLocaleString('en-US')})
               </div>
             </div>
           </div>
           <div style="text-align: right;">
             <div style="font-family: var(--font-mono); font-weight: 800; font-size: 18px; color: ${safeCash >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)'};">
-              Свободная касса: ${safeCash >= 0 ? '+' : '-'}$${Math.abs(safeCash).toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              Свободная касса: ${safeCash >= 0 ? '+' : '-'}$${Math.abs(safeCash).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
             <div style="font-size: 11px; color: var(--text-muted);">
               ${safeCash >= 0 ? 'Чистые дивиденды овнера без риска разрыва' : 'Не выводить дивиденды до закрытия выплат!'}
@@ -1951,7 +1981,7 @@ export function initFinanceModule() {
         <!-- Cash Flow Bar -->
         <div style="background: rgba(0, 0, 0, 0.25); border-radius: 6px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); flex-wrap: wrap; gap: 8px;">
           <span>📈 <strong>Cash Flow:</strong> График выплат команде (15 и 31 числа)</span>
-          <span>📅 Ближайшая выплата: 15-го числа</span>
+          <span>📅 Ближайшая выплата: ${nextPayoutLabel}</span>
         </div>
       </div>
     `;
@@ -2121,7 +2151,7 @@ export function initFinanceModule() {
               🛡 Свободная Касса (Safe Cash)
             </div>
             <div style="font-size: 20px; font-weight: 800; font-family: var(--font-heading); color: var(--accent-amber);">
-              $${rec.safeCash.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              $${rec.safeCash.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
             <div style="font-size: 11px; color: #cbd5e1; margin-top: 4px;">
               Касса минус обязательства
