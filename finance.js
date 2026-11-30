@@ -795,17 +795,16 @@ class FinanceManager {
     };
   }
 
-  // 3. Детальный учет и группировка расходов
+  // 3. Детальный учет и группировка расходов (4 логических блока)
   calculateDetailedExpenses(txList = this.getFiltered()) {
     const expenseTxs = txList.filter(t => t.type === 'Расход');
     const totalExpenses = expenseTxs.reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
 
     const groups = {
-      traffic: { id: 'traffic', label: '🎯 Трафик & Маркетинг', amount: 0, count: 0, color: '#ec4899' },
-      soft: { id: 'soft', label: '🛠 Подрядчики & Софт', amount: 0, count: 0, color: '#38bdf8' },
-      payroll: { id: 'payroll', label: '👥 Зарплаты & Команда', amount: 0, count: 0, color: '#a855f7' },
-      fees: { id: 'fees', label: '💳 Комиссии & Вывод', amount: 0, count: 0, color: '#f59e0b' },
-      other: { id: 'other', label: '📦 Прочие расходы', amount: 0, count: 0, color: '#94a3b8' }
+      payroll: { id: 'payroll', label: '👥 Зарплаты и Выплаты', sub: 'Чаттеры, Модели, Тимлид', amount: 0, count: 0, color: '#a855f7', tint: 'rgba(168, 85, 247, 0.08)' },
+      fees: { id: 'fees', label: '💳 Комиссии и Вывод', sub: 'Paxum / P2P, переводы', amount: 0, count: 0, color: '#f59e0b', tint: 'rgba(245, 158, 11, 0.08)' },
+      traffic: { id: 'traffic', label: '🎯 Трафик и Маркетинг', sub: 'OFTV, FYP, Reddit, Twitter', amount: 0, count: 0, color: '#ec4899', tint: 'rgba(236, 72, 153, 0.08)' },
+      opex: { id: 'opex', label: '🏢 Софт и Операционка', sub: 'OnlyMonster CRM, DMCA, прочее', amount: 0, count: 0, color: '#38bdf8', tint: 'rgba(56, 189, 248, 0.08)' }
     };
 
     const detailedMap = {};
@@ -816,11 +815,14 @@ class FinanceManager {
       const catLow = cat.toLowerCase();
       const model = t.model || 'Agency Core (Общие)';
 
-      let gKey = 'other';
-      if (catLow.startsWith('трафик')) gKey = 'traffic';
-      else if (catLow.includes('софт') || catLow.includes('monster') || catLow.includes('монстр') || catLow.includes('подрядчик')) gKey = 'soft';
-      else if (catLow.startsWith('зарплаты') || catLow.includes('модел') || catLow.includes('чаттер')) gKey = 'payroll';
-      else if (catLow.includes('комисси') || catLow.includes('вывод')) gKey = 'fees';
+      let gKey = 'opex';
+      if (catLow.startsWith('зарплаты') || catLow.includes('модел') || catLow.includes('чаттер') || catLow.includes('оператор') || catLow.includes('тимлид')) {
+        gKey = 'payroll';
+      } else if (catLow.includes('комисси') || catLow.includes('вывод')) {
+        gKey = 'fees';
+      } else if (catLow.startsWith('трафик')) {
+        gKey = 'traffic';
+      }
 
       groups[gKey].amount += amt;
       groups[gKey].count += 1;
@@ -854,6 +856,7 @@ class FinanceManager {
 
     return {
       totalExpenses,
+      totalCount: expenseTxs.length,
       groups,
       detailedList
     };
@@ -2233,75 +2236,115 @@ export function initFinanceModule() {
 
   // 3. Детальная аналитика и таблица расходов
   let currentExpenseFilter = 'all';
+  let currentExpenseGroupBy = 'category';
 
   function renderDetailedExpenses(expData) {
     const badge = document.getElementById('fin-expenses-total-badge');
     const filterPillsContainer = document.getElementById('fin-expense-filter-pills');
+    const structureBar = document.getElementById('fin-expense-structure-bar');
     const kpiGrid = document.getElementById('fin-expense-kpi-grid');
     const tbody = document.getElementById('fin-tbody-detailed-expenses');
 
+    const groupOrder = ['payroll', 'fees', 'traffic', 'opex'];
+    const fmtUsd = (val) => `$${Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const escAttr = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
     if (badge) {
-      badge.textContent = `Расход: $${expData.totalExpenses.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+      badge.textContent = `Расход: ${fmtUsd(expData.totalExpenses)}`;
     }
 
-    // KPI Grid cards
-    if (kpiGrid) {
-      const gList = [
-        { key: 'traffic', ...expData.groups.traffic, icon: '🎯' },
-        { key: 'soft', ...expData.groups.soft, icon: '🛠' },
-        { key: 'payroll', ...expData.groups.payroll, icon: '👥' },
-        { key: 'fees', ...expData.groups.fees, icon: '💳' },
-        { key: 'other', ...expData.groups.other, icon: '📦' }
-      ];
+    // Переключатель вида (По группам / По анкетам) и кнопка сброса фильтра
+    if (filterPillsContainer) {
+      const resetHtml = currentExpenseFilter !== 'all'
+        ? `<button class="btn-expense-reset" style="padding: 5px 11px; font-size: 11px; font-weight: 700; border-radius: 8px; border: 1px solid rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.12); color: var(--accent-rose); cursor: pointer;">✕ Показать все</button>`
+        : '';
 
-      kpiGrid.innerHTML = gList.map(g => {
+      filterPillsContainer.innerHTML = `
+        ${resetHtml}
+        <div style="display: inline-flex; background: #283042; padding: 3px; border-radius: 8px; border: 1px solid #353e52; gap: 3px;">
+          <button class="btn-expense-groupby" data-groupby="category" style="padding: 5px 12px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; cursor: pointer; background: ${currentExpenseGroupBy === 'category' ? 'rgba(56, 189, 248, 0.22)' : 'transparent'}; color: ${currentExpenseGroupBy === 'category' ? 'var(--primary)' : 'var(--text-muted)'};">
+            📂 По группам
+          </button>
+          <button class="btn-expense-groupby" data-groupby="model" style="padding: 5px 12px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; cursor: pointer; background: ${currentExpenseGroupBy === 'model' ? 'rgba(56, 189, 248, 0.22)' : 'transparent'}; color: ${currentExpenseGroupBy === 'model' ? 'var(--primary)' : 'var(--text-muted)'};">
+            👑 По анкетам
+          </button>
+        </div>
+      `;
+
+      filterPillsContainer.querySelectorAll('.btn-expense-groupby').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentExpenseGroupBy = btn.dataset.groupby;
+          renderDetailedExpenses(expData);
+        });
+      });
+
+      const resetBtn = filterPillsContainer.querySelector('.btn-expense-reset');
+      resetBtn?.addEventListener('click', () => {
+        currentExpenseFilter = 'all';
+        renderDetailedExpenses(expData);
+      });
+    }
+
+    // 100% полоска структуры расходов
+    if (structureBar) {
+      if (expData.totalExpenses > 0) {
+        const segments = groupOrder
+          .map(k => expData.groups[k])
+          .filter(g => g && g.amount > 0)
+          .map(g => {
+            const share = (g.amount / expData.totalExpenses) * 100;
+            return `<div style="width: ${share}%; background: ${g.color}; height: 100%; transition: width 0.3s ease;" title="${escAttr(`${g.label}: ${fmtUsd(g.amount)} (${share.toFixed(1)}%)`)}"></div>`;
+          }).join('');
+        structureBar.innerHTML = `
+          <div style="height: 8px; border-radius: 6px; overflow: hidden; display: flex; gap: 2px; background: rgba(255, 255, 255, 0.05);">
+            ${segments}
+          </div>
+        `;
+      } else {
+        structureBar.innerHTML = '';
+      }
+    }
+
+    // 4 кликабельные KPI-карточки по группам
+    if (kpiGrid) {
+      const hasActiveFilter = currentExpenseFilter !== 'all';
+      kpiGrid.innerHTML = groupOrder.map(key => {
+        const g = expData.groups[key];
         const share = expData.totalExpenses > 0 ? (g.amount / expData.totalExpenses) * 100 : 0;
+        const isActive = currentExpenseFilter === g.id;
+        const opacity = (hasActiveFilter && !isActive) ? '0.55' : '1';
+        const borderStyle = isActive ? `2px solid ${g.color}` : `1px solid var(--border-color); border-left: 3px solid ${g.color}`;
+        const bgStyle = isActive ? g.tint : 'rgba(255, 255, 255, 0.02)';
+
         return `
-          <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; border-left: 3px solid ${g.color};">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-              <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">${g.label}</span>
-              <span style="font-size: 10px; font-family: var(--font-mono); color: var(--text-dim);">${g.count} оп.</span>
+          <div class="fin-expense-kpi-card" data-group="${g.id}" style="cursor: pointer; opacity: ${opacity}; background: ${bgStyle}; border: ${borderStyle}; border-radius: var(--radius-sm); padding: 13px 15px; transition: all 0.18s ease;" title="Нажмите, чтобы отфильтровать таблицу по этой группе">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 6px;">
+              <span style="font-size: 12px; font-weight: 700; color: var(--text-main);">${g.label}</span>
+              <span style="font-size: 10px; font-family: var(--font-mono); color: ${isActive ? g.color : 'var(--text-dim)'}; font-weight: ${isActive ? '700' : '500'};">
+                ${isActive ? '✓ Выбрано' : `${g.count} оп.`}
+              </span>
             </div>
-            <div style="font-size: 17px; font-weight: 800; font-family: var(--font-heading); color: var(--text-main);">
-              $${g.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            <div style="font-size: 19px; font-weight: 800; font-family: var(--font-heading); color: var(--text-main);">
+              ${fmtUsd(g.amount)}
             </div>
-            <div style="font-size: 11px; font-family: var(--font-mono); color: ${g.color}; margin-top: 3px;">
-              ${share.toFixed(1)}% от всех трат
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; gap: 8px;">
+              <span style="font-size: 11px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${g.sub}</span>
+              <span style="font-size: 11px; font-family: var(--font-mono); font-weight: 700; color: ${g.color}; white-space: nowrap;">${share.toFixed(1)}%</span>
             </div>
           </div>
         `;
       }).join('');
-    }
 
-    // Filter pills
-    if (filterPillsContainer) {
-      const pills = [
-        { id: 'all', label: `Все (${expData.detailedList.length})` },
-        { id: 'traffic', label: `🎯 Трафик ($${expData.groups.traffic.amount.toFixed(0)})` },
-        { id: 'soft', label: `🛠 Подрядчики/Софт ($${expData.groups.soft.amount.toFixed(0)})` },
-        { id: 'payroll', label: `👥 Зарплаты ($${expData.groups.payroll.amount.toFixed(0)})` },
-        { id: 'fees', label: `💳 Комиссии ($${expData.groups.fees.amount.toFixed(0)})` },
-        { id: 'other', label: `📦 Прочее ($${expData.groups.other.amount.toFixed(0)})` }
-      ];
-
-      filterPillsContainer.innerHTML = pills.map(p => {
-        const isActive = currentExpenseFilter === p.id;
-        return `
-          <button class="btn-expense-pill" data-filter="${p.id}" style="padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 8px; border: 1px solid ${isActive ? 'var(--primary)' : 'var(--border-color)'}; background: ${isActive ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255, 255, 255, 0.04)'}; color: ${isActive ? 'var(--primary)' : 'var(--text-muted)'}; cursor: pointer; transition: all 0.2s;">
-            ${p.label}
-          </button>
-        `;
-      }).join('');
-
-      filterPillsContainer.querySelectorAll('.btn-expense-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentExpenseFilter = btn.dataset.filter;
+      kpiGrid.querySelectorAll('.fin-expense-kpi-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const clicked = card.dataset.group;
+          currentExpenseFilter = (currentExpenseFilter === clicked) ? 'all' : clicked;
           renderDetailedExpenses(expData);
         });
       });
     }
 
-    // Tbody detailed items
+    // Сгруппированная таблица расходов
     if (tbody) {
       let filtered = expData.detailedList;
       if (currentExpenseFilter !== 'all') {
@@ -2309,31 +2352,125 @@ export function initFinanceModule() {
       }
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-dim); padding: 18px;">Нет расходов по выбранной категории</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-dim); padding: 20px;">Нет расходов за выбранный фильтр</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(item => {
-        const descPreview = item.descs.length > 0 ? item.descs.join('; ') : '—';
+      const formatDesc = (item) => {
+        if (item.txCount <= 1) return item.descs[0] || '—';
+        return `${item.txCount} оп. · ${item.descs[0] || '—'}`;
+      };
+
+      const renderSectionHeader = (title, sub, amount, sharePct, txCount, color, tint) => `
+        <tr style="background: ${tint}; border-top: 2px solid #353e52;">
+          <td colspan="2" style="padding: 10px 14px; font-weight: 800; font-size: 13px; color: #f8fafc;">
+            <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: ${color}; margin-right: 8px; vertical-align: middle;"></span>
+            <span>${title}</span>
+            ${sub ? `<span style="font-size: 11px; font-weight: 500; color: var(--text-muted); margin-left: 8px;">${sub}</span>` : ''}
+          </td>
+          <td style="font-family: var(--font-mono); font-weight: 800; font-size: 14px; color: ${color}; text-align: right; padding: 10px 14px;">
+            ${fmtUsd(amount)}
+          </td>
+          <td style="font-family: var(--font-mono); font-weight: 700; font-size: 12px; color: ${color}; padding: 10px 14px;">
+            ${sharePct.toFixed(1)}%
+          </td>
+          <td style="font-family: var(--font-mono); font-weight: 700; font-size: 12px; color: var(--text-muted); text-align: center;">
+            ${txCount}
+          </td>
+          <td colspan="2" style="font-size: 11px; color: var(--text-dim); text-align: right; padding-right: 14px;">
+            Подытог блока
+          </td>
+        </tr>
+      `;
+
+      const renderExpenseRow = (item, barColor) => {
+        const descShort = formatDesc(item);
+        const descFull = item.descs.length > 0 ? item.descs.join(' | ') : '—';
         return `
           <tr>
-            <td style="font-weight: 700; font-size: 13px; color: var(--text-main);">${item.category}</td>
-            <td style="font-size: 12px; color: var(--primary);">${item.model}</td>
-            <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent-rose); font-size: 14px;">$${item.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+            <td style="font-weight: 600; font-size: 13px; color: var(--text-main); padding-left: 24px; border-left: 3px solid ${barColor};">
+              ${item.category}
+            </td>
+            <td style="font-size: 12px;">
+              <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.1); color: var(--primary); font-weight: 600;">
+                ${item.model}
+              </span>
+            </td>
+            <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent-rose); font-size: 13px; text-align: right;">
+              ${fmtUsd(item.amount)}
+            </td>
             <td>
               <div style="display: flex; align-items: center; gap: 8px;">
                 <span style="font-family: var(--font-mono); font-weight: 700; font-size: 12px; min-width: 42px;">${item.sharePct.toFixed(1)}%</span>
                 <div style="flex: 1; height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 4px; overflow: hidden; min-width: 50px;">
-                  <div style="width: ${Math.min(100, item.sharePct)}%; height: 100%; background: var(--accent-rose); border-radius: 4px;"></div>
+                  <div style="width: ${Math.min(100, item.sharePct)}%; height: 100%; background: ${barColor}; border-radius: 4px;"></div>
                 </div>
               </div>
             </td>
             <td style="font-family: var(--font-mono); font-size: 12px; text-align: center;">${item.txCount}</td>
-            <td style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);">${item.latestDate}</td>
-            <td style="font-size: 11px; color: var(--text-muted); max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${descPreview}">${descPreview}</td>
+            <td style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-align: center;">${item.latestDate}</td>
+            <td style="font-size: 11px; color: var(--text-muted); max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escAttr(descFull)}">${descShort}</td>
           </tr>
         `;
-      }).join('');
+      };
+
+      let bodyHtml = '';
+
+      if (currentExpenseGroupBy === 'category') {
+        groupOrder.forEach(gKey => {
+          const items = filtered.filter(i => i.groupKey === gKey).sort((a, b) => b.amount - a.amount);
+          if (items.length === 0) return;
+          const g = expData.groups[gKey];
+          const secAmt = items.reduce((s, i) => s + i.amount, 0);
+          const secCnt = items.reduce((s, i) => s + i.txCount, 0);
+          const secShare = expData.totalExpenses > 0 ? (secAmt / expData.totalExpenses) * 100 : 0;
+
+          bodyHtml += renderSectionHeader(g.label, g.sub, secAmt, secShare, secCnt, g.color, g.tint);
+          bodyHtml += items.map(i => renderExpenseRow(i, g.color)).join('');
+        });
+      } else {
+        const byModel = {};
+        filtered.forEach(item => {
+          if (!byModel[item.model]) byModel[item.model] = { model: item.model, items: [], amount: 0, count: 0 };
+          byModel[item.model].items.push(item);
+          byModel[item.model].amount += item.amount;
+          byModel[item.model].count += item.txCount;
+        });
+
+        const modelSections = Object.values(byModel).sort((a, b) => b.amount - a.amount);
+        modelSections.forEach(sec => {
+          const secShare = expData.totalExpenses > 0 ? (sec.amount / expData.totalExpenses) * 100 : 0;
+          const sortedItems = sec.items.sort((a, b) => b.amount - a.amount);
+          bodyHtml += renderSectionHeader(`👑 ${sec.model}`, `${sortedItems.length} статей`, sec.amount, secShare, sec.count, '#38bdf8', 'rgba(56, 189, 248, 0.08)');
+          bodyHtml += sortedItems.map(i => renderExpenseRow(i, (expData.groups[i.groupKey]?.color || '#38bdf8'))).join('');
+        });
+      }
+
+      const shownTotal = filtered.reduce((s, i) => s + i.amount, 0);
+      const shownCount = filtered.reduce((s, i) => s + i.txCount, 0);
+      const shownShare = expData.totalExpenses > 0 ? (shownTotal / expData.totalExpenses) * 100 : 0;
+
+      const footerHtml = `
+        <tr style="border-top: 2px solid #475569; background: rgba(255, 255, 255, 0.04); font-weight: 800;">
+          <td colspan="2" style="color: #f8fafc; font-size: 13px; padding: 12px 14px;">
+            ИТОГО РАСХОДЫ ${currentExpenseFilter !== 'all' ? '(по фильтру)' : ''}
+          </td>
+          <td style="font-family: var(--font-mono); color: var(--accent-rose); font-size: 15px; text-align: right; padding: 12px 14px;">
+            ${fmtUsd(shownTotal)}
+          </td>
+          <td style="font-family: var(--font-mono); font-size: 13px; color: #f8fafc;">
+            ${shownShare.toFixed(1)}%
+          </td>
+          <td style="font-family: var(--font-mono); font-size: 13px; text-align: center; color: #f8fafc;">
+            ${shownCount}
+          </td>
+          <td colspan="2" style="font-size: 11px; color: var(--text-muted); text-align: right; padding-right: 14px;">
+            Всего строк в сводке: ${filtered.length}
+          </td>
+        </tr>
+      `;
+
+      tbody.innerHTML = bodyHtml + footerHtml;
     }
   }
 

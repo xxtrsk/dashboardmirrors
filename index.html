@@ -519,18 +519,21 @@
               </span>
             </div>
             <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0;">
-              Полная структура трат агентства по статьям, направлениям и анкетам с контролем сумм и долей
+              Расходы разделены по логическим блокам с подытогами — нажмите на любую карточку для фильтрации или переключите вид по анкетам
             </p>
           </div>
 
-          <!-- Quick Category Filter Pills -->
-          <div id="fin-expense-filter-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <!-- Quick View Switcher & Reset Pill -->
+          <div id="fin-expense-filter-pills" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
             <!-- Rendered dynamically -->
           </div>
         </div>
 
+        <!-- 100% Stacked Expense Structure Bar -->
+        <div id="fin-expense-structure-bar" style="margin-bottom: 16px;"></div>
+
         <!-- Quick Summary Expense KPI Cards -->
-        <div id="fin-expense-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px;">
+        <div id="fin-expense-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px;">
           <!-- Rendered dynamically -->
         </div>
 
@@ -539,13 +542,13 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Статья Расходов</th>
-                <th>Анкета / Направление</th>
-                <th style="color: var(--accent-rose);">Сумма ($)</th>
-                <th>Доля в расходах (%)</th>
-                <th>Транзакций</th>
-                <th>Последняя выплата</th>
-                <th>Детали / Назначение</th>
+                <th>Статья расходов</th>
+                <th>Анкета / Проект</th>
+                <th style="color: var(--accent-rose); text-align: right;">Сумма ($)</th>
+                <th>Доля (%)</th>
+                <th style="text-align: center;">Оп.</th>
+                <th style="text-align: center;">Дата</th>
+                <th>Комментарий</th>
               </tr>
             </thead>
             <tbody id="fin-tbody-detailed-expenses">
