@@ -4,7 +4,7 @@
 // Timur (exy sdof): $48.44 Total | PPV $0.00 | Tips $24.00 | OpenRate 0.00% | AvgPriceSold $0.00 | TRT 187.03s | Chats 125
 
 export const availableMonths = [
-  { key: '2026-11', label: 'Ноябрь 2026 (Итог 1–30 Ноя | $15.74k без PP)', isCurrent: true, totalDays: 30, daysPassed: 30 },
+  { key: '2026-11', label: 'Ноябрь 2026 (Завершен Итог $16.6k с PP)', isCurrent: true, totalDays: 30, daysPassed: 30 },
   { key: '2026-10', label: 'Октябрь 2026 (Завершен Итог $18.35k с PP)', isCurrent: false, totalDays: 31, daysPassed: 31 },
   { key: '2026-09', label: 'Сентябрь 2026 (Завершен Итог $17.6k с PP)', isCurrent: false, totalDays: 30, daysPassed: 30 },
   { key: '2026-08', label: 'Август 2026 (Завершен Итог $19.5k)', isCurrent: false, totalDays: 31, daysPassed: 31 },
@@ -614,52 +614,52 @@ export const initialChatterWeekly = [
 ];
 
 export const initialModelWeekly = [
-  // NOVEMBER 1–30 CRM FINAL REPORT (WITHOUT PAYPAL)
+  // NOVEMBER 1–30 CRM FINAL REPORT (WITH PAYPAL INCLUDED)
   { 
     monthKey: '2026-11', 
-    week: '1–30 Ноя (Итог без PP)', 
+    week: '1–30 Ноя (Итог с PP)', 
     accountId: '39856', 
     modelName: 'Lolly (Lollysunnery)', 
-    totalRevenue: 4878.55, 
+    totalRevenue: 5464.04, // 4,878.55 CRM + 585.49 Total PP ($125 + $150 + $135 + $175.49)
     plan: 6000.00, 
-    goalProgressPct: 81.31, 
-    goalStatusPct: -18.69, 
-    runRate: 4878.55, 
+    goalProgressPct: 91.07, 
+    goalStatusPct: -8.93, 
+    runRate: 5464.04, 
     newFans: 598, 
     spenders: 85, 
     newSpenders: 22,
     conversion: 3.68,
     ppvRev: 4151.35, 
-    tipsRev: 727.20, 
-    transactions: 189, 
-    apc: 2.22, 
-    apv: 25.81, 
-    arppu: 57.39 
+    tipsRev: 1312.69, // 727.20 CRM + 585.49 PP
+    transactions: 193, // 189 CRM + 4 PP
+    apc: 2.27, 
+    apv: 28.31, 
+    arppu: 64.28 
   },
   { 
     monthKey: '2026-11', 
-    week: '1–30 Ноя (Итог без PP)', 
+    week: '1–30 Ноя (Итог с PP)', 
     accountId: '47892', 
     modelName: 'Lolly (1lollyhere)', 
-    totalRevenue: 3612.64, 
+    totalRevenue: 3887.64, // 3,612.64 CRM + 275.00 PP -> ПЛАН 3,750 ЗАКРЫТ И ПЕРЕВЫПОЛНЕН!
     plan: 3750.00, 
-    goalProgressPct: 96.34, 
-    goalStatusPct: -3.66, 
-    runRate: 3612.64, 
+    goalProgressPct: 103.67, 
+    goalStatusPct: 3.67, 
+    runRate: 3887.64, 
     newFans: 714, 
     spenders: 84, 
     newSpenders: 31,
     conversion: 4.34,
     ppvRev: 2533.73, 
-    tipsRev: 936.00, 
-    transactions: 194, 
-    apc: 2.31, 
-    apv: 18.62, 
-    arppu: 43.01 
+    tipsRev: 1211.00, // 936.00 CRM + 275.00 PP
+    transactions: 195, // 194 CRM + 1 PP
+    apc: 2.32, 
+    apv: 19.94, 
+    arppu: 46.28 
   },
   { 
     monthKey: '2026-11', 
-    week: '1–30 Ноя (Итог без PP)', 
+    week: '1–30 Ноя (Итог с PP)', 
     accountId: '30201', 
     modelName: 'Eva Blush', 
     totalRevenue: 4134.10, 
@@ -680,7 +680,7 @@ export const initialModelWeekly = [
   },
   { 
     monthKey: '2026-11', 
-    week: '1–30 Ноя (Итог без PP)', 
+    week: '1–30 Ноя (Итог с PP)', 
     accountId: '77304', 
     modelName: 'Eva Pinky (Fansly)', 
     totalRevenue: 2105.08, 
@@ -701,7 +701,7 @@ export const initialModelWeekly = [
   },
   { 
     monthKey: '2026-11', 
-    week: '1–30 Ноя (Итог без PP)', 
+    week: '1–30 Ноя (Итог с PP)', 
     accountId: '4967', 
     modelName: 'Lila (angelkiss)', 
     totalRevenue: 1006.79, 

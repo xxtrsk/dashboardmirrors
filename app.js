@@ -179,7 +179,7 @@ function renderHeaderInfo() {
   const cardTitleEl = document.getElementById('dash-card-title-revenue');
   if (cardTitleEl) {
     if (state.selectedMonthKey === '2026-11') {
-      cardTitleEl.textContent = daysPassed >= 30 ? `Итоговая Выручка (1–30 Ноя без PP)` : `Общая Выручка (1–${daysPassed} Ноя)`;
+      cardTitleEl.textContent = daysPassed >= 30 ? `Итоговая Выручка (1–30 Ноя с PP)` : `Общая Выручка (1–${daysPassed} Ноя)`;
     } else if (state.selectedMonthKey === '2026-10') {
       cardTitleEl.textContent = `Итоговая Выручка (1–31 Окт)`;
     } else {
@@ -190,7 +190,7 @@ function renderHeaderInfo() {
   if (cardSubtextEl) {
     if (state.selectedMonthKey === '2026-11') {
       cardSubtextEl.innerHTML = daysPassed >= 30
-        ? `Итоговая выручка за 30 дн. Ноября по всем 5 моделям без учета PayPal <br><span style="color: var(--accent-purple); font-weight: 600;">(План $16.8k | Факт $15,737.16 — Выполнение 93.7%)</span>`
+        ? `Итоговая выручка за 30 дн. Ноября по всем 5 моделям <br><span style="color: var(--accent-purple); font-weight: 600;">(включая +$860.49 PayPal: Sunnery $585.49 + 1lolly $275.00 | План $16.8k — Выполнение 98.8%)</span>`
         : `Текущая выручка за ${daysPassed} дн. Ноября по всем 5 моделям (План $16.8k)`;
     } else if (state.selectedMonthKey === '2026-10') {
       cardSubtextEl.innerHTML = `Итоговая выручка за 31 дн. Октября по всем 5 моделям <br><span style="color: var(--accent-purple); font-weight: 600;">(включая +$1,234.24 PayPal: Sunnery $987.63 + Blush $155.00 + 1lolly $91.61)</span>`;
