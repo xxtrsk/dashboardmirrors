@@ -495,7 +495,10 @@ function downloadCSV() {
 
 // Navigation Tabs
 function setupNavigation() {
-  const tabs = document.querySelectorAll('.tab-btn');
+  const tabs = document.querySelectorAll('.tab-btn[data-tab]');
+  const toggleArchiveBtn = document.getElementById('btn-toggle-archive');
+  const archiveMenu = document.getElementById('archive-dropdown-menu');
+
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.remove('active'));
@@ -507,8 +510,39 @@ function setupNavigation() {
       if (targetContent) {
         targetContent.classList.add('active');
       }
+
+      // If clicked inside archive menu, close archive menu
+      if (archiveMenu) {
+        archiveMenu.style.display = 'none';
+      }
+
+      // If an archived tab was selected, update toggle button text
+      if (toggleArchiveBtn) {
+        if (tab.classList.contains('archive-dropdown-item')) {
+          toggleArchiveBtn.style.borderColor = 'var(--primary)';
+          toggleArchiveBtn.style.color = 'var(--text-main)';
+          toggleArchiveBtn.style.background = 'rgba(56, 189, 248, 0.1)';
+        } else {
+          toggleArchiveBtn.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+          toggleArchiveBtn.style.color = 'var(--text-muted)';
+          toggleArchiveBtn.style.background = 'rgba(255, 255, 255, 0.04)';
+        }
+      }
     });
   });
+
+  if (toggleArchiveBtn && archiveMenu) {
+    toggleArchiveBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      archiveMenu.style.display = archiveMenu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!archiveMenu.contains(e.target) && e.target !== toggleArchiveBtn) {
+        archiveMenu.style.display = 'none';
+      }
+    });
+  }
 }
 
 // Event Listeners

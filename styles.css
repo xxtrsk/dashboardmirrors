@@ -161,6 +161,16 @@ header {
   background: rgba(56, 189, 248, 0.05);
 }
 
+.archive-dropdown-item:hover {
+  background: rgba(56, 189, 248, 0.12) !important;
+  color: #fff !important;
+}
+
+#btn-toggle-archive:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--text-main) !important;
+}
+
 /* Layout & Cards */
 .main-content {
   max-width: 1600px;

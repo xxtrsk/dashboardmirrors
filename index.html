@@ -37,13 +37,33 @@
   </header>
 
   <!-- Navigation Tabs -->
-  <nav class="nav-tabs">
-    <button class="tab-btn active" data-tab="tab-main">📌 Main Dashboard</button>
-    <button class="tab-btn" data-tab="tab-finance">💰 P&L & Чистая Прибыль</button>
-    <button class="tab-btn" data-tab="tab-chatter-weekly">👤 Chatter Weekly Dynamics</button>
-    <button class="tab-btn" data-tab="tab-model-weekly">👑 Model Weekly Dynamics</button>
-    <button class="tab-btn" data-tab="tab-crm-imports">📑 CRM Imports & Config (⚙️)</button>
-    <button class="tab-btn" data-tab="tab-excel-converter">📊 Excel ➔ Text Converter</button>
+  <nav class="nav-tabs" style="display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; gap: 8px;">
+      <button class="tab-btn active" data-tab="tab-main">📌 Main Dashboard</button>
+      <button class="tab-btn" data-tab="tab-finance">💰 P&L & Чистая Прибыль</button>
+    </div>
+
+    <!-- Archived Tabs Dropdown -->
+    <div class="archive-dropdown-wrapper" style="position: relative;">
+      <button id="btn-toggle-archive" type="button" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-muted); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s ease;">
+        <span>📦 Архивные разделы (4)</span>
+        <span style="font-size: 10px; opacity: 0.7;">▼</span>
+      </button>
+      <div id="archive-dropdown-menu" style="display: none; position: absolute; right: 0; top: calc(100% + 6px); background: #1e293b; border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: 0 12px 30px rgba(0,0,0,0.6); z-index: 1000; min-width: 260px; padding: 6px; backdrop-filter: blur(12px);">
+        <button class="tab-btn archive-dropdown-item" data-tab="tab-chatter-weekly" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 14px; font-size: 13px; border-radius: var(--radius-sm); border: none; background: transparent; color: var(--text-muted); cursor: pointer;">
+          👤 Chatter Weekly Dynamics
+        </button>
+        <button class="tab-btn archive-dropdown-item" data-tab="tab-model-weekly" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 14px; font-size: 13px; border-radius: var(--radius-sm); border: none; background: transparent; color: var(--text-muted); cursor: pointer;">
+          👑 Model Weekly Dynamics
+        </button>
+        <button class="tab-btn archive-dropdown-item" data-tab="tab-crm-imports" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 14px; font-size: 13px; border-radius: var(--radius-sm); border: none; background: transparent; color: var(--text-muted); cursor: pointer;">
+          📑 CRM Imports & Config (⚙️)
+        </button>
+        <button class="tab-btn archive-dropdown-item" data-tab="tab-excel-converter" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 14px; font-size: 13px; border-radius: var(--radius-sm); border: none; background: transparent; color: var(--text-muted); cursor: pointer;">
+          📊 Excel ➔ Text Converter
+        </button>
+      </div>
+    </div>
   </nav>
 
   <!-- Main Application Container -->
