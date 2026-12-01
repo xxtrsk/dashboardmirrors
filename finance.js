@@ -41,6 +41,25 @@ export const FINANCE_MODELS = [
   'Agency Core (Общие)'
 ];
 
+export const FINANCE_PROJECTS = [
+  {
+    id: 'polina',
+    name: 'Проект Полина',
+    shortName: '👑 Полина (OF + FA)',
+    subtitle: 'Lollysunnery · Eva Blush · 1lollyhere · Eva Pinky (Fansly)',
+    color: '#a855f7',
+    modelIds: ['sunnery', 'blush', '1lolly', 'fansly']
+  },
+  {
+    id: 'lila',
+    name: 'Проект Lila (angelkiss)',
+    shortName: '🌸 Lila (OF)',
+    subtitle: 'Lila (angelkiss) — OnlyFans',
+    color: '#38bdf8',
+    modelIds: ['lila']
+  }
+];
+
 const DEFAULT_BUDGETS = {
   'Трафик и Маркетинг': 8500,
   'Зарплаты Чаттеров & Команды': 6000,
@@ -1456,9 +1475,13 @@ export function initFinanceModule() {
     });
   }
 
+  let currentUnitMatrixMode = 'models';
+
   function renderUnitEconomics(txs, selectedPeriod = manager?.selectedPeriod || 'all') {
     const tbody = document.getElementById('fin-tbody-unit-economics');
     const matrixContainer = document.getElementById('fin-matrix-container');
+    const switcherContainer = document.getElementById('fin-matrix-mode-switcher');
+    const projectCardsContainer = document.getElementById('fin-projects-pnl-cards');
 
     const matrixModels = [
       { id: 'sunnery', name: 'Lolly (Lollysunnery)', shortName: 'Lollysunnery', matchKeys: ['sunnery', 'lollysunnery', '39856'] },
@@ -1565,11 +1588,148 @@ export function initFinanceModule() {
     totalAgency.costsAllPct = totalAgency.earned > 0 ? (totalAgency.costsAll / totalAgency.earned) * 100 : 0;
     totalAgency.gmpPct = totalAgency.earned > 0 ? (totalAgency.gmp / totalAgency.earned) * 100 : 0;
 
-    // 1. РЕНДЕРИНГ СВОДНОЙ МАТРИЦЫ (Скриншот 3 - 1-в-1 как в старой таблице!)
+    // Агрегация P&L по проектам (например, Полина = OF + Fansly, Lila = OF)
+    const projectStats = {};
+    FINANCE_PROJECTS.forEach(proj => {
+      const projModels = matrixModels.filter(m => proj.modelIds.includes(m.id));
+      const p = {
+        meta: proj,
+        pageCount: projModels.length,
+        earned: 0,
+        ofEarned: 0,
+        fanslyEarned: 0,
+        costsModel: 0,
+        costsOperators: 0,
+        costsMarketing: 0,
+        costsFees: 0,
+        agencyCosts: 0,
+        costsAll: 0,
+        gmp: 0,
+        costsAllPct: 0,
+        gmpPct: 0,
+        revenueSharePct: 0
+      };
+
+      projModels.forEach(m => {
+        const ms = stats[m.name];
+        p.earned += ms.earned;
+        if (m.id === 'fansly') p.fanslyEarned += ms.earned;
+        else p.ofEarned += ms.earned;
+        p.costsModel += ms.costsModel;
+        p.costsOperators += ms.costsOperators;
+        p.costsMarketing += ms.costsMarketing;
+        p.costsFees += ms.costsFees;
+        p.agencyCosts += ms.agencyCosts;
+        p.costsAll += ms.costsAll;
+      });
+
+      p.gmp = p.earned - p.costsAll;
+      p.costsAllPct = p.earned > 0 ? (p.costsAll / p.earned) * 100 : 0;
+      p.gmpPct = p.earned > 0 ? (p.gmp / p.earned) * 100 : 0;
+      p.revenueSharePct = totalAgency.earned > 0 ? (p.earned / totalAgency.earned) * 100 : 0;
+      projectStats[proj.id] = p;
+    });
+
+    const fmtUsd = (num, digits = 2) => `$${Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+
+    // Переключатель вида матрицы: По анкетам / По проектам
+    if (switcherContainer) {
+      switcherContainer.innerHTML = `
+        <div style="display: inline-flex; background: #283042; padding: 3px; border-radius: 8px; border: 1px solid #353e52; gap: 3px;">
+          <button class="btn-unit-mode" data-mode="models" style="padding: 5px 12px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; cursor: pointer; background: ${currentUnitMatrixMode === 'models' ? 'rgba(56, 189, 248, 0.22)' : 'transparent'}; color: ${currentUnitMatrixMode === 'models' ? 'var(--primary)' : 'var(--text-muted)'};">
+            📄 По анкетам (${matrixModels.length})
+          </button>
+          <button class="btn-unit-mode" data-mode="projects" style="padding: 5px 12px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; cursor: pointer; background: ${currentUnitMatrixMode === 'projects' ? 'rgba(168, 85, 247, 0.24)' : 'transparent'}; color: ${currentUnitMatrixMode === 'projects' ? '#c084fc' : 'var(--text-muted)'};">
+            👑 По проектам (${FINANCE_PROJECTS.length})
+          </button>
+        </div>
+      `;
+
+      switcherContainer.querySelectorAll('.btn-unit-mode').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentUnitMatrixMode = btn.dataset.mode;
+          renderUnitEconomics(txs, selectedPeriod);
+        });
+      });
+    }
+
+    // Карточки P&L по моделям-проектам (OF + Fansly)
+    if (projectCardsContainer) {
+      projectCardsContainer.innerHTML = FINANCE_PROJECTS.map(proj => {
+        const p = projectStats[proj.id];
+        const marginColor = p.earned <= 0 ? 'var(--text-muted)' : (p.gmpPct >= 30 ? 'var(--accent-green)' : (p.gmpPct > 0 ? 'var(--accent-amber)' : 'var(--accent-rose)'));
+        const gmpColor = p.gmp >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)';
+        const costBarW = p.earned > 0 ? Math.min(100, Math.max(0, p.costsAllPct)) : 0;
+        const gmpBarW = p.earned > 0 ? Math.max(0, 100 - costBarW) : 0;
+        const splitSub = (p.ofEarned > 0 && p.fanslyEarned > 0)
+          ? `<div style="font-size: 10px; color: var(--text-dim); margin-top: 2px; font-family: var(--font-mono);">OF: ${fmtUsd(p.ofEarned, 0)} · FA: ${fmtUsd(p.fanslyEarned, 0)}</div>`
+          : '';
+
+        return `
+          <div style="background: rgba(255, 255, 255, 0.025); border: 1px solid #353e52; border-left: 4px solid ${proj.color}; border-radius: var(--radius-sm); padding: 15px 17px; display: flex; flex-direction: column; gap: 11px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span style="font-weight: 800; font-size: 15px; font-family: var(--font-heading); color: #f8fafc;">${proj.name}</span>
+                  <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); color: ${proj.color}; border: 1px solid ${proj.color};">
+                    ${p.pageCount} стр.
+                  </span>
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">${proj.subtitle}</div>
+              </div>
+              <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                <span style="font-size: 11px; font-family: var(--font-mono); font-weight: 700; padding: 3px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); color: ${marginColor}; border: 1px solid ${marginColor};">
+                  Маржа ${p.gmpPct.toFixed(1)}%
+                </span>
+                <span style="font-size: 11px; font-family: var(--font-mono); font-weight: 600; color: var(--text-muted); background: #283042; padding: 3px 8px; border-radius: 8px; border: 1px solid #353e52;">
+                  ${p.revenueSharePct.toFixed(1)}% выручки
+                </span>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: rgba(0, 0, 0, 0.18); padding: 10px 12px; border-radius: 8px;">
+              <div>
+                <div style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 3px;">Выручка</div>
+                <div style="font-size: 16px; font-weight: 800; font-family: var(--font-mono); color: #f8fafc;">${fmtUsd(p.earned)}</div>
+                ${splitSub}
+              </div>
+              <div>
+                <div style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 3px;">Все расходы</div>
+                <div style="font-size: 16px; font-weight: 800; font-family: var(--font-mono); color: var(--accent-rose);">-${fmtUsd(p.costsAll)}</div>
+                <div style="font-size: 10px; color: var(--text-dim); margin-top: 2px; font-family: var(--font-mono);">${p.costsAllPct.toFixed(1)}% от выручки</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 3px;">Профит (GMP)</div>
+                <div style="font-size: 17px; font-weight: 900; font-family: var(--font-mono); color: ${gmpColor};">${p.gmp >= 0 ? '+' : '-'}${fmtUsd(Math.abs(p.gmp))}</div>
+                <div style="font-size: 10px; color: ${marginColor}; margin-top: 2px; font-family: var(--font-mono); font-weight: 700;">ROI / Маржа ${p.gmpPct.toFixed(1)}%</div>
+              </div>
+            </div>
+
+            <div style="height: 6px; background: rgba(255, 255, 255, 0.06); border-radius: 4px; overflow: hidden; display: flex; gap: 2px;" title="Профит ${p.gmpPct.toFixed(1)}% / Расходы ${p.costsAllPct.toFixed(1)}%">
+              <div style="width: ${gmpBarW}%; height: 100%; background: var(--accent-green);"></div>
+              <div style="width: ${costBarW}%; height: 100%; background: var(--accent-rose);"></div>
+            </div>
+
+            <div style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); line-height: 1.4;">
+              Модель: <strong style="color: #ec4899;">${fmtUsd(p.costsModel)}</strong> ·
+              Чаттеры: <strong style="color: #a855f7;">${fmtUsd(p.costsOperators)}</strong> ·
+              Трафик: <strong style="color: var(--accent-rose);">${fmtUsd(p.costsMarketing)}</strong> ·
+              Комса: <strong style="color: var(--accent-amber);">${fmtUsd(p.costsFees)}</strong> ·
+              Опекс: <strong style="color: #cbd5e1;">${fmtUsd(p.agencyCosts)}</strong>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 1. РЕНДЕРИНГ СВОДНОЙ МАТРИЦЫ (По анкетам или по проектам)
     if (matrixContainer) {
-      const formatUsd = (num, digits = 2) => `$${Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
-      
-      const renderRow = (label, agencyVal, modelExtractor, options = {}) => {
+      const isProjectsMode = currentUnitMatrixMode === 'projects';
+      const activeCols = isProjectsMode
+        ? FINANCE_PROJECTS.map(proj => ({ label: proj.shortName, data: projectStats[proj.id] }))
+        : matrixModels.map(m => ({ label: m.shortName, data: stats[m.name] }));
+
+      const renderRow = (label, agencyVal, extractor, options = {}) => {
         const isBold = options.isBold || false;
         const isHighlight = options.isHighlight || false;
         const isGmp = options.isGmp || false;
@@ -1584,17 +1744,17 @@ export function initFinanceModule() {
               ${label}
             </td>
             <td style="background: rgba(56, 189, 248, 0.12); border-left: 2px solid var(--primary); border-right: 2px solid var(--primary); font-family: var(--font-mono); font-weight: 800; font-size: ${isGmp ? '15px' : '13px'}; text-align: right; color: ${isGmp ? (agencyVal >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)') : customColor}; padding: 11px 16px;">
-              ${isPct ? `${agencyVal.toFixed(1)}%` : formatUsd(agencyVal, isGmp ? 0 : 2)}
+              ${isPct ? `${agencyVal.toFixed(1)}%` : fmtUsd(agencyVal, isGmp ? 0 : 2)}
             </td>
-            ${matrixModels.map(m => {
-              const val = modelExtractor(stats[m.name]);
+            ${activeCols.map(col => {
+              const val = extractor(col.data);
               let cellColor = customColor;
               if (isGmp) {
                 cellColor = val >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)';
               }
               return `
                 <td style="font-family: var(--font-mono); font-weight: ${isBold ? '800' : '500'}; font-size: ${isGmp ? '14px' : '13px'}; text-align: right; color: ${cellColor}; padding: 11px 16px;">
-                  ${isPct ? (stats[m.name].earned > 0 ? `${val.toFixed(1)}%` : '—') : formatUsd(val, isGmp ? 0 : 2)}
+                  ${isPct ? (col.data.earned > 0 ? `${val.toFixed(1)}%` : '—') : fmtUsd(val, isGmp ? 0 : 2)}
                 </td>
               `;
             }).join('')}
@@ -1603,7 +1763,7 @@ export function initFinanceModule() {
       };
 
       matrixContainer.innerHTML = `
-        <table class="data-table" style="min-width: 960px; border-collapse: separate; border-spacing: 0;">
+        <table class="data-table" style="min-width: ${isProjectsMode ? '640px' : '960px'}; border-collapse: separate; border-spacing: 0;">
           <thead>
             <tr style="background: #2a3142;">
               <th style="position: sticky; left: 0; background: #2a3142; z-index: 3; min-width: 250px; font-size: 13px; font-weight: 800; color: #f8fafc; border-right: 1px solid #353e52; padding: 13px 16px;">
@@ -1612,15 +1772,15 @@ export function initFinanceModule() {
               <th style="min-width: 170px; background: rgba(56, 189, 248, 0.18); color: var(--primary); font-weight: 800; font-size: 13px; border-left: 2px solid var(--primary); border-right: 2px solid var(--primary); text-align: right; padding: 13px 16px;">
                 🏢 ВСЕ АГЕНТСТВО
               </th>
-              ${matrixModels.map(m => `
+              ${activeCols.map(col => `
                 <th style="min-width: 140px; text-align: right; font-size: 13px; color: #f8fafc; font-weight: 700; padding: 13px 16px;">
-                  ${m.shortName}
+                  ${col.label}
                 </th>
               `).join('')}
             </tr>
           </thead>
           <tbody>
-            ${renderRow('💵 Заработано на странице', totalAgency.earned, s => s.earned, { isBold: true, color: 'var(--accent-green)' })}
+            ${renderRow(isProjectsMode ? '💵 Заработано по проекту' : '💵 Заработано на странице', totalAgency.earned, s => s.earned, { isBold: true, color: 'var(--accent-green)' })}
             ${renderRow('👑 Costs model (Выплата 25% / Fansly 35%)', totalAgency.costsModel, s => s.costsModel, { color: '#ec4899' })}
             ${renderRow('💬 Costs operators (Чаттеры 20%)', totalAgency.costsOperators, s => s.costsOperators, { color: '#a855f7' })}
             ${renderRow('🎯 Costs marketing (Трафик)', totalAgency.costsMarketing, s => s.costsMarketing, { color: 'var(--accent-rose)' })}
