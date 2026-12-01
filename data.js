@@ -51,15 +51,7 @@ export const modelPlansByMonth = {
 };
 
 export const kpiSettingsByMonth = {
-  '2026-11': [
-    // Lolly (1lollyhere) - Plan $3,750 (50% Командный $37.5 + 50% Индивидуальный KPI $37.5)
-    // Влада (hinata hyuga): факт $1,446.87 / план $1,600 (добить $153.13)
-    { chatter: 'hinata hyuga', model: 'Lolly (1lollyhere)', targetOpenRate: 40, targetAvgPrice: 26, targetTRT: 180, targetPlan: 1600 },
-    // Карина (karina @sanesskio): факт $975.15 / план $1,400 (добить $424.85)
-    { chatter: 'karina @sanesskio', model: 'Lolly (1lollyhere)', targetOpenRate: 35, targetAvgPrice: 28, targetTRT: 110, targetPlan: 1400 },
-    // Игорь (Igor (Игорь)): факт $451.21 / план $750 (добить $298.79)
-    { chatter: 'Igor (Игорь)', model: 'Lolly (1lollyhere)', targetOpenRate: 38, targetAvgPrice: 23, targetTRT: 230, targetPlan: 750 }
-  ],
+  '2026-11': [],
   '2026-10': [
     // Lolly (Lollysunnery) - Plan $9,000 (посадка: karina, timur, artem)
     { chatter: 'karina @sanesskio', model: 'Lolly (Lollysunnery)', targetOpenRate: 42, targetAvgPrice: 42, targetTRT: 120, targetPlan: 3500 },
@@ -111,24 +103,6 @@ export const initialModels = modelPlansByMonth['2026-11'];
 export const initialKPISettings = kpiSettingsByMonth['2026-11'];
 
 export const initialChatterWeekly = [
-  // NOVEMBER 1–21 CHATTER ACTUALS (СВОДКА 1–21 НОЯ)
-  // Карина (@sanesskio)
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'karina @sanesskio', accountId: '39856', totalSales: 1375.44, ppvSales: 1165.44, tips: 210.00, messages: 3200, freeMedia: 110, ppvSent: 85, ppvSold: 42, chats: 240, words: 38000, trt: 105, avgPPV: 27.75, openRate: 49.4, avgPriceSent: 28.0, avgPriceSold: 27.75 },
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'karina @sanesskio', accountId: '30201', totalSales: 743.40, ppvSales: 743.40, tips: 0.00, messages: 1800, freeMedia: 65, ppvSent: 50, ppvSold: 24, chats: 130, words: 21000, trt: 110, avgPPV: 31.00, openRate: 48.0, avgPriceSent: 30.0, avgPriceSold: 31.00 },
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'karina @sanesskio', accountId: '47892', totalSales: 975.15, ppvSales: 875.15, tips: 100.00, messages: 2400, freeMedia: 80, ppvSent: 60, ppvSold: 31, chats: 170, words: 29000, trt: 108, avgPPV: 28.23, openRate: 51.7, avgPriceSent: 27.5, avgPriceSold: 28.23 },
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'karina @sanesskio', accountId: '77304', totalSales: 425.51, ppvSales: 425.51, tips: 0.00, messages: 1200, freeMedia: 45, ppvSent: 35, ppvSold: 18, chats: 90, words: 15000, trt: 115, avgPPV: 23.64, openRate: 51.4, avgPriceSent: 22.0, avgPriceSold: 23.64 },
-
-  // Влада (hinata hyuga)
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'hinata hyuga', accountId: '47892', totalSales: 1446.87, ppvSales: 1446.87, tips: 0.00, messages: 3600, freeMedia: 130, ppvSent: 95, ppvSold: 52, chats: 260, words: 42000, trt: 175, avgPPV: 27.82, openRate: 54.7, avgPriceSent: 26.5, avgPriceSold: 27.82 },
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'hinata hyuga', accountId: '4967', totalSales: 854.20, ppvSales: 854.20, tips: 0.00, messages: 2100, freeMedia: 75, ppvSent: 55, ppvSold: 38, chats: 150, words: 25000, trt: 185, avgPPV: 22.48, openRate: 69.1, avgPriceSent: 21.0, avgPriceSold: 22.48 },
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'hinata hyuga', accountId: '39856', totalSales: 40.79, ppvSales: 40.79, tips: 0.00, messages: 250, freeMedia: 10, ppvSent: 8, ppvSold: 2, chats: 30, words: 3500, trt: 190, avgPPV: 20.40, openRate: 25.0, avgPriceSent: 20.0, avgPriceSold: 20.40 },
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'hinata hyuga', accountId: '30201', totalSales: 41.69, ppvSales: 41.69, tips: 0.00, messages: 270, freeMedia: 12, ppvSent: 9, ppvSold: 2, chats: 35, words: 3800, trt: 180, avgPPV: 20.85, openRate: 22.2, avgPriceSent: 20.0, avgPriceSold: 20.85 },
-
-  // Игорь (Igor (Игорь))
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'Igor (Игорь)', accountId: '47892', totalSales: 451.21, ppvSales: 451.21, tips: 0.00, messages: 1500, freeMedia: 50, ppvSent: 40, ppvSold: 20, chats: 110, words: 18000, trt: 225, avgPPV: 22.56, openRate: 50.0, avgPriceSent: 22.0, avgPriceSold: 22.56 },
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'Igor (Игорь)', accountId: '4967', totalSales: 32.86, ppvSales: 32.86, tips: 0.00, messages: 200, freeMedia: 8, ppvSent: 6, ppvSold: 2, chats: 25, words: 2800, trt: 235, avgPPV: 16.43, openRate: 33.3, avgPriceSent: 16.0, avgPriceSold: 16.43 },
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'Igor (Игорь)', accountId: '39856', totalSales: 78.32, ppvSales: 78.32, tips: 0.00, messages: 350, freeMedia: 15, ppvSent: 12, ppvSold: 4, chats: 40, words: 4500, trt: 220, avgPPV: 19.58, openRate: 33.3, avgPriceSent: 19.0, avgPriceSold: 19.58 },
-  { monthKey: '2026-11', week: '1–21 Ноя', chatter: 'Igor (Игорь)', accountId: '30201', totalSales: 203.21, ppvSales: 203.21, tips: 0.00, messages: 800, freeMedia: 30, ppvSent: 25, ppvSold: 10, chats: 70, words: 9800, trt: 228, avgPPV: 20.32, openRate: 40.0, avgPriceSent: 20.0, avgPriceSold: 20.32 },
   // OCTOBER 2026 RECORDS (1–31 Окт - ИТОГ МЕСЯЦА С УЧЕТОМ PAYPAL)
   { 
     monthKey: '2026-10', 

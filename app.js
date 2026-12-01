@@ -290,6 +290,10 @@ function renderMainDashboard() {
   }
 
   // Chatter Performance Table
+  const chatterSection = document.getElementById('chatter-performance-section');
+  if (chatterSection) {
+    chatterSection.style.display = chatters.length > 0 ? '' : 'none';
+  }
   const chatterTableBody = document.getElementById('tbody-chatter-summary') || document.getElementById('chatter-perf-table-body');
   if (chatterTableBody) {
     chatterTableBody.innerHTML = chatters.map(c => {
@@ -331,7 +335,9 @@ function renderChatterWeeklyDynamics() {
   const select = document.getElementById('select-chatter') || document.getElementById('select-chatter-weekly');
   if (!select) return;
 
-  const uniqueChatters = Array.from(new Set(state.kpiSettings.map(k => k.chatter)));
+  const monthKpis = kpiSettingsByMonth[state.selectedMonthKey] || [];
+  const monthChatters = state.chatterWeekly.filter(w => w.monthKey === state.selectedMonthKey).map(w => w.chatter);
+  const uniqueChatters = Array.from(new Set([...monthKpis.map(k => k.chatter), ...monthChatters]));
   select.innerHTML = uniqueChatters.map(c => `
     <option value="${c}" ${c === state.selectedChatter ? 'selected' : ''}>${c}</option>
   `).join('');
