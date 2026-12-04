@@ -492,18 +492,18 @@ class FinanceManager {
       }
     });
 
-    // P&L Accrual (Экономическая прибыль): себестоимость команды (25% OF / 35% Fansly модель + 20% чаттеры)
-    // зафиксирована сразу, чтобы фактические выплаты на 31-е и 15-е число НЕ задваивали расход!
+    // Фактическая чистая прибыль (совпадает с кассой при отсутствии корректировок):
+    // учитывает реальные выплаты моделям, чаттерам/тимлиду, трафик, комиссии, опекс и ЗП CEO.
     const chattersAccrued = income * 0.20;
-    const economicOpex = modelsAccrued + chattersAccrued + trafficExpense + withdrawalFees + otherOpex;
-    const netProfit = income - economicOpex;
+    const actualOpex = modelPayouts + chatterExpense + trafficExpense + withdrawalFees + otherOpex;
+    const netProfit = income - actualOpex;
     const netMargin = income > 0 ? (netProfit / income) * 100 : 0;
     const roas = trafficExpense > 0 ? (income / trafficExpense) : 0;
     const effectiveFeePct = income > 0 ? (withdrawalFees / income) * 100 : 0;
 
     return { 
       income, 
-      expense: economicOpex, 
+      expense: actualOpex, 
       cashExpenses, 
       netProfit, 
       netMargin, 
@@ -1162,6 +1162,11 @@ export function initFinanceModule() {
     renderAll();
   });
 
+  const filterTypeSelect = document.getElementById('fin-filter-type');
+  filterTypeSelect?.addEventListener('change', () => {
+    renderTransactionsTable(manager.getFiltered());
+  });
+
   const filterCatSelect = document.getElementById('fin-filter-cat');
   filterCatSelect?.addEventListener('change', () => {
     renderTransactionsTable(manager.getFiltered());
@@ -1514,6 +1519,8 @@ export function initFinanceModule() {
 
     let totalAgencyOverhead = 0;
     let totalCeoSalary = 0;
+    let totalOperatorsPool = 0;
+    let totalModelsPool = 0;
 
     txs.forEach(t => {
       const amt = Number(t.amount) || 0;
@@ -1540,9 +1547,18 @@ export function initFinanceModule() {
         } else if (cat.includes('ceo') || cat.includes('сео') || cat.includes('управлен')) {
           // ЗП CEO учитывается отдельной строкой только на уровне всего агентства (без сплита по анкетам)
           totalCeoSalary += amt;
-        } else if (cat.includes('модел') || cat.includes('чаттер') || cat.includes('оператор') || cat.includes('тимлид')) {
-          // Выплаты модели и чаттерам: факт выплат фиксируется в кассе, а в Unit-экономике их плановые доли (25%/35% и 20%) начисляются от выручки ниже
-          // Не сбрасываем в маркетинг или комиссии!
+        } else if (cat.includes('модел')) {
+          if (target) {
+            stats[target.name].costsModel += amt;
+          } else {
+            totalModelsPool += amt;
+          }
+        } else if (cat.includes('чаттер') || cat.includes('оператор') || cat.includes('тимлид')) {
+          if (target) {
+            stats[target.name].costsOperators += amt;
+          } else {
+            totalOperatorsPool += amt;
+          }
         } else if (cat.includes('комисси') || cat.includes('вывод') || desc.includes('комисси') || desc.includes('вывод') || desc.includes('paxum') || desc.includes('p2p') || desc.includes('обнал')) {
           if (target) {
             stats[target.name].costsFees += amt;
@@ -1559,12 +1575,13 @@ export function initFinanceModule() {
       }
     });
 
-    // Начисление долей модели и операторов от заработанного (Fansly = 35%, OF = 25%, Чаттеры = 20%)
+    // Распределение общих фактических выплат чаттерам/тимлиду (и неразнесенных выплат моделям) пропорционально выручке анкет
+    const totalEarnedAll = matrixModels.reduce((sum, m) => sum + stats[m.name].earned, 0);
     matrixModels.forEach(m => {
       const s = stats[m.name];
-      const isFansly = m.id === 'fansly';
-      s.costsModel = s.earned * (isFansly ? 0.35 : 0.25);
-      s.costsOperators = s.earned * 0.20;
+      const revShare = totalEarnedAll > 0 ? (s.earned / totalEarnedAll) : (1 / matrixModels.length);
+      if (totalOperatorsPool > 0) s.costsOperators += totalOperatorsPool * revShare;
+      if (totalModelsPool > 0) s.costsModel += totalModelsPool * revShare;
     });
 
     // Сплит общих расходов агентства (Agency costs USDT) поровну на все активные анкеты (принцип из таблицы)
@@ -1795,8 +1812,8 @@ export function initFinanceModule() {
           </thead>
           <tbody>
             ${renderRow(isProjectsMode ? '💵 Заработано по проекту' : '💵 Заработано на странице', totalAgency.earned, s => s.earned, { isBold: true, color: 'var(--accent-green)' })}
-            ${renderRow('👑 Costs model (Выплата 25% / Fansly 35%)', totalAgency.costsModel, s => s.costsModel, { color: '#ec4899' })}
-            ${renderRow('💬 Costs operators (Чаттеры 20%)', totalAgency.costsOperators, s => s.costsOperators, { color: '#a855f7' })}
+            ${renderRow('👑 Costs model (Выплаты моделям, факт)', totalAgency.costsModel, s => s.costsModel, { color: '#ec4899' })}
+            ${renderRow('💬 Costs operators (Чаттеры и тимлид, факт)', totalAgency.costsOperators, s => s.costsOperators, { color: '#a855f7' })}
             ${renderRow('🎯 Costs marketing (Трафик)', totalAgency.costsMarketing, s => s.costsMarketing, { color: 'var(--accent-rose)' })}
             ${renderRow('💳 Costs withdraw fee (Комиссия вывода)', totalAgency.costsFees, s => s.costsFees, { color: 'var(--accent-amber)' })}
             ${renderRow('🏢 Agency costs USDT (Опекс/софт сплит)', totalAgency.agencyCosts, s => s.agencyCosts, { color: 'var(--text-muted)' })}
@@ -1816,20 +1833,25 @@ export function initFinanceModule() {
   function renderTransactionsTable(txs) {
     const tbody = document.getElementById('fin-tbody-transactions');
     const countBadge = document.getElementById('fin-tx-count-badge');
+    const filterTypeSelect = document.getElementById('fin-filter-type');
     const filterCatSelect = document.getElementById('fin-filter-cat');
+    const selectedTypeFilter = filterTypeSelect ? filterTypeSelect.value : 'all';
     if (filterCatSelect) {
       selectedCategoryFilter = filterCatSelect.value;
     }
 
     let filteredTxs = txs;
+    if (selectedTypeFilter && selectedTypeFilter !== 'all') {
+      filteredTxs = filteredTxs.filter(t => t.type === selectedTypeFilter);
+    }
     if (selectedCategoryFilter === 'paypal') {
-      filteredTxs = txs.filter(t => {
+      filteredTxs = filteredTxs.filter(t => {
         const c = (t.category || '').toLowerCase();
         const d = (t.desc || '').toLowerCase();
         return c.includes('paypal') || d.includes('paypal') || d.includes('пейпал') || d.includes('пайпал');
       });
     } else if (selectedCategoryFilter !== 'all') {
-      filteredTxs = txs.filter(t => (t.category || '').toLowerCase().includes(selectedCategoryFilter.toLowerCase()));
+      filteredTxs = filteredTxs.filter(t => (t.category || '').toLowerCase().includes(selectedCategoryFilter.toLowerCase()));
     }
 
     if (countBadge) countBadge.textContent = `${filteredTxs.length} записей`;

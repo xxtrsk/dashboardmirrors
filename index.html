@@ -632,6 +632,11 @@
             <span id="fin-tx-count-badge" style="font-size: 12px; font-family: var(--font-mono); background: rgba(56, 189, 248, 0.15); color: var(--primary); padding: 4px 10px; border-radius: 12px; font-weight: 700; border: 1px solid rgba(56, 189, 248, 0.3);">
               0 записей
             </span>
+            <select id="fin-filter-type" class="custom-select" style="font-size: 12px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border-color); color: var(--text-main); background: #283042;">
+              <option value="all">Все операции</option>
+              <option value="Доход">📈 Только доходы</option>
+              <option value="Расход">📉 Только расходы</option>
+            </select>
             <select id="fin-filter-cat" class="custom-select" style="font-size: 12px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border-color); color: var(--text-main); background: #283042;">
               <option value="all">Все категории</option>
               <option value="paypal">🅿️ Только PayPal</option>
