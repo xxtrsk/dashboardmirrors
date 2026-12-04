@@ -23,7 +23,7 @@ export const FINANCE_EXPENSE_CATS = [
   'Трафик: OFTV',
   'Трафик: FYP (Fansly)',
   'Трафик: Reddit',
-  'Трафик: Twitter',
+  'Трафик: SFS',
   'Выплаты: PayPal',
   'Зарплаты: Чаттеры',
   'Зарплаты: CEO',
@@ -826,7 +826,7 @@ class FinanceManager {
     const groups = {
       payroll: { id: 'payroll', label: '👥 Зарплаты и Выплаты', sub: 'Чаттеры, Модели, Тимлид', amount: 0, count: 0, color: '#a855f7', tint: 'rgba(168, 85, 247, 0.08)' },
       fees: { id: 'fees', label: '💳 Комиссии и Вывод', sub: 'Paxum / P2P, переводы', amount: 0, count: 0, color: '#f59e0b', tint: 'rgba(245, 158, 11, 0.08)' },
-      traffic: { id: 'traffic', label: '🎯 Трафик и Маркетинг', sub: 'OFTV, FYP, Reddit, Twitter', amount: 0, count: 0, color: '#ec4899', tint: 'rgba(236, 72, 153, 0.08)' },
+      traffic: { id: 'traffic', label: '🎯 Трафик и Маркетинг', sub: 'OFTV, FYP, Reddit, SFS', amount: 0, count: 0, color: '#ec4899', tint: 'rgba(236, 72, 153, 0.08)' },
       opex: { id: 'opex', label: '🏢 Софт и Операционка', sub: 'OnlyMonster CRM, DMCA, прочее', amount: 0, count: 0, color: '#38bdf8', tint: 'rgba(56, 189, 248, 0.08)' }
     };
 
