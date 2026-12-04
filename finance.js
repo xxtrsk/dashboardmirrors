@@ -26,6 +26,7 @@ export const FINANCE_EXPENSE_CATS = [
   'Трафик: Twitter',
   'Выплаты: PayPal',
   'Зарплаты: Чаттеры',
+  'Зарплаты: CEO',
   'Выплаты моделям',
   'Софт: OnlyMonster',
   'Комиссии и вывод',
@@ -1509,6 +1510,7 @@ export function initFinanceModule() {
     });
 
     let totalAgencyOverhead = 0;
+    let totalCeoSalary = 0;
 
     txs.forEach(t => {
       const amt = Number(t.amount) || 0;
@@ -1530,15 +1532,18 @@ export function initFinanceModule() {
           } else {
             totalAgencyOverhead += amt;
           }
+        } else if (cat.includes('ceo') || cat.includes('сео') || cat.includes('управлен')) {
+          // ЗП CEO учитывается отдельной строкой только на уровне всего агентства (без сплита по анкетам)
+          totalCeoSalary += amt;
+        } else if (cat.includes('модел') || cat.includes('чаттер') || cat.includes('оператор') || cat.includes('тимлид')) {
+          // Выплаты модели и чаттерам: факт выплат фиксируется в кассе, а в Unit-экономике их плановые доли (25%/35% и 20%) начисляются от выручки ниже
+          // Не сбрасываем в маркетинг или комиссии!
         } else if (cat.includes('комисси') || cat.includes('вывод') || desc.includes('комисси') || desc.includes('вывод') || desc.includes('paxum') || desc.includes('p2p') || desc.includes('обнал')) {
           if (target) {
             stats[target.name].costsFees += amt;
           } else {
             totalAgencyOverhead += amt;
           }
-        } else if (cat.includes('модел') || cat.includes('чаттер') || cat.includes('оператор') || cat.includes('тимлид')) {
-          // Выплаты модели и чаттерам: факт выплат фиксируется в кассе, а в Unit-экономике их плановые доли (25%/35% и 20%) начисляются от выручки ниже
-          // Не сбрасываем в маркетинг!
         } else if (cat.includes('софт') || cat.includes('monster') || cat.includes('монстр') || cat.includes('прочие') || tModel.includes('Agency Core') || tModel.includes('Общие')) {
           totalAgencyOverhead += amt;
         } else if (target) {
@@ -1571,7 +1576,7 @@ export function initFinanceModule() {
       s.gmpPct = s.earned > 0 ? (s.gmp / s.earned) * 100 : 0;
     });
 
-    // Итого по всему агентству (TOTAL)
+    // Итого по всему агентству (TOTAL, включая ЗП CEO без сплита по анкетам)
     const totalAgency = {
       earned: Object.values(stats).reduce((acc, s) => acc + s.earned, 0),
       costsModel: Object.values(stats).reduce((acc, s) => acc + s.costsModel, 0),
@@ -1579,7 +1584,8 @@ export function initFinanceModule() {
       costsMarketing: Object.values(stats).reduce((acc, s) => acc + s.costsMarketing, 0),
       costsFees: Object.values(stats).reduce((acc, s) => acc + s.costsFees, 0),
       agencyCosts: totalAgencyOverhead,
-      costsAll: Object.values(stats).reduce((acc, s) => acc + s.costsAll, 0),
+      ceoSalary: totalCeoSalary,
+      costsAll: Object.values(stats).reduce((acc, s) => acc + s.costsAll, 0) + totalCeoSalary,
       gmp: 0,
       costsAllPct: 0,
       gmpPct: 0
@@ -1748,6 +1754,9 @@ export function initFinanceModule() {
             </td>
             ${activeCols.map(col => {
               const val = extractor(col.data);
+              if (val === null || val === undefined) {
+                return `<td style="font-family: var(--font-mono); font-size: 13px; text-align: right; color: var(--text-dim); padding: 11px 16px;">—</td>`;
+              }
               let cellColor = customColor;
               if (isGmp) {
                 cellColor = val >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)';
@@ -1786,6 +1795,7 @@ export function initFinanceModule() {
             ${renderRow('🎯 Costs marketing (Трафик)', totalAgency.costsMarketing, s => s.costsMarketing, { color: 'var(--accent-rose)' })}
             ${renderRow('💳 Costs withdraw fee (Комиссия вывода)', totalAgency.costsFees, s => s.costsFees, { color: 'var(--accent-amber)' })}
             ${renderRow('🏢 Agency costs USDT (Опекс/софт сплит)', totalAgency.agencyCosts, s => s.agencyCosts, { color: 'var(--text-muted)' })}
+            ${renderRow('👔 CEO / Управление (без сплита)', totalAgency.ceoSalary, () => null, { color: '#38bdf8' })}
             ${renderRow('📉 Costs all $ (ИТОГО РАСХОДОВ)', totalAgency.costsAll, s => s.costsAll, { isBold: true, isHighlight: true, color: 'var(--text-main)' })}
             ${renderRow('📊 Costs all % (Доля расходов)', totalAgency.costsAllPct, s => s.costsAllPct, { isBold: true, isPct: true, color: 'var(--text-muted)' })}
             ${renderRow('🏆 GMP $ (Gross Margin Profit)', totalAgency.gmp, s => s.gmp, { isBold: true, isGmp: true })}
