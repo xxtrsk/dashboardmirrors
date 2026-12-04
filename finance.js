@@ -477,6 +477,8 @@ class FinanceManager {
         const desc = (t.desc || '').toLowerCase();
         if (cat.startsWith('трафик')) {
           trafficExpense += amt;
+        } else if (cat.includes('корректировка')) {
+          // Сверка кассы с реальным остатком кошельков — не влияет на P&L
         } else if (cat.includes('чаттер') || cat.includes('оператор') || cat.includes('тимлид')) {
           chatterExpense += amt;
         } else if (cat.includes('модел')) {
@@ -1532,6 +1534,8 @@ export function initFinanceModule() {
           } else {
             totalAgencyOverhead += amt;
           }
+        } else if (cat.includes('корректировка')) {
+          // Сверка кассы с реальным остатком — не входит в юнит-экономику
         } else if (cat.includes('ceo') || cat.includes('сео') || cat.includes('управлен')) {
           // ЗП CEO учитывается отдельной строкой только на уровне всего агентства (без сплита по анкетам)
           totalCeoSalary += amt;
