@@ -144,7 +144,7 @@ class FinanceManager {
     this.transactions = this.loadTransactions().filter(t => !this.isBuggyTransaction(t));
     this.saveTransactions();
     this.budgets = this.loadBudgets();
-    this.selectedPeriod = 'all'; // 'all', '2026-11', '2026-10', '2026-09'
+    this.selectedPeriod = 'all'; // 'all', '2026-12', '2026-11', '2026-10', '2026-09'
     this.selectedModel = 'all';
   }
 
@@ -2365,7 +2365,8 @@ export function initFinanceModule() {
 
     if (periodBadge) {
       let label = 'Все периоды';
-      if (selectedPeriod === '2026-11') label = 'Ноябрь 2026 (1–21 Ноя)';
+      if (selectedPeriod === '2026-12') label = 'Декабрь 2026';
+      else if (selectedPeriod === '2026-11') label = 'Ноябрь 2026 (1–30 Ноя)';
       else if (selectedPeriod === '2026-10') label = 'Октябрь 2026 (1–31 Окт)';
       else if (selectedPeriod === '2026-09') label = 'Сентябрь 2026';
       periodBadge.textContent = label;

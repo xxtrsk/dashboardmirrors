@@ -5,7 +5,7 @@ import { initFinanceModule } from './finance.js';
 // Application State
 const state = {
   months: [...availableMonths],
-  selectedMonthKey: '2026-11',
+  selectedMonthKey: '2026-12',
   config: [...initialConfig],
   models: [...initialModels],
   kpiSettings: [...initialKPISettings],
@@ -23,6 +23,7 @@ function getDaysInfo(monthKey) {
   let daysInMonth = monthObj.totalDays || 30;
   
   const monthNames = {
+    '2026-12': 'Декабря',
     '2026-11': 'Ноября',
     '2026-10': 'Октября',
     '2026-09': 'Сентября',
@@ -168,8 +169,8 @@ function renderHeaderInfo() {
   }
 
   document.getElementById('header-report-date').textContent = reportDateStr;
-  const monthShortMap = { '2026-11': 'Нояб', '2026-10': 'Окт', '2026-09': 'Сент', '2026-08': 'Авг', '2026-07': 'Июль' };
-  const monthFullMap = { '2026-11': 'Ноября', '2026-10': 'Октября', '2026-09': 'Сентября', '2026-08': 'Августа', '2026-07': 'Июля' };
+  const monthShortMap = { '2026-12': 'Дек', '2026-11': 'Нояб', '2026-10': 'Окт', '2026-09': 'Сент', '2026-08': 'Авг', '2026-07': 'Июль' };
+  const monthFullMap = { '2026-12': 'Декабря', '2026-11': 'Ноября', '2026-10': 'Октября', '2026-09': 'Сентября', '2026-08': 'Августа', '2026-07': 'Июля' };
   const monthName = monthShortMap[state.selectedMonthKey] || 'Мес';
   const fullMonthName = monthFullMap[state.selectedMonthKey] || 'Месяца';
 
@@ -188,7 +189,9 @@ function renderHeaderInfo() {
   }
   const cardSubtextEl = document.getElementById('dash-card-subtext-revenue');
   if (cardSubtextEl) {
-    if (state.selectedMonthKey === '2026-11') {
+    if (state.selectedMonthKey === '2026-12') {
+      cardSubtextEl.innerHTML = `Текущая выручка за ${daysPassed} дн. Декабря по всем 5 моделям`;
+    } else if (state.selectedMonthKey === '2026-11') {
       cardSubtextEl.innerHTML = daysPassed >= 30
         ? `Итоговая выручка за 30 дн. Ноября по всем 5 моделям <br><span style="color: var(--accent-purple); font-weight: 600;">(включая +$860.49 PayPal: Sunnery $585.49 + 1lolly $275.00 | План $16.6k | Факт $16,597.65 — Выполнение 100.0%)</span>`
         : `Текущая выручка за ${daysPassed} дн. Ноября по всем 5 моделям (План $16.6k)`;
