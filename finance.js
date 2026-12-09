@@ -2282,19 +2282,6 @@ export function initFinanceModule() {
             </div>
           </div>
 
-          <!-- 4. Свободная касса -->
-          <div style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: var(--radius-sm); padding: 14px 16px;">
-            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-amber); font-weight: 700; margin-bottom: 4px;">
-              🛡 Свободная Касса (Safe Cash)
-            </div>
-            <div style="font-size: 20px; font-weight: 800; font-family: var(--font-heading); color: var(--accent-amber);">
-              $${rec.safeCash.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </div>
-            <div style="font-size: 11px; color: #cbd5e1; margin-top: 4px;">
-              Касса минус обязательства
-            </div>
-          </div>
-
           <!-- 5. Совокупный капитал -->
           <div style="background: rgba(168, 85, 247, 0.06); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: var(--radius-sm); padding: 14px 16px;">
             <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #c084fc; font-weight: 700; margin-bottom: 4px;">
