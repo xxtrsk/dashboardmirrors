@@ -4,7 +4,7 @@
 // Timur (exy sdof): $48.44 Total | PPV $0.00 | Tips $24.00 | OpenRate 0.00% | AvgPriceSold $0.00 | TRT 187.03s | Chats 125
 
 export const availableMonths = [
-  { key: '2026-12', label: 'Декабрь 2026 (Текущий)', isCurrent: true, totalDays: 31, daysPassed: new Date().getDate() },
+  { key: '2026-12', label: 'Декабрь 2026 (1–9 Дек | План $16.55k)', isCurrent: true, totalDays: 31, daysPassed: 9 },
   { key: '2026-11', label: 'Ноябрь 2026 (Завершен Итог $16.6k с PP)', isCurrent: false, totalDays: 30, daysPassed: 30 },
   { key: '2026-10', label: 'Октябрь 2026 (Завершен Итог $18.35k с PP)', isCurrent: false, totalDays: 31, daysPassed: 31 },
   { key: '2026-09', label: 'Сентябрь 2026 (Завершен Итог $17.6k с PP)', isCurrent: false, totalDays: 30, daysPassed: 30 },
@@ -23,10 +23,10 @@ export const initialConfig = [
 export const modelPlansByMonth = {
   '2026-12': [
     { id: '39856', name: 'Lolly (Lollysunnery)', plan: 6000, totalBonusPool: 120, teamBonusPool: 120, kpiBonusPool: 0, teamPct: '100%', accountId: '39856' },
-    { id: '47892', name: 'Lolly (1lollyhere)', plan: 3750, totalBonusPool: 75, teamBonusPool: 37.5, kpiBonusPool: 37.5, teamPct: '50%', accountId: '47892' },
-    { id: '30201', name: 'Eva Blush', plan: 3200, totalBonusPool: 64, teamBonusPool: 64, kpiBonusPool: 0, teamPct: '100%', accountId: '30201' },
-    { id: '4967', name: 'Lila (angelkiss)', plan: 1650, totalBonusPool: 33, teamBonusPool: 33, kpiBonusPool: 0, teamPct: '100%', accountId: '4967' },
-    { id: '77304', name: 'Eva Pinky (Fansly)', plan: 2000, totalBonusPool: 40, teamBonusPool: 40, kpiBonusPool: 0, teamPct: '100%', accountId: '77304' }
+    { id: '47892', name: 'Lolly (1lollyhere)', plan: 3250, totalBonusPool: 65, teamBonusPool: 65, kpiBonusPool: 0, teamPct: '100%', accountId: '47892' },
+    { id: '30201', name: 'Eva Blush', plan: 4800, totalBonusPool: 96, teamBonusPool: 96, kpiBonusPool: 0, teamPct: '100%', accountId: '30201' },
+    { id: '4967', name: 'Lila (angelkiss)', plan: 1000, totalBonusPool: 20, teamBonusPool: 20, kpiBonusPool: 0, teamPct: '100%', accountId: '4967' },
+    { id: '77304', name: 'Eva Pinky (Fansly)', plan: 1500, totalBonusPool: 30, teamBonusPool: 30, kpiBonusPool: 0, teamPct: '100%', accountId: '77304' }
   ],
   '2026-11': [
     { id: '39856', name: 'Lolly (Lollysunnery)', plan: 6000, totalBonusPool: 120, teamBonusPool: 120, kpiBonusPool: 0, teamPct: '100%', accountId: '39856' },
@@ -597,6 +597,112 @@ export const initialChatterWeekly = [
 ];
 
 export const initialModelWeekly = [
+  // DECEMBER 1–9 LIVE REVENUE TRACKING (CRM REPORT)
+  { 
+    monthKey: '2026-12', 
+    week: '1–9 Дек', 
+    accountId: '39856', 
+    modelName: 'Lolly (Lollysunnery)', 
+    totalRevenue: 1725.74, 
+    plan: 6000.00, 
+    goalProgressPct: 28.76, 
+    goalStatusPct: -0.27, // pace norm for 9/31 days is 29.03%
+    runRate: 5791.23, 
+    newFans: 177, 
+    spenders: 24, 
+    newSpenders: 4,
+    conversion: 2.41,
+    ppvRev: 1049.74, 
+    tipsRev: 676.00, 
+    transactions: 55, 
+    apc: 2.29, 
+    apv: 31.38, 
+    arppu: 71.91 
+  },
+  { 
+    monthKey: '2026-12', 
+    week: '1–9 Дек', 
+    accountId: '30201', 
+    modelName: 'Eva Blush', 
+    totalRevenue: 1609.09, 
+    plan: 4800.00, 
+    goalProgressPct: 33.52, 
+    goalStatusPct: 4.49, 
+    runRate: 5260.95, 
+    newFans: 187, 
+    spenders: 33, 
+    newSpenders: 6,
+    conversion: 3.23,
+    ppvRev: 1283.69, // 1183.81 + 99.88
+    tipsRev: 310.22, 
+    transactions: 63, 
+    apc: 1.91, 
+    apv: 25.54, 
+    arppu: 48.76 
+  },
+  { 
+    monthKey: '2026-12', 
+    week: '1–9 Дек', 
+    accountId: '47892', 
+    modelName: 'Lolly (1lollyhere)', 
+    totalRevenue: 539.27, 
+    plan: 3250.00, 
+    goalProgressPct: 16.59, 
+    goalStatusPct: -12.44, 
+    runRate: 1671.74, 
+    newFans: 184, 
+    spenders: 22, 
+    newSpenders: 5,
+    conversion: 2.78,
+    ppvRev: 396.90, // 359.92 + 36.98
+    tipsRev: 109.60, 
+    transactions: 58, 
+    apc: 2.64, 
+    apv: 9.30, 
+    arppu: 24.51 
+  },
+  { 
+    monthKey: '2026-12', 
+    week: '1–9 Дек', 
+    accountId: '4967', 
+    modelName: 'Lila (angelkiss)', 
+    totalRevenue: 264.96, 
+    plan: 1000.00, 
+    goalProgressPct: 26.50, 
+    goalStatusPct: -2.53, 
+    runRate: 854.17, 
+    newFans: 155, 
+    spenders: 13, 
+    newSpenders: 2,
+    conversion: 1.35,
+    ppvRev: 264.96, // 235.97 + 28.99
+    tipsRev: 0.00, 
+    transactions: 21, 
+    apc: 1.62, 
+    apv: 12.62, 
+    arppu: 20.38 
+  },
+  { 
+    monthKey: '2026-12', 
+    week: '1–9 Дек', 
+    accountId: '77304', 
+    modelName: 'Eva Pinky (Fansly)', 
+    totalRevenue: 178.34, 
+    plan: 1500.00, 
+    goalProgressPct: 11.89, 
+    goalStatusPct: -17.14, 
+    runRate: 552.87, 
+    newFans: 159, 
+    spenders: 8, 
+    newSpenders: 4,
+    conversion: 2.52,
+    ppvRev: 173.55, 
+    tipsRev: 0.00, 
+    transactions: 12, 
+    apc: 1.50, 
+    apv: 14.86, 
+    arppu: 22.29 
+  },
   // NOVEMBER 1–30 CRM FINAL REPORT (WITH PAYPAL INCLUDED)
   { 
     monthKey: '2026-11', 
