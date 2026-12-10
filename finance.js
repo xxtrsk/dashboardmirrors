@@ -2299,12 +2299,13 @@ export function initFinanceModule() {
         <!-- Formula Audit Strip -->
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #283042; border: 1px solid #353e52; border-radius: 8px; font-size: 12px; font-family: var(--font-mono); color: #cbd5e1; flex-wrap: wrap; gap: 8px;">
           <div>
-            <span>Расчетная касса: </span>
+            <span>Итог периода: </span>
             <span style="color: var(--accent-green); font-weight: 700;">+$${rec.inflow.toFixed(2)}</span>
             <span> − </span>
             <span style="color: var(--accent-rose); font-weight: 700;">$${rec.outflow.toFixed(2)}</span>
             <span> = </span>
-            <strong style="color: #f8fafc; font-weight: 800;">$${rec.expectedCashBalance.toFixed(2)}</strong>
+            <strong style="color: #f8fafc; font-weight: 800;">$${(rec.inflow - rec.outflow).toFixed(2)}</strong>
+            <span style="color: #94a3b8; margin-left: 8px;">| Общая касса: <strong style="color: #34d399;">$${rec.expectedCashBalance.toFixed(2)}</strong></span>
           </div>
           <div>
             <span>На кошельке: </span>
