@@ -1565,7 +1565,7 @@ export function initFinanceModule() {
           } else {
             totalAgencyOverhead += amt;
           }
-        } else if (cat.includes('софт') || cat.includes('monster') || cat.includes('монстр') || cat.includes('прочие') || tModel.includes('Agency Core') || tModel.includes('Общие')) {
+        } else if (cat.includes('софт') || cat.includes('monster') || cat.includes('монстр') || tModel.includes('Agency Core') || tModel.includes('Общие')) {
           totalAgencyOverhead += amt;
         } else if (target) {
           stats[target.name].costsMarketing += amt;
