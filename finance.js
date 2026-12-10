@@ -2316,6 +2316,64 @@ export function initFinanceModule() {
             </span>
           </div>
         </div>
+
+        ${(() => {
+          const periodTxs = manager.getFiltered() || [];
+          const channels = [
+            { label: '💎 OnlyFans Полина (3 анкеты)', match: t => !/lila|fansly/i.test(t.model || '') && !/paypal|пейпал|прочий/i.test((t.category || '') + ' ' + (t.desc || '')) },
+            { label: '💎 OnlyFans Lila (angelkiss)', match: t => /lila/i.test(t.model || '') },
+            { label: '🦋 Fansly Eva Pinky (минус комса и 35%)', match: t => /fansly/i.test(t.model || '') },
+            { label: '🅿️ PayPal Lollysunnery', match: t => /paypal|пейпал|прочий/i.test((t.category || '') + ' ' + (t.desc || '')) }
+          ];
+          const isPlatFee = t => t.type === 'Расход' && /комисси/i.test(t.category || '') && !/agency/i.test(t.model || '');
+          const isFanslyCut = t => t.type === 'Расход' && /выплаты моделям/i.test(t.category || '') && /fansly/i.test(t.model || '');
+
+          const rowsHtml = channels.map(ch => {
+            const cTxs = periodTxs.filter(ch.match);
+            const gross = cTxs.filter(t => t.type === 'Доход').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const ded = cTxs.filter(t => isPlatFee(t) || isFanslyCut(t)).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const net = gross - ded;
+            return `
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <td style="padding: 8px 10px; font-size: 12px; color: #e2e8f0;">${ch.label}</td>
+                <td style="padding: 8px 10px; font-family: var(--font-mono); font-size: 12px; text-align: right; color: #94a3b8;">$${gross.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                <td style="padding: 8px 10px; font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--accent-rose);">${ded > 0 ? '-$' + ded.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '$0.00'}</td>
+                <td style="padding: 8px 10px; font-family: var(--font-mono); font-size: 12px; text-align: right; font-weight: 700; color: var(--accent-green);">$${net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+              </tr>
+            `;
+          }).join('');
+
+          const totGross = periodTxs.filter(t => t.type === 'Доход').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+          const totDed = periodTxs.filter(t => isPlatFee(t) || isFanslyCut(t)).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+          const totNet = totGross - totDed;
+
+          return `
+            <div style="margin-top: 14px; background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 12px 14px;">
+              <div style="font-size: 12px; font-weight: 800; color: #34d399; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em;">
+                📥 Сверка реального прихода на кошелёк за период (без комиссий вывода и 35% Fansly)
+              </div>
+              <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 11px; color: #94a3b8; text-transform: uppercase;">
+                    <th style="padding: 6px 10px; text-align: left;">Источник</th>
+                    <th style="padding: 6px 10px; text-align: right;">Выведено (Gross)</th>
+                    <th style="padding: 6px 10px; text-align: right;">Удержано до нас</th>
+                    <th style="padding: 6px 10px; text-align: right;">Реально зашло</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                  <tr style="background: rgba(16, 185, 129, 0.08); font-weight: 800;">
+                    <td style="padding: 9px 10px; font-size: 12px; color: #f8fafc;">ИТОГО зашло на кошелёк</td>
+                    <td style="padding: 9px 10px; font-family: var(--font-mono); font-size: 12px; text-align: right; color: #cbd5e1;">$${totGross.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    <td style="padding: 9px 10px; font-family: var(--font-mono); font-size: 12px; text-align: right; color: var(--accent-rose);">-$${totDed.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    <td style="padding: 9px 10px; font-family: var(--font-mono); font-size: 13px; text-align: right; color: #34d399;">$${totNet.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+        })()}
       `;
 
       // Привязка кнопки сохранения баланса кошелька
