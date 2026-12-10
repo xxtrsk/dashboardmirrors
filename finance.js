@@ -1811,7 +1811,7 @@ export function initFinanceModule() {
             </tr>
           </thead>
           <tbody>
-            ${renderRow(isProjectsMode ? '💵 Заработано по проекту' : '💵 Заработано на странице', totalAgency.earned, s => s.earned, { isBold: true, color: 'var(--accent-green)' })}
+            ${renderRow(isProjectsMode ? '💵 Выведено по проекту' : '💵 Выведено со страницы', totalAgency.earned, s => s.earned, { isBold: true, color: 'var(--accent-green)' })}
             ${renderRow('👑 Costs model (Выплаты моделям, факт)', totalAgency.costsModel, s => s.costsModel, { color: '#ec4899' })}
             ${renderRow('💬 Costs operators (Чаттеры и тимлид, факт)', totalAgency.costsOperators, s => s.costsOperators, { color: '#a855f7' })}
             ${renderRow('🎯 Costs marketing (Трафик)', totalAgency.costsMarketing, s => s.costsMarketing, { color: 'var(--accent-rose)' })}
