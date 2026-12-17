@@ -40,6 +40,7 @@ export const FINANCE_MODELS = [
   'Eva Blush',
   'Lila (angelkiss)',
   'Eva Pinky (Fansly)',
+  'PayPal',
   'Agency Core (Общие)'
 ];
 
@@ -712,7 +713,8 @@ class FinanceManager {
       { id: 'blush', name: 'Eva Blush', shortName: 'Eva Blush', matchKeys: ['blush', 'eva blush', '48123'] },
       { id: '1lolly', name: 'Lolly (1lollyhere)', shortName: '1lollyhere', matchKeys: ['1lolly', '1lollyhere', '47892'] },
       { id: 'fansly', name: 'Eva Pinky (Fansly)', shortName: 'Eva Fansly', matchKeys: ['fansly', 'eva pinky'] },
-      { id: 'lila', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '49015'] }
+      { id: 'lila', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '49015'] },
+      { id: 'paypal', name: 'PayPal', shortName: 'PayPal', matchKeys: ['paypal', 'пейпал'] }
     ];
 
     const crmRows = (initialModelWeekly || []).filter(r => {
@@ -1497,7 +1499,8 @@ export function initFinanceModule() {
       { id: 'blush', name: 'Eva Blush', shortName: 'Eva Blush', matchKeys: ['blush', 'eva blush', '48123'] },
       { id: '1lolly', name: 'Lolly (1lollyhere)', shortName: '1lollyhere', matchKeys: ['1lolly', '1lollyhere', '47892'] },
       { id: 'fansly', name: 'Eva Pinky (Fansly)', shortName: 'Eva Fansly', matchKeys: ['fansly', 'eva pinky'] },
-      { id: 'lila', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '49015'] }
+      { id: 'lila', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '49015'] },
+      { id: 'paypal', name: 'PayPal', shortName: 'PayPal', matchKeys: ['paypal', 'пейпал'] }
     ];
 
     // Собираем прямые доходы и статьи расходов ИСКЛЮЧИТЕЛЬНО из реальных транзакций
@@ -1584,14 +1587,14 @@ export function initFinanceModule() {
       if (totalModelsPool > 0) s.costsModel += totalModelsPool * revShare;
     });
 
-    // Сплит общих расходов агентства (Agency costs USDT) поровну на все активные анкеты (принцип из таблицы)
-    const modelCount = matrixModels.length;
+    // Сплит общих расходов агентства (Agency costs USDT) поровну на 5 активных анкет (без PayPal)
+    const modelCount = matrixModels.filter(m => m.id !== 'paypal').length;
     const agencyPerModel = modelCount > 0 ? totalAgencyOverhead / modelCount : 0;
 
     // Итоговые расчеты по каждой анкете
     matrixModels.forEach(m => {
       const s = stats[m.name];
-      s.agencyCosts = agencyPerModel;
+      s.agencyCosts = m.id === 'paypal' ? 0 : agencyPerModel;
       s.costsAll = s.costsModel + s.costsOperators + s.costsMarketing + s.costsFees + s.agencyCosts;
       s.gmp = s.earned - s.costsAll;
       s.costsAllPct = s.earned > 0 ? (s.costsAll / s.earned) * 100 : 0;
