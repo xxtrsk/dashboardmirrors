@@ -13,24 +13,24 @@
   --bg-glass: rgba(255, 255, 255, 0.58);
   --bg-subtle: rgba(0, 0, 0, 0.04);
 
-  /* Obsidian anchor cards */
-  --obsidian: #0d0d0f;
-  --obsidian-elevated: #141416;
-  --obsidian-border: rgba(255, 255, 255, 0.08);
+  /* Softer charcoal-obsidian anchor cards */
+  --obsidian: #222429;
+  --obsidian-elevated: #2a2d34;
+  --obsidian-border: rgba(255, 255, 255, 0.1);
 
   /* Hairline borders */
   --border-color: rgba(0, 0, 0, 0.06);
   --border-strong: rgba(0, 0, 0, 0.12);
-  --border-glass: rgba(255, 255, 255, 0.78);
+  --border-glass: rgba(255, 255, 255, 0.82);
   --border-glow: rgba(0, 0, 0, 0.12);
 
   /* Strict monochrome semantic tokens (used by inline JS vars) */
-  --primary: #0d0d0f;
+  --primary: #222429;
   --primary-muted: rgba(0, 0, 0, 0.06);
   --primary-glow: transparent;
   --secondary: #6e6e73;
 
-  --accent-green: #111113;
+  --accent-green: #1d1f23;
   --accent-green-bg: rgba(0, 0, 0, 0.05);
   --accent-amber: #4a4a4f;
   --accent-amber-bg: rgba(0, 0, 0, 0.05);
@@ -39,7 +39,7 @@
   --accent-purple: #6e6e73;
 
   /* Ink */
-  --text-main: #111113;
+  --text-main: #181a1e;
   --text-secondary: #3a3a3f;
   --text-muted: #6e6e73;
   --text-dim: #8e8e93;
@@ -74,10 +74,13 @@ html {
 }
 
 body {
-  background-color: var(--bg-dark);
+  background-color: #e2e5ea;
   background-image:
-    radial-gradient(circle at 12% 8%, #f8f9fa 0%, transparent 45%),
-    radial-gradient(circle at 88% 92%, #e4e6ea 0%, transparent 50%);
+    linear-gradient(125deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.12) 28%, rgba(205, 210, 218, 0.35) 52%, rgba(255, 255, 255, 0.62) 76%, rgba(212, 216, 224, 0.42) 100%),
+    radial-gradient(ellipse 60% 55% at 6% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 50% 60% at 96% 12%, rgba(196, 202, 212, 0.7) 0%, rgba(196, 202, 212, 0) 70%),
+    radial-gradient(ellipse 55% 50% at 92% 88%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(ellipse 48% 55% at 4% 86%, rgba(188, 194, 204, 0.65) 0%, rgba(188, 194, 204, 0) 70%);
   background-attachment: fixed;
   color: var(--text-main);
   font-family: var(--font-sans);
@@ -85,6 +88,27 @@ body {
   min-height: 100vh;
   padding: 20px 24px 64px;
   line-height: 1.5;
+  position: relative;
+}
+
+/* Subtle glass-edge caustic layer behind the layout */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 1px,
+      transparent 1px,
+      transparent 120px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 18%, transparent 82%, rgba(175, 182, 194, 0.28) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 /* Top Glass Header */
@@ -606,8 +630,8 @@ input[type="date"].custom-select {
 }
 
 .btn-primary:hover {
-  background: #232327;
-  border-color: #232327;
+  background: #31343c;
+  border-color: #31343c;
 }
 
 .btn-secondary {
@@ -877,8 +901,8 @@ input[type="date"].custom-select {
 
 #tab-finance .btn-primary:hover,
 #tab-finance .btn-pay-contractor:hover {
-  background: #232327 !important;
-  border-color: #232327 !important;
+  background: #31343c !important;
+  border-color: #31343c !important;
   transform: none !important;
 }
 
