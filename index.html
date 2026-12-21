@@ -3,166 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MIRRORS — Dashboard & KPI Аналитика Моделей и Чаттеров</title>
+  <title>MIRRORS — Финансы и KPI</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Top Header Bar with Month Switcher -->
   <header>
     <div class="header-container">
       <div class="logo-group">
         <div class="logo-brand">MIRRORS</div>
         <div class="logo-divider"></div>
         <div class="logo-title">
-          <h1>Main Dashboard & KPI Аналитика</h1>
+          <h1>Финансы и аналитика</h1>
         </div>
       </div>
 
-      <!-- Month Selector & Header Badges -->
-      <div style="display: flex; gap: 12px; align-items: center;">
-        <div style="display: flex; align-items: center; gap: 8px; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--primary); padding: 6px 14px; border-radius: var(--radius-md);">
-          <span style="font-size: 13px; font-weight: 600; color: var(--primary);">🗓 Отчетный Месяц:</span>
-          <select id="select-month-picker" class="custom-select" style="padding: 4px 10px; font-weight: 700;  border-color: var(--primary); color: var(--primary);">
+      <div class="header-meta">
+        <div class="month-picker-wrap">
+          <span class="month-picker-label">Месяц</span>
+          <select id="select-month-picker" class="custom-select" style="border: none; padding: 3px 6px; font-weight: 500; background: transparent;">
             <!-- Rendered dynamically -->
           </select>
         </div>
 
-        <div class="date-badge">📅 Период: <strong id="header-report-date" style="color: var(--text-main); margin-left: 4px;">--</strong></div>
-        <div class="date-badge">⏳ Дней: <strong id="header-days-passed" style="color: var(--primary); margin-left: 4px;">--</strong></div>
-        <div class="date-badge">🗓 В месяце: <strong id="header-days-in-month" style="color: var(--accent-green); margin-left: 4px;">--</strong></div>
+        <div class="date-badge">Период <strong id="header-report-date">--</strong></div>
+        <div class="date-badge">Дней <strong id="header-days-passed">--</strong></div>
+        <div class="date-badge">Всего <strong id="header-days-in-month">--</strong></div>
       </div>
     </div>
   </header>
 
-  <!-- Navigation Tabs -->
-  <nav class="nav-tabs" style="display: flex; align-items: center; justify-content: space-between;">
-    <div style="display: flex; gap: 8px;">
-      <button class="tab-btn active" data-tab="tab-main">📌 Main Dashboard</button>
-      <button class="tab-btn" data-tab="tab-finance">💰 P&L & Чистая Прибыль</button>
+  <nav class="nav-tabs">
+    <div class="nav-tabs-left">
+      <button class="tab-btn active" data-tab="tab-main">Сводка</button>
+      <button class="tab-btn" data-tab="tab-finance">P&amp;L и касса</button>
     </div>
 
-    <!-- Archived Tabs Dropdown -->
     <div class="archive-dropdown-wrapper" style="position: relative;">
-      <button id="btn-toggle-archive" type="button" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-muted); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s ease;">
-        <span>📦 Архивные разделы (4)</span>
-        <span style="font-size: 10px; opacity: 0.7;">▼</span>
+      <button id="btn-toggle-archive" type="button">
+        <span>Архив (4)</span>
+        <span style="font-size: 9px; opacity: 0.7;">▾</span>
       </button>
-      <div id="archive-dropdown-menu" style="display: none; position: absolute; right: 0; top: calc(100% + 6px); background: #1e293b; border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: 0 12px 30px rgba(0,0,0,0.6); z-index: 1000; min-width: 260px; padding: 6px; backdrop-filter: blur(12px);">
-        <button class="tab-btn archive-dropdown-item" data-tab="tab-chatter-weekly" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 14px; font-size: 13px; border-radius: var(--radius-sm); border: none; background: transparent; color: var(--text-muted); cursor: pointer;">
-          👤 Chatter Weekly Dynamics
+      <div id="archive-dropdown-menu" style="display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 1000; min-width: 220px; padding: 4px;">
+        <button class="tab-btn archive-dropdown-item" data-tab="tab-chatter-weekly" style="display: block; width: 100%; text-align: left; background: transparent; cursor: pointer;">
+          Динамика чаттеров
         </button>
-        <button class="tab-btn archive-dropdown-item" data-tab="tab-model-weekly" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 14px; font-size: 13px; border-radius: var(--radius-sm); border: none; background: transparent; color: var(--text-muted); cursor: pointer;">
-          👑 Model Weekly Dynamics
+        <button class="tab-btn archive-dropdown-item" data-tab="tab-model-weekly" style="display: block; width: 100%; text-align: left; background: transparent; cursor: pointer;">
+          Динамика моделей
         </button>
-        <button class="tab-btn archive-dropdown-item" data-tab="tab-crm-imports" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 14px; font-size: 13px; border-radius: var(--radius-sm); border: none; background: transparent; color: var(--text-muted); cursor: pointer;">
-          📑 CRM Imports & Config (⚙️)
+        <button class="tab-btn archive-dropdown-item" data-tab="tab-crm-imports" style="display: block; width: 100%; text-align: left; background: transparent; cursor: pointer;">
+          Интеграция CRM
         </button>
-        <button class="tab-btn archive-dropdown-item" data-tab="tab-excel-converter" style="display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 10px 14px; font-size: 13px; border-radius: var(--radius-sm); border: none; background: transparent; color: var(--text-muted); cursor: pointer;">
-          📊 Excel ➔ Text Converter
+        <button class="tab-btn archive-dropdown-item" data-tab="tab-excel-converter" style="display: block; width: 100%; text-align: left; background: transparent; cursor: pointer;">
+          Конвертер Excel
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- Main Application Container -->
   <main class="main-content">
 
     <!-- TAB 1: MAIN DASHBOARD -->
     <section id="tab-main" class="tab-content active">
 
-      <!-- Executive Overview Cards -->
       <div class="grid-summary">
-        <div class="glass-card">
+        <div class="kpi-card kpi-card--lead">
           <div class="card-header">
-            <span id="dash-card-title-revenue" class="card-title">Общая Выручка (1–12 Августа)</span>
-            <div class="card-icon">💰</div>
+            <span id="dash-card-title-revenue" class="card-title">Общая выручка</span>
           </div>
           <div id="dash-grand-fact" class="card-value" style="color: var(--accent-green);">$0</div>
-          <div id="dash-card-subtext-revenue" class="card-subtext">Фактическая сумма за 12 дней по всем моделям</div>
+          <div id="dash-card-subtext-revenue" class="card-subtext">Факт по всем моделям</div>
         </div>
 
-        <div class="glass-card">
+        <div class="kpi-card">
           <div class="card-header">
-            <span class="card-title">План на Месяц</span>
-            <div class="card-icon">🎯</div>
+            <span class="card-title">План на месяц</span>
           </div>
-          <div id="dash-grand-plan" class="card-value" style="color: #a5b4fc; text-shadow: 0 0 20px rgba(129, 140, 248, 0.35);">$0</div>
-          <div class="card-subtext">Целевой финансовый ориентир агентства</div>
+          <div id="dash-grand-plan" class="card-value">$0</div>
+          <div class="card-subtext">Целевая сумма агентства</div>
         </div>
 
-        <div class="glass-card">
+        <div class="kpi-card">
           <div class="card-header">
-            <span class="card-title">% Выполнения Плана</span>
-            <div class="card-icon">📈</div>
+            <span class="card-title">Выполнение</span>
           </div>
           <div id="dash-grand-pct" class="card-value" style="color: var(--primary);">0.00%</div>
-          <div class="card-subtext">Прогресс выполнения к общей цели</div>
+          <div class="card-subtext">Доля от плана</div>
         </div>
 
-        <div class="glass-card">
+        <div class="kpi-card">
           <div class="card-header">
             <span class="card-title">Прогноз Run Rate</span>
-            <div class="card-icon">🚀</div>
           </div>
-          <div id="dash-grand-runrate" class="card-value" style="color: var(--secondary);">$0</div>
-          <div class="card-subtext">Ожидаемая выручка на конец месяца</div>
+          <div id="dash-grand-runrate" class="card-value">$0</div>
+          <div class="card-subtext">Оценка к концу месяца</div>
         </div>
       </div>
 
-      <!-- Models Analytics Table -->
-      <div class="table-container" style="margin-top: 24px;">
-        <div style="padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-          <h2 style="font-size: 18px; font-weight: 700; font-family: var(--font-heading);">👑 Аналитика по Моделям</h2>
-          <span style="font-size: 12px; color: var(--text-muted);">Обновляется автоматически каждые 8 часов из OnlyMonster CRM</span>
+      <div class="table-container scrollable-slider" style="margin-top: 20px;">
+        <div class="table-header-bar">
+          <h2>Модели</h2>
+          <span>Обновление каждые 8 часов из OnlyMonster CRM</span>
         </div>
         <table class="data-table">
           <thead>
             <tr>
               <th>Модель</th>
               <th>План ($)</th>
-              <th>Факт Rev ($)</th>
+              <th>Факт ($)</th>
               <th>Run Rate ($/мес)</th>
-              <th>Выполнение (%)</th>
-              <th>Отклонение от Графика (%)</th>
-              <th>Новые Фаны</th>
+              <th>Выполнение</th>
+              <th>Отклонение</th>
+              <th>Новые фаны</th>
               <th>Покупатели</th>
-              <th>Конверсия (%)</th>
-              <th>APC (Покупок / Клиент)</th>
-              <th>Средний Чек (APV)</th>
+              <th>Конверсия</th>
+              <th>APC</th>
+              <th>APV</th>
               <th>Чаттеры</th>
             </tr>
           </thead>
-          <tbody id="tbody-models-summary">
-            <!-- Rendered dynamically -->
-          </tbody>
+          <tbody id="tbody-models-summary"></tbody>
         </table>
       </div>
 
-      <!-- Chatter Performance Table -->
-      <div id="chatter-performance-section" class="table-container" style="margin-top: 28px;">
-        <div style="padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-          <h2 style="font-size: 18px; font-weight: 700; font-family: var(--font-heading);">👤 Выполнение Планов Чаттеров</h2>
-          <span style="font-size: 12px; color: var(--text-muted);">Сравнение личных продаж чаттера с целевым KPI</span>
+      <div id="chatter-performance-section" class="table-container scrollable-slider" style="margin-top: 20px;">
+        <div class="table-header-bar">
+          <h2>Чаттеры</h2>
+          <span>Личные продажи к плану</span>
         </div>
         <table class="data-table">
           <thead>
             <tr>
               <th>Чаттер</th>
-              <th>Привязка к Модели</th>
-              <th>Целевой План ($)</th>
-              <th>Факт Продаж ($)</th>
-              <th>Выполнение (%)</th>
-              <th>Прогноз Run Rate</th>
-              <th>TRT (сек)</th>
+              <th>Модель</th>
+              <th>План ($)</th>
+              <th>Факт ($)</th>
+              <th>Выполнение</th>
+              <th>Run Rate</th>
+              <th>TRT (с)</th>
               <th>Open Rate</th>
-              <th>Avg Price Sold</th>
-              <th>Статус KPI</th>
+              <th>Avg Price</th>
+              <th>Статус</th>
             </tr>
           </thead>
-          <tbody id="tbody-chatter-summary">
-            <!-- Rendered dynamically -->
-          </tbody>
+          <tbody id="tbody-chatter-summary"></tbody>
         </table>
       </div>
     </section>
@@ -170,26 +154,22 @@
     <!-- TAB 2: CHATTER WEEKLY DYNAMICS -->
     <section id="tab-chatter-weekly" class="tab-content">
       <div class="filter-bar">
-        <label style="font-weight: 600;">Выберите Чаттера:</label>
-        <select id="select-chatter" class="custom-select">
-          <!-- Rendered dynamically -->
-        </select>
+        <label for="select-chatter" style="font-size: 12px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Чаттер</label>
+        <select id="select-chatter" class="custom-select"></select>
       </div>
       <div class="table-container scrollable-slider" style="margin-top: 16px;">
         <table class="data-table">
           <thead>
             <tr>
-              <th style="min-width: 220px;">Показатель / Метрика</th>
-              <th>1-7 Авг (Week 1)</th>
-              <th>8-14 Авг (Week 2)</th>
-              <th>15-21 Авг (Week 3)</th>
-              <th>22-31 Авг (Week 4)</th>
-              <th style="color: var(--primary);">Итого / Среднее</th>
+              <th style="min-width: 220px;">Метрика</th>
+              <th>Неделя 1</th>
+              <th>Неделя 2</th>
+              <th>Неделя 3</th>
+              <th>Неделя 4</th>
+              <th style="color: var(--text-main);">Итого</th>
             </tr>
           </thead>
-          <tbody id="tbody-chatter-weekly">
-            <!-- Rendered dynamically -->
-          </tbody>
+          <tbody id="tbody-chatter-weekly"></tbody>
         </table>
       </div>
     </section>
@@ -197,114 +177,94 @@
     <!-- TAB 3: MODEL WEEKLY DYNAMICS -->
     <section id="tab-model-weekly" class="tab-content">
       <div class="filter-bar">
-        <label style="font-weight: 600;">Выберите Модель:</label>
-        <select id="select-model" class="custom-select">
-          <!-- Rendered dynamically -->
-        </select>
+        <label for="select-model" style="font-size: 12px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Модель</label>
+        <select id="select-model" class="custom-select"></select>
       </div>
       <div class="table-container scrollable-slider" style="margin-top: 16px;">
         <table class="data-table">
           <thead>
             <tr>
-              <th style="min-width: 220px;">Показатель / Метрика</th>
-              <th>1-7 Авг (Week 1)</th>
-              <th>8-14 Авг (Week 2)</th>
-              <th>15-21 Авг (Week 3)</th>
-              <th>22-31 Авг (Week 4)</th>
-              <th style="color: var(--primary);">Итого / Среднее</th>
+              <th style="min-width: 220px;">Метрика</th>
+              <th>Неделя 1</th>
+              <th>Неделя 2</th>
+              <th>Неделя 3</th>
+              <th>Неделя 4</th>
+              <th style="color: var(--text-main);">Итого</th>
             </tr>
           </thead>
-          <tbody id="tbody-model-weekly">
-            <!-- Rendered dynamically -->
-          </tbody>
+          <tbody id="tbody-model-weekly"></tbody>
         </table>
       </div>
     </section>
 
     <!-- TAB 4: CRM IMPORTS & CONFIG -->
     <section id="tab-crm-imports" class="tab-content">
-      <div class="glass-card" style="margin-bottom: 24px;">
-        <h2 style="font-size: 18px; font-weight: 700; margin-bottom: 12px; font-family: var(--font-heading);">🔗 Настройки Автоматической Интеграции OnlyMonster CRM API</h2>
-        <p style="color: var(--text-muted); margin-bottom: 16px;">Система каждые 8 часов запрашивает сервера OnlyMonster API через заголовок x-om-auth-token и обновляет данные в реальном времени.</p>
-        <div style="background: rgba(15, 23, 42, 0.8); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-weight: 600; color: var(--primary);">Статус синхронизации API:</span>
-            <span style="color: var(--accent-green); font-weight: 700;">🟢 АКТИВНО (200 OK)</span>
+      <div class="section-block" style="max-width: 720px;">
+        <h2 class="section-title" style="margin-bottom: 6px;">Интеграция OnlyMonster CRM</h2>
+        <p class="section-sub" style="margin-bottom: 16px;">Данные забираются по расписанию каждые 8 часов через GitHub Actions.</p>
+        <div style="background: var(--bg-elevated); padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-size: 13px; color: var(--text-secondary);">Статус синхронизации</span>
+            <span class="badge-status badge-green">Активно</span>
           </div>
-          <div style="font-size: 13px; color: var(--text-muted); font-family: var(--font-mono);">GitHub Actions Workflow: .github/workflows/update_crm.yml (Расписание: 0 */8 * * *)</div>
+          <div style="font-size: 12px; color: var(--text-dim); font-family: var(--font-mono);">.github/workflows/update_crm.yml · cron 0 */8 * * *</div>
         </div>
       </div>
     </section>
 
     <!-- TAB 5: EXCEL TO TEXT CONVERTER -->
     <section id="tab-excel-converter" class="tab-content">
-      <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <div class="section-head" style="margin-bottom: 16px;">
         <div>
-          <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 6px; font-family: var(--font-heading);">
-            📊 Конвертер Excel (XLSX) в Текстовые Таблицы
-          </h2>
-          <p style="color: var(--text-muted); font-size: 13px;">
-            Загрузите любой Excel файл выгрузки — моментальная безошибочная конвертация в Markdown, TSV и таблицы текста.
-          </p>
+          <h2 class="section-title">Конвертер Excel в текст</h2>
+          <p class="section-sub">Разбор .xlsx/.xls/.csv в браузере с сохранением форматов.</p>
         </div>
-        <div>
-          <a href="converter.html" target="_blank" class="btn-action btn-secondary" style="text-decoration: none; font-size: 13px;">
-            ↗️ Открыть в отдельной вкладке
-          </a>
-        </div>
+        <a href="converter.html" target="_blank" class="btn-action btn-secondary" style="text-decoration: none; font-size: 12px;">
+          Открыть отдельно
+        </a>
       </div>
 
-      <!-- Dropzone -->
-      <div id="dropzone" class="dropzone" style="margin-bottom: 24px;">
+      <div id="dropzone" class="dropzone" style="margin-bottom: 20px;">
         <input type="file" id="file-input" accept=".xlsx, .xls, .csv, .tsv" />
-        <div style="font-size: 40px; margin-bottom: 10px;">📑</div>
-        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 6px; font-family: var(--font-heading);">
-          Перетащите сюда Excel (.xlsx, .xls) или нажмите для выбора
+        <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--text-main);">
+          Перетащите файл сюда или выберите на диске
         </h3>
-        <p style="color: var(--text-muted); font-size: 13px;">
-          100% клиентская обработка в браузере: формулы, валюты, % и даты сохраняются без искажений
+        <p style="color: var(--text-muted); font-size: 12px;">
+          Поддерживаются .xlsx, .xls, .csv и .tsv
         </p>
-        <div id="file-info" style="display: none; margin-top: 12px; font-size: 13px; color: var(--primary); font-family: var(--font-mono); font-weight: 600;"></div>
+        <div id="file-info" style="display: none; margin-top: 10px; font-size: 12px; color: var(--primary); font-family: var(--font-mono);"></div>
       </div>
 
-      <!-- Controls Bar -->
-      <div id="controls-bar" class="glass-card" style="display: none; margin-bottom: 24px; padding: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
+      <div id="controls-bar" class="section-block" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 14px;">
           <div>
-            <label style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px;">
-              Формат вывода таблицы:
+            <label style="font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px;">
+              Формат
             </label>
             <div class="format-btn-group">
-              <button class="format-btn active" data-format="markdown">📋 Markdown Table</button>
-              <button class="format-btn" data-format="tsv">📑 TSV (Excel / Sheets)</button>
-              <button class="format-btn" data-format="ascii">🔲 ASCII / Aligned Plain Text</button>
-              <button class="format-btn" data-format="csv">📊 CSV</button>
-              <button class="format-btn" data-format="json">⚙️ JSON</button>
+              <button class="format-btn active" data-format="markdown">Markdown</button>
+              <button class="format-btn" data-format="tsv">TSV</button>
+              <button class="format-btn" data-format="ascii">ASCII</button>
+              <button class="format-btn" data-format="csv">CSV</button>
+              <button class="format-btn" data-format="json">JSON</button>
             </div>
           </div>
 
-          <div style="display: flex; gap: 10px; align-items: center;">
-            <button id="btn-copy" class="btn-action btn-primary">
-              📋 Скопировать Таблицу
-            </button>
-            <button id="btn-download" class="btn-action btn-secondary">
-              💾 Скачать .txt
-            </button>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button id="btn-copy" class="btn-action btn-primary">Копировать</button>
+            <button id="btn-download" class="btn-action btn-secondary">Скачать .txt</button>
           </div>
         </div>
 
-        <!-- Sheet Tabs Selector -->
-        <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-color);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">
-              Листы книги (Sheets):
-            </span>
-            <div style="display: flex; gap: 16px; font-size: 12px; color: var(--text-muted);">
+        <div style="padding-top: 12px; border-top: 1px solid var(--border-color);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Листы</span>
+            <div style="display: flex; gap: 14px; font-size: 12px; color: var(--text-muted);">
               <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="chk-trim-empty" checked /> Удалять пустые строки и колонки
+                <input type="checkbox" id="chk-trim-empty" checked /> Убрать пустые
               </label>
               <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="chk-preserve-format" checked /> Сохранять форматирование (валюты, %)
+                <input type="checkbox" id="chk-preserve-format" checked /> Сохранять форматы
               </label>
             </div>
           </div>
@@ -312,426 +272,307 @@
         </div>
       </div>
 
-      <!-- Text Output Area -->
-      <div id="output-wrapper" class="glass-card" style="display: none; padding: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <div id="output-wrapper" class="section-block" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
           <div style="display: flex; gap: 16px; font-size: 12px; font-family: var(--font-mono); color: var(--text-muted);">
-            <span>Строк: <strong id="stat-rows" style="color: var(--text-main);">0</strong></span>
-            <span>Колонок: <strong id="stat-cols" style="color: var(--text-main);">0</strong></span>
-            <span>Символов: <strong id="stat-chars" style="color: var(--primary);">0</strong></span>
+            <span>Строк <strong id="stat-rows" style="color: var(--text-main);">0</strong></span>
+            <span>Колонок <strong id="stat-cols" style="color: var(--text-main);">0</strong></span>
+            <span>Символов <strong id="stat-chars" style="color: var(--text-main);">0</strong></span>
           </div>
-          <div style="font-size: 12px; color: var(--accent-green); font-weight: 600;">
-            Готово к вставке в AI или Google Sheets
-          </div>
+          <span style="font-size: 12px; color: var(--accent-green);">Готово</span>
         </div>
         <textarea id="output-text" class="output-area" spellcheck="false"></textarea>
       </div>
 
-      <!-- Visual Table Preview -->
-      <div id="preview-wrapper" class="table-container scrollable-slider" style="display: none; margin-top: 24px;">
-        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-          <h3 style="font-size: 16px; font-weight: 700; font-family: var(--font-heading);">
-            👁 Предпросмотр распознанной таблицы
-          </h3>
-          <span style="font-size: 12px; color: var(--text-muted);">Первые строки для проверки структуры колонок</span>
+      <div id="preview-wrapper" class="table-container scrollable-slider" style="display: none; margin-top: 20px;">
+        <div class="table-header-bar">
+          <h2>Предпросмотр</h2>
+          <span>Первые строки таблицы</span>
         </div>
         <table id="preview-table" class="data-table"></table>
       </div>
     </section>
 
-    <!-- TAB 6: P&L & NET PROFIT / EXPENSE BUDGETING -->
+    <!-- TAB 6: P&L & CASH -->
     <section id="tab-finance" class="tab-content">
-      <!-- Finance Header & Filters -->
-      <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div class="section-head" style="margin-bottom: 20px; align-items: center;">
         <div>
-          <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 4px; font-family: var(--font-heading); color: var(--text-main);">
-            💰 P&L & Чистая Прибыль Агентства
+          <h2 style="font-size: 18px; font-weight: 600; color: var(--text-main); letter-spacing: -0.02em; margin: 0;">
+            P&amp;L и касса
           </h2>
-          <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-            Контроль чистой прибыли, маржинальности, окупаемости трафика и лимитов расходов (План vs Факт)
-          </p>
+          <p class="section-sub">Выручка, расходы, чистая прибыль и остаток на кошельках.</p>
         </div>
 
-        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-          <select id="finance-period-select" class="custom-select" style="padding: 6px 12px; font-weight: 600; ">
-            <option value="all">🗓 Весь период</option>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <select id="finance-period-select" class="custom-select">
+            <option value="all">Весь период</option>
             <option value="2026-12" selected>Декабрь 2026</option>
             <option value="2026-11">Ноябрь 2026</option>
             <option value="2026-10">Октябрь 2026</option>
             <option value="2026-09">Сентябрь 2026</option>
           </select>
 
-          <select id="finance-model-select" class="custom-select" style="padding: 6px 12px; font-weight: 600; ">
-            <option value="all">👑 Все модели</option>
+          <select id="finance-model-select" class="custom-select">
+            <option value="all">Все каналы</option>
             <option value="Lolly (Lollysunnery)">Lolly (Lollysunnery)</option>
             <option value="Lolly (1lollyhere)">Lolly (1lollyhere)</option>
             <option value="Eva Blush">Eva Blush</option>
             <option value="Lila (angelkiss)">Lila (angelkiss)</option>
             <option value="Eva Pinky (Fansly)">Eva Pinky (Fansly)</option>
+            <option value="PayPal">PayPal</option>
             <option value="Agency Core (Общие)">Agency Core (Общие)</option>
           </select>
 
-          <button id="btn-toggle-gsheet-panel" class="btn-action" style="padding: 7px 16px; background: rgba(56, 189, 248, 0.12); border: 1px solid var(--primary); color: var(--primary); cursor: pointer; font-weight: 700;" title="Подключение и статус Google Sheets">
-            ☁️ Google Sheets
+          <button id="btn-toggle-gsheet-panel" class="btn-action" title="Подключение Google Sheets">
+            Google Sheets
           </button>
         </div>
       </div>
 
       <!-- Collapsible Google Sheets Integration Panel -->
-      <div id="fin-gsheet-panel" class="glass-card" style="display: none; margin-bottom: 24px; padding: 18px 22px; border: 1px solid var(--primary); background: #222734;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+      <div id="fin-gsheet-panel" class="section-block" style="display: none; border-color: var(--border-strong);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <span style="font-size: 18px;">☁️</span>
-            <strong style="font-size: 15px; color: var(--text-main);">Синхронизация с Google Sheets & Telegram Ботом</strong>
-            <span id="gsheet-status-badge" style="font-size: 11px; padding: 2px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: var(--text-muted); font-weight: 700;">
-              ⚪ Не подключено (Локальный режим)
-            </span>
+            <strong style="font-size: 14px; font-weight: 600; color: var(--text-main);">Google Sheets</strong>
+            <span id="gsheet-status-badge" class="badge-neutral">Не подключено</span>
           </div>
-          <button id="btn-close-gsheet-panel" style="background: none; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer;">✕</button>
+          <button id="btn-close-gsheet-panel" style="background: none; border: none; color: var(--text-muted); font-size: 16px; cursor: pointer; padding: 2px 6px;">✕</button>
         </div>
 
-        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4;">
-          Вставьте URL вашего веб-приложения Google Apps Script. Дашборд будет автоматически считывать транзакции, внесённые вами и тимлидами через Telegram-бота, и сохранять новые операции в облако Google Таблиц.
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+          URL веб-приложения Google Apps Script для синхронизации транзакций.
         </p>
 
-        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-          <input type="url" id="input-gsheet-url" placeholder="https://script.google.com/macros/s/ВАШ_SCRIPT_ID/exec" class="custom-select" style="flex: 1; min-width: 280px; padding: 8px 12px; font-family: var(--font-mono); font-size: 12px; " />
-          
-          <button id="btn-gsheet-save-sync" class="btn-action btn-primary" style="padding: 8px 16px;">
-            🔄 Синхронизировать
-          </button>
-
-          <button id="btn-gsheet-disconnect" class="btn-action" style="padding: 8px 12px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--accent-rose); font-size: 12px; display: none;">
-            Отключить
-          </button>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <input type="url" id="input-gsheet-url" placeholder="https://script.google.com/macros/s/SCRIPT_ID/exec" class="custom-select" style="flex: 1; min-width: 280px; font-family: var(--font-mono); font-size: 12px;" />
+          <button id="btn-gsheet-save-sync" class="btn-action btn-primary">Синхронизировать</button>
+          <button id="btn-gsheet-disconnect" class="btn-ghost-danger" style="display: none;">Отключить</button>
         </div>
       </div>
 
-      <!-- TOP EXECUTIVE CASH & LIQUIDITY BAR -->
-      <div class="grid-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 24px;">
-        <!-- 1. ФАКТИЧЕСКИ В КАССЕ (НА РУКАХ) -->
-        <div class="glass-card" style="padding: 22px; border-left: 5px solid #10b981; background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.05) 100%); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #34d399;">
-              💵 ФАКТИЧЕСКИ В КАССЕ (НА РУКАХ)
-            </span>
-            <span style="font-size: 22px;">🏦</span>
+      <!-- TOP KPI BAR (asymmetric 1.35fr / 1fr / 1fr) -->
+      <div class="grid-summary-finance">
+        <div class="kpi-card kpi-card--lead">
+          <div class="card-header">
+            <span class="card-title">Фактически в кассе</span>
           </div>
-          <div id="fin-top-cash-balance" style="font-size: 34px; font-weight: 900; font-family: var(--font-heading); color: #34d399; line-height: 1.1; margin-bottom: 6px; text-shadow: 0 0 20px rgba(52, 211, 153, 0.4);">
-            $0.00
-          </div>
-          <div style="font-size: 12px; color: #cbd5e1; font-weight: 500;">
-            Накопительный остаток на кошельке (за все месяцы, не фильтруется по периоду)
-          </div>
+          <div id="fin-top-cash-balance" class="card-value" style="color: var(--accent-green);">$0.00</div>
+          <div class="card-subtext">Накопительный остаток за все месяцы, не фильтруется по периоду</div>
         </div>
 
-        <!-- 3. ВЫРУЧКА NET ONLYFANS -->
-        <div class="glass-card" style="padding: 22px; border-left: 5px solid #c084fc; background: rgba(168, 85, 247, 0.06); border: 1px solid rgba(168, 85, 247, 0.25);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #c084fc;">
-              📈 ПРИХОДЫ GROSS (OF, FANSLY & PP)
-            </span>
-            <span style="font-size: 22px;">💵</span>
+        <div class="kpi-card">
+          <div class="card-header">
+            <span class="card-title">Приходы Gross</span>
           </div>
-          <div id="fin-top-rev" style="font-size: 34px; font-weight: 900; font-family: var(--font-heading); color: #c084fc; line-height: 1.1; margin-bottom: 6px;">
-            $0.00
-          </div>
-          <div id="fin-top-rev-sub" style="font-size: 11px; color: #cbd5e1;">
-            Поступило с платформ за период
-          </div>
+          <div id="fin-top-rev" class="card-value">$0.00</div>
+          <div id="fin-top-rev-sub" class="card-subtext">OnlyFans, Fansly и PayPal за период</div>
         </div>
 
-        <!-- 4. ЧИСТАЯ ПРИБЫЛЬ АГЕНТСТВА -->
-        <div class="glass-card" style="padding: 22px; border-left: 5px solid #fbbf24; background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.25);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #fbbf24;">
-              🏆 ЧИСТАЯ ПРИБЫЛЬ
-            </span>
-            <span style="font-size: 22px;">💎</span>
+        <div class="kpi-card">
+          <div class="card-header">
+            <span class="card-title">Чистая прибыль</span>
           </div>
-          <div id="fin-top-profit" style="font-size: 34px; font-weight: 900; font-family: var(--font-heading); color: #fbbf24; line-height: 1.1; margin-bottom: 6px;">
-            $0.00
-          </div>
-          <div id="fin-top-profit-sub" style="font-size: 11px; color: #cbd5e1;">
-            Выручка минус все расходы
-          </div>
+          <div id="fin-top-profit" class="card-value">$0.00</div>
+          <div id="fin-top-profit-sub" class="card-subtext">Выручка минус расходы</div>
         </div>
       </div>
 
-
-      <!-- 1. Сверка Кассы (Proof of Cash & Reconciliation) -->
-      <div class="glass-card" style="padding: 22px; margin-bottom: 24px; border-left: 4px solid var(--accent-green); background: rgba(16, 185, 129, 0.03);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
-          <div>
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <h3 style="font-size: 18px; font-weight: 800; font-family: var(--font-heading); color: var(--text-main); margin: 0;">
-                🏦 Сверка Кассы (Proof of Cash)
-              </h3>
-              <span id="fin-reconcile-badge" style="font-size: 11px; background: rgba(52, 211, 153, 0.15); color: var(--accent-green); padding: 3px 10px; border-radius: 12px; font-weight: 700; border: 1px solid rgba(52, 211, 153, 0.3);">
-                🟢 Сходится 100%
-              </span>
-            </div>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0;">
-              Прозрачный расчетный баланс: сколько фактически поступило vs сколько списано = сколько реально должно быть в кассе
-            </p>
-          </div>
-          <div style="font-size: 12px; font-family: var(--font-mono); color: #cbd5e1; background: #283042; padding: 6px 12px; border-radius: 8px; border: 1px solid #353e52;">
-            Расхождение: <strong id="fin-reconcile-delta" style="color: var(--accent-green); font-size: 13px;">$0.00</strong>
-          </div>
-        </div>
-
-        <div id="fin-cash-reconciliation-container">
-          <!-- Rendered dynamically -->
-        </div>
-      </div>
-
-      <!-- 2. Сводный P&L Дашборд по Проектам и Анкетам (Unit-Экономика) -->
-      <div class="glass-card" style="margin-bottom: 24px; padding: 22px; border-left: 4px solid var(--primary); background: rgba(56, 189, 248, 0.02);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+      <!-- 1. Сверка кассы -->
+      <div class="section-block">
+        <div class="section-head">
           <div>
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-              <h3 style="font-size: 18px; font-weight: 800; font-family: var(--font-heading); color: var(--text-main); margin: 0;">
-                📊 Сводный P&L Дашборд по Проектам и Анкетам (Unit-Экономика)
-              </h3>
-              <span style="font-size: 11px; background: rgba(56, 189, 248, 0.15); color: var(--primary); padding: 3px 10px; border-radius: 12px; font-weight: 700; border: 1px solid rgba(56, 189, 248, 0.3);">
-                Сквозная матрица затрат и GMP
-              </span>
+              <h3 class="section-title">Сверка кассы</h3>
+              <span id="fin-reconcile-badge" class="badge-status badge-green">Сходится</span>
             </div>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0;">
-              Полная окупаемость моделей-проектов (OF + Fansly) и отдельных страниц: выручка, расходы, профит (GMP $) и маржинальность
-            </p>
+            <p class="section-sub">Поступления, списания и реальный приход на кошелек за период.</p>
           </div>
-
-          <div id="fin-matrix-mode-switcher" style="display: flex; gap: 6px; align-items: center;">
-            <!-- Rendered dynamically -->
+          <div class="badge-neutral" style="padding: 6px 10px;">
+            Расхождение <strong id="fin-reconcile-delta" style="color: var(--accent-green); font-weight: 600; margin-left: 4px;">$0.00</strong>
           </div>
         </div>
 
-        <div id="fin-projects-pnl-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin-bottom: 18px;">
-          <!-- Rendered dynamically -->
-        </div>
-
-        <div id="fin-matrix-container" class="table-container scrollable-slider">
-          <!-- Rendered dynamically -->
-        </div>
+        <div id="fin-cash-reconciliation-container"></div>
       </div>
 
-
-
-      <!-- 3. Детальная Аналитика и Сводная Таблица Расходов (Expense Breakdown) -->
-      <div class="glass-card" style="padding: 22px; margin-bottom: 24px; border-left: 4px solid var(--accent-rose); background: rgba(248, 113, 113, 0.02);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+      <!-- 2. Unit-экономика -->
+      <div class="section-block">
+        <div class="section-head">
           <div>
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <h3 style="font-size: 18px; font-weight: 800; font-family: var(--font-heading); color: var(--text-main); margin: 0;">
-                📊 Детальная Аналитика и Сводка Расходов
-              </h3>
-              <span id="fin-expenses-total-badge" style="font-size: 11px; background: rgba(248, 113, 113, 0.15); color: var(--accent-rose); padding: 3px 10px; border-radius: 12px; font-weight: 700; border: 1px solid rgba(248, 113, 113, 0.3);">
-                Расход: $0.00
-              </span>
+            <h3 class="section-title">Unit-экономика по проектам и анкетам</h3>
+            <p class="section-sub">Выводы, прямые расходы, сплит опекса и маржа (GMP).</p>
+          </div>
+
+          <div id="fin-matrix-mode-switcher" style="display: flex; gap: 6px; align-items: center;"></div>
+        </div>
+
+        <div id="fin-projects-pnl-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-bottom: 16px;"></div>
+
+        <div id="fin-matrix-container" class="table-container scrollable-slider"></div>
+      </div>
+
+      <!-- 3. Расходы -->
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <h3 class="section-title">Расходы</h3>
+              <span id="fin-expenses-total-badge" class="badge-neutral">Расход: $0.00</span>
             </div>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0;">
-              Расходы разделены по логическим блокам с подытогами — нажмите на любую карточку для фильтрации или переключите вид по анкетам
-            </p>
+            <p class="section-sub">Группировка по статьям. Нажмите на блок, чтобы отфильтровать таблицу.</p>
           </div>
 
-          <!-- Quick View Switcher & Reset Pill -->
-          <div id="fin-expense-filter-pills" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="fin-expense-filter-pills" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;"></div>
         </div>
 
-        <!-- 100% Stacked Expense Structure Bar -->
-        <div id="fin-expense-structure-bar" style="margin-bottom: 16px;"></div>
+        <div id="fin-expense-structure-bar" style="margin-bottom: 14px;"></div>
 
-        <!-- Quick Summary Expense KPI Cards -->
-        <div id="fin-expense-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px;">
-          <!-- Rendered dynamically -->
-        </div>
+        <div id="fin-expense-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px;"></div>
 
-        <!-- Detailed Expense Table -->
         <div class="table-container scrollable-slider">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Статья расходов</th>
+                <th>Статья</th>
                 <th>Анкета / Проект</th>
-                <th style="color: var(--accent-rose); text-align: right;">Сумма ($)</th>
-                <th>Доля (%)</th>
+                <th style="text-align: right;">Сумма ($)</th>
+                <th>Доля</th>
                 <th style="text-align: center;">Оп.</th>
                 <th style="text-align: center;">Дата</th>
                 <th>Комментарий</th>
               </tr>
             </thead>
-            <tbody id="fin-tbody-detailed-expenses">
-              <!-- Rendered dynamically -->
-            </tbody>
+            <tbody id="fin-tbody-detailed-expenses"></tbody>
           </table>
         </div>
       </div>
 
-
-
-      <!-- 3. Bottom Section: Cash Flow Runway & Payment Calendar -->
-      <div class="glass-card" style="margin-bottom: 24px; padding: 22px; border-left: 4px solid var(--accent-amber);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+      <!-- 4. Платежный календарь -->
+      <div class="section-block">
+        <div class="section-head">
           <div>
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <h3 style="font-size: 18px; font-weight: 800; font-family: var(--font-heading); color: var(--text-main); margin: 0;">
-                📅 Платежный Календарь & Обязательства (Cash Flow Runway)
-              </h3>
-              <span style="font-size: 11px; background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); padding: 3px 10px; border-radius: 12px; font-weight: 700; border: 1px solid rgba(251, 191, 36, 0.3);">
-                Система Lean Cash Flow
-              </span>
-            </div>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0;">
-              График выплат подрядчикам, контроль авансов и расчет удержаний с понедельничных выводов OnlyFans
-            </p>
+            <h3 class="section-title">Календарь выплат</h3>
+            <p class="section-sub">График оплат подрядчикам, софту и команде.</p>
           </div>
           <div style="display: flex; gap: 14px; align-items: center; font-size: 12px; font-family: var(--font-mono); color: var(--text-muted); flex-wrap: wrap;">
-            <span>Выводы OF: <strong style="color: var(--primary);">Каждый Понедельник</strong></span>
-            <span>•</span>
-            <span>Выплаты чаттерам: <strong style="color: var(--accent-green);">15 и 31 числа</strong></span>
+            <span>Выводы OF · каждый понедельник</span>
+            <span>Чаттеры · 15 и 31 числа</span>
           </div>
         </div>
 
-        <!-- Contractors & Recurring Outflows -->
-        <div>
-          <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em;">
-            Ближайшие выплаты подрядчикам & софт (график траншей):
-          </div>
-          <div id="fin-contractors-runway" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px;">
-            <!-- Rendered dynamically -->
-          </div>
-        </div>
+        <div id="fin-contractors-runway" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px;"></div>
       </div>
 
-
-      <!-- 1. Реестр Финансовых Записей (Большое окно на всю ширину) -->
-      <div class="glass-card" style="padding: 24px; margin-bottom: 24px; border-left: 4px solid var(--primary);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-            <h3 style="font-size: 18px; font-weight: 800; font-family: var(--font-heading); color: var(--text-main); margin: 0;">
-              📋 Реестр Финансовых Записей (Касса)
-            </h3>
-            <span id="fin-tx-count-badge" style="font-size: 12px; font-family: var(--font-mono); background: rgba(56, 189, 248, 0.15); color: var(--primary); padding: 4px 10px; border-radius: 12px; font-weight: 700; border: 1px solid rgba(56, 189, 248, 0.3);">
-              0 записей
-            </span>
-            <select id="fin-filter-type" class="custom-select" style="font-size: 12px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border-color); color: var(--text-main); background: #283042;">
-              <option value="all">Все операции</option>
-              <option value="Доход">📈 Только доходы</option>
-              <option value="Расход">📉 Только расходы</option>
+      <!-- 5. Реестр операций -->
+      <div class="section-block">
+        <div class="section-head" style="align-items: center;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <h3 class="section-title">Реестр операций</h3>
+            <span id="fin-tx-count-badge" class="badge-neutral">0 записей</span>
+            <select id="fin-filter-type" class="custom-select" style="font-size: 12px; padding: 5px 10px;">
+              <option value="all">Все типы</option>
+              <option value="Доход">Доходы</option>
+              <option value="Расход">Расходы</option>
             </select>
-            <select id="fin-filter-cat" class="custom-select" style="font-size: 12px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border-color); color: var(--text-main); background: #283042;">
+            <select id="fin-filter-cat" class="custom-select" style="font-size: 12px; padding: 5px 10px;">
               <option value="all">Все категории</option>
-              <option value="paypal">🅿️ Только PayPal</option>
-              <option value="Выплаты OnlyFans">💵 Выплаты OF</option>
-              <option value="Комиссии и вывод">💳 Комиссии</option>
-              <option value="Трафик">🎯 Трафик</option>
-              <option value="Выплаты моделям">👑 Выплаты моделям</option>
-              <option value="Зарплаты">👥 Зарплаты (Чаттеры / CEO)</option>
+              <option value="paypal">PayPal</option>
+              <option value="Выплаты OnlyFans">Выплаты OF</option>
+              <option value="Комиссии и вывод">Комиссии</option>
+              <option value="Трафик">Трафик</option>
+              <option value="Выплаты моделям">Выплаты моделям</option>
+              <option value="Зарплаты">Зарплаты</option>
             </select>
           </div>
-          <div style="display: flex; gap: 8px; align-items: center;">
-            <button id="btn-fin-clean-duplicates" class="btn" style="padding: 6px 12px; font-size: 12px; background: rgba(244, 63, 94, 0.12); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: var(--radius-sm); cursor: pointer; font-weight: 600;" title="Удалить все одинаковые строки-дубликаты">
-              🧹 Очистить дубликаты
-            </button>
-          </div>
+          <button id="btn-fin-clean-duplicates" class="btn-ghost-danger" title="Удалить одинаковые строки">
+            Удалить дубликаты
+          </button>
         </div>
 
-        <div class="table-container scrollable-slider" style="max-height: 560px; overflow-y: auto;">
-          <table class="data-table" style="font-size: 13px; min-width: 860px; width: 100%;">
+        <div class="table-container scrollable-slider" style="max-height: 540px; overflow-y: auto;">
+          <table class="data-table" style="min-width: 860px; width: 100%;">
             <thead>
-              <tr style="background: #2a3142;">
+              <tr>
                 <th style="min-width: 105px;">Дата</th>
-                <th style="min-width: 90px;">Тип</th>
-                <th style="min-width: 170px;">Категория</th>
-                <th style="min-width: 170px;">Модель / Проект</th>
-                <th style="min-width: 120px; text-align: right;">Сумма ($)</th>
-                <th>Комментарий / Детали</th>
-                <th style="text-align: right; min-width: 100px;">Действие</th>
+                <th style="min-width: 85px;">Тип</th>
+                <th style="min-width: 165px;">Категория</th>
+                <th style="min-width: 165px;">Модель / Канал</th>
+                <th style="min-width: 115px; text-align: right;">Сумма ($)</th>
+                <th>Комментарий</th>
+                <th style="text-align: right; min-width: 72px;"></th>
               </tr>
             </thead>
-            <tbody id="fin-tbody-transactions">
-              <!-- Rendered dynamically -->
-            </tbody>
+            <tbody id="fin-tbody-transactions"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- 2. Форма внесения операции (Расположена ниже) -->
-      <div class="glass-card" style="padding: 24px; border-left: 4px solid var(--accent-green); background: rgba(16, 185, 129, 0.02);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+      <!-- 6. Новая операция -->
+      <div class="section-block" style="margin-bottom: 0;">
+        <div class="section-head" style="align-items: center;">
           <div>
-            <h3 style="font-size: 17px; font-weight: 800; font-family: var(--font-heading); color: var(--text-main); margin: 0; display: flex; align-items: center; gap: 8px;">
-              ➕ Внести финансовую операцию в кассу
-            </h3>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0;">
-              Ручное добавление дохода или расхода с мгновенным пересчетом баланса и аналитики
-            </p>
+            <h3 class="section-title">Новая операция</h3>
+            <p class="section-sub">Добавление записи в кассу с пересчетом отчетов.</p>
           </div>
-          <!-- Type switch pills -->
-          <div style="display: flex; gap: 8px; background: #283042; padding: 4px; border-radius: 8px; border: 1px solid #353e52;">
-            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; color: var(--accent-rose); font-weight: 700; padding: 4px 10px; border-radius: 6px;">
-              <input type="radio" name="finance-tx-type" value="Расход" checked /> Расход (−)
+          <div style="display: flex; gap: 4px; background: var(--bg-elevated); padding: 3px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; color: var(--text-secondary); font-weight: 500; padding: 5px 10px;">
+              <input type="radio" name="finance-tx-type" value="Расход" checked /> Расход
             </label>
-            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; color: var(--accent-green); font-weight: 700; padding: 4px 10px; border-radius: 6px;">
-              <input type="radio" name="finance-tx-type" value="Доход" /> Доход (+)
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; color: var(--text-secondary); font-weight: 500; padding: 5px 10px;">
+              <input type="radio" name="finance-tx-type" value="Доход" /> Доход
             </label>
           </div>
         </div>
 
         <form id="form-add-finance-tx">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 14px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px;">
             <div>
-              <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">Дата операции</label>
-              <input type="date" id="finance-tx-date" class="custom-select" style="width: 100%; padding: 8px 12px; background: #283042; border: 1px solid #353e52; color: #f8fafc;" required />
+              <label style="font-size: 11px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px;">Дата</label>
+              <input type="date" id="finance-tx-date" class="custom-select" style="width: 100%;" required />
             </div>
 
             <div>
-              <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">Категория</label>
-              <select id="finance-tx-category" class="custom-select" style="width: 100%; padding: 8px 12px; background: #283042; border: 1px solid #353e52; color: #f8fafc;" required>
-                <!-- Rendered dynamically -->
-              </select>
+              <label style="font-size: 11px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px;">Категория</label>
+              <select id="finance-tx-category" class="custom-select" style="width: 100%;" required></select>
             </div>
 
             <div>
-              <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">Сумма ($)</label>
-              <input type="number" id="finance-tx-amount" step="0.01" min="0.01" placeholder="150.00" class="custom-select" style="width: 100%; padding: 8px 12px; font-family: var(--font-mono); font-weight: 700; background: #283042; border: 1px solid #353e52; color: #f8fafc;" required />
+              <label style="font-size: 11px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px;">Сумма ($)</label>
+              <input type="number" id="finance-tx-amount" step="0.01" min="0.01" placeholder="0.00" class="custom-select" style="width: 100%; font-family: var(--font-mono);" required />
             </div>
 
             <div>
-              <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">Модель / Проект</label>
-              <select id="finance-tx-model" class="custom-select" style="width: 100%; padding: 8px 12px; background: #283042; border: 1px solid #353e52; color: #f8fafc;">
+              <label style="font-size: 11px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px;">Модель / Канал</label>
+              <select id="finance-tx-model" class="custom-select" style="width: 100%;">
                 <option value="Lolly (Lollysunnery)">Lolly (Lollysunnery)</option>
                 <option value="Lolly (1lollyhere)">Lolly (1lollyhere)</option>
                 <option value="Eva Blush">Eva Blush</option>
                 <option value="Lila (angelkiss)">Lila (angelkiss)</option>
                 <option value="Eva Pinky (Fansly)">Eva Pinky (Fansly)</option>
+                <option value="PayPal">PayPal</option>
                 <option value="Agency Core (Общие)">Agency Core (Общие)</option>
               </select>
             </div>
           </div>
 
-          <!-- Дополнительное поле комиссии вывода для доходов -->
-          <div id="finance-fee-group" style="display: none; margin-bottom: 14px; padding: 12px 14px; background: rgba(244, 63, 94, 0.06); border: 1px dashed rgba(244, 63, 94, 0.3); border-radius: 8px;">
-            <label style="font-size: 11px; color: var(--accent-rose); font-weight: 700; display: block; margin-bottom: 4px;">
-              💳 Комиссия вывода / обнала (Paxum, P2P, крипта)
+          <div id="finance-fee-group" style="display: none; margin-bottom: 12px; padding: 12px 14px; background: var(--bg-elevated); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm);">
+            <label style="font-size: 11px; color: var(--accent-rose); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px;">
+              Комиссия вывода (Paxum, P2P)
             </label>
-            <input type="number" id="finance-tx-fee" step="0.01" min="0" placeholder="Например: 250.00 (или 0 если нет)" class="custom-select" style="width: 100%; padding: 7px 12px; font-family: var(--font-mono); background: #283042; border: 1px solid #353e52; color: #f8fafc;" />
-            <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
-              Система автоматически запишет эту комиссию в расход «Комиссии и вывод», и в кассу зачислится чистая сумма.
+            <input type="number" id="finance-tx-fee" step="0.01" min="0" placeholder="0.00" class="custom-select" style="width: 100%; font-family: var(--font-mono);" />
+            <div style="font-size: 11px; color: var(--text-dim); margin-top: 4px;">
+              Автоматически запишется отдельной строкой в «Комиссии и вывод».
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: end;">
+          <div style="display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end;">
             <div>
-              <label style="font-size: 12px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">Комментарий / Примечание</label>
-              <input type="text" id="finance-tx-desc" placeholder="Например: Пакет Reddit аккаунтов, софт CRM, транш" class="custom-select" style="width: 100%; padding: 8px 12px; background: #283042; border: 1px solid #353e52; color: #f8fafc;" />
+              <label style="font-size: 11px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 5px;">Комментарий</label>
+              <input type="text" id="finance-tx-desc" placeholder="Назначение платежа или детали" class="custom-select" style="width: 100%;" />
             </div>
 
-            <button type="submit" class="btn-action btn-primary" style="padding: 9px 26px; font-size: 13px; font-weight: 700; white-space: nowrap; height: 38px;">
-              💾 Записать операцию
+            <button type="submit" class="btn-action btn-primary" style="padding: 8px 20px; white-space: nowrap; height: 35px;">
+              Записать
             </button>
           </div>
         </form>
@@ -740,7 +581,7 @@
 
   </main>
 
-  <div id="toast" class="toast">✅ Скопировано в буфер обмена!</div>
+  <div id="toast" class="toast">Скопировано</div>
 
   <script src="xlsx.full.min.js"></script>
   <script type="module" src="app.js"></script>

@@ -48,7 +48,7 @@ export const FINANCE_PROJECTS = [
   {
     id: 'polina',
     name: 'Проект Полина',
-    shortName: '👑 Полина (OF + FA)',
+    shortName: 'Полина (OF + FA)',
     subtitle: 'Lollysunnery · Eva Blush · 1lollyhere · Eva Pinky (Fansly)',
     color: '#a855f7',
     modelIds: ['sunnery', 'blush', '1lolly', 'fansly']
@@ -827,9 +827,9 @@ class FinanceManager {
 
     const groups = {
       payroll: { id: 'payroll', label: '👥 Зарплаты и Выплаты', sub: 'Чаттеры, Модели, Тимлид', amount: 0, count: 0, color: '#a855f7', tint: 'rgba(168, 85, 247, 0.08)' },
-      fees: { id: 'fees', label: '💳 Комиссии и Вывод', sub: 'Paxum / P2P, переводы', amount: 0, count: 0, color: '#f59e0b', tint: 'rgba(245, 158, 11, 0.08)' },
-      traffic: { id: 'traffic', label: '🎯 Трафик и Маркетинг', sub: 'OFTV, FYP, Reddit, SFS', amount: 0, count: 0, color: '#ec4899', tint: 'rgba(236, 72, 153, 0.08)' },
-      opex: { id: 'opex', label: '🏢 Софт и Операционка', sub: 'OnlyMonster CRM, DMCA, прочее', amount: 0, count: 0, color: '#38bdf8', tint: 'rgba(56, 189, 248, 0.08)' }
+      fees: { id: 'fees', label: 'Комиссии и вывод', sub: 'Paxum, P2P, переводы', amount: 0, count: 0, color: '#d29922', tint: 'rgba(210, 153, 34, 0.06)' },
+      traffic: { id: 'traffic', label: 'Трафик и маркетинг', sub: 'OFTV, FYP, Reddit, SFS', amount: 0, count: 0, color: '#5b8def', tint: 'rgba(91, 141, 239, 0.06)' },
+      opex: { id: 'opex', label: 'Софт и опекс', sub: 'OnlyMonster, DMCA, прочее', amount: 0, count: 0, color: '#8b95a7', tint: 'rgba(139, 149, 167, 0.06)' }
     };
 
     const detailedMap = {};
@@ -1671,7 +1671,7 @@ export function initFinanceModule() {
             📄 По анкетам (${matrixModels.length})
           </button>
           <button class="btn-unit-mode" data-mode="projects" style="padding: 5px 12px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; cursor: pointer; background: ${currentUnitMatrixMode === 'projects' ? 'rgba(168, 85, 247, 0.24)' : 'transparent'}; color: ${currentUnitMatrixMode === 'projects' ? '#c084fc' : 'var(--text-muted)'};">
-            👑 По проектам (${FINANCE_PROJECTS.length})
+            По проектам (${FINANCE_PROJECTS.length})
           </button>
         </div>
       `;
@@ -1804,7 +1804,7 @@ export function initFinanceModule() {
                 Статья затрат / Метрика
               </th>
               <th style="min-width: 170px; background: rgba(56, 189, 248, 0.18); color: var(--primary); font-weight: 800; font-size: 13px; border-left: 2px solid var(--primary); border-right: 2px solid var(--primary); text-align: right; padding: 13px 16px;">
-                🏢 ВСЕ АГЕНТСТВО
+                ВСЕ АГЕНТСТВО
               </th>
               ${activeCols.map(col => `
                 <th style="min-width: 140px; text-align: right; font-size: 13px; color: #f8fafc; font-weight: 700; padding: 13px 16px;">
@@ -1814,17 +1814,17 @@ export function initFinanceModule() {
             </tr>
           </thead>
           <tbody>
-            ${renderRow(isProjectsMode ? '💵 Выведено по проекту' : '💵 Выведено со страницы', totalAgency.earned, s => s.earned, { isBold: true, color: 'var(--accent-green)' })}
-            ${renderRow('👑 Costs model (Выплаты моделям, факт)', totalAgency.costsModel, s => s.costsModel, { color: '#ec4899' })}
-            ${renderRow('💬 Costs operators (Чаттеры и тимлид, факт)', totalAgency.costsOperators, s => s.costsOperators, { color: '#a855f7' })}
-            ${renderRow('🎯 Costs marketing (Трафик)', totalAgency.costsMarketing, s => s.costsMarketing, { color: 'var(--accent-rose)' })}
-            ${renderRow('💳 Costs withdraw fee (Комиссия вывода)', totalAgency.costsFees, s => s.costsFees, { color: 'var(--accent-amber)' })}
-            ${renderRow('🏢 Agency costs USDT (Опекс/софт сплит)', totalAgency.agencyCosts, s => s.agencyCosts, { color: 'var(--text-muted)' })}
-            ${renderRow('👔 CEO / Управление (без сплита)', totalAgency.ceoSalary, () => null, { color: '#38bdf8' })}
-            ${renderRow('📉 Costs all $ (ИТОГО РАСХОДОВ)', totalAgency.costsAll, s => s.costsAll, { isBold: true, isHighlight: true, color: 'var(--text-main)' })}
-            ${renderRow('📊 Costs all % (Доля расходов)', totalAgency.costsAllPct, s => s.costsAllPct, { isBold: true, isPct: true, color: 'var(--text-muted)' })}
-            ${renderRow('🏆 GMP $ (Gross Margin Profit)', totalAgency.gmp, s => s.gmp, { isBold: true, isGmp: true })}
-            ${renderRow('📈 GMP % (Маржинальность)', totalAgency.gmpPct, s => s.gmpPct, { isBold: true, isPct: true, color: totalAgency.gmpPct >= 30 ? 'var(--accent-green)' : 'var(--accent-amber)' })}
+            ${renderRow(isProjectsMode ? 'Выведено по проекту' : 'Выведено со страницы', totalAgency.earned, s => s.earned, { isBold: true, color: 'var(--accent-green)' })}
+            ${renderRow('Выплаты моделям (факт)', totalAgency.costsModel, s => s.costsModel, { color: 'var(--text-secondary)' })}
+            ${renderRow('Чаттеры и тимлид (факт)', totalAgency.costsOperators, s => s.costsOperators, { color: 'var(--text-secondary)' })}
+            ${renderRow('Трафик и маркетинг', totalAgency.costsMarketing, s => s.costsMarketing, { color: 'var(--text-secondary)' })}
+            ${renderRow('Комиссии вывода', totalAgency.costsFees, s => s.costsFees, { color: 'var(--accent-amber)' })}
+            ${renderRow('Опекс и софт (сплит)', totalAgency.agencyCosts, s => s.agencyCosts, { color: 'var(--text-muted)' })}
+            ${renderRow('CEO / управление (без сплита)', totalAgency.ceoSalary, () => null, { color: 'var(--text-muted)' })}
+            ${renderRow('Итого расходов', totalAgency.costsAll, s => s.costsAll, { isBold: true, isHighlight: true, color: 'var(--text-main)' })}
+            ${renderRow('Доля расходов (%)', totalAgency.costsAllPct, s => s.costsAllPct, { isBold: true, isPct: true, color: 'var(--text-muted)' })}
+            ${renderRow('GMP ($)', totalAgency.gmp, s => s.gmp, { isBold: true, isGmp: true })}
+            ${renderRow('Маржинальность (%)', totalAgency.gmpPct, s => s.gmpPct, { isBold: true, isPct: true, color: totalAgency.gmpPct >= 30 ? 'var(--accent-green)' : 'var(--accent-amber)' })}
           </tbody>
         </table>
       `;
@@ -1870,7 +1870,7 @@ export function initFinanceModule() {
       const badgeStyle = isInc ? 'background: rgba(52, 211, 153, 0.15); color: var(--accent-green);' : 'background: rgba(248, 113, 113, 0.15); color: var(--accent-rose);';
       const isPaypal = (t.category || '').toLowerCase().includes('paypal') || (t.desc || '').toLowerCase().includes('paypal') || (t.desc || '').toLowerCase().includes('пейпал');
       const catBadge = isPaypal 
-        ? `<span style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">🅿️ PayPal</span>` 
+        ? `<span class="badge-neutral" style="color: var(--primary); border-color: rgba(91,141,239,0.3);">PayPal</span>` 
         : t.category;
 
       return `
@@ -2148,7 +2148,7 @@ export function initFinanceModule() {
 
     if (badge) {
       if (isUsdtBalanced) {
-        badge.textContent = '🟢 Сходится 100%';
+        badge.textContent = 'Сходится';
         badge.style.background = 'rgba(52, 211, 153, 0.15)';
         badge.style.color = 'var(--accent-green)';
         badge.style.border = '1px solid rgba(52, 211, 153, 0.3)';
@@ -2324,10 +2324,10 @@ export function initFinanceModule() {
         ${(() => {
           const periodTxs = manager.getFiltered() || [];
           const channels = [
-            { label: '💎 OnlyFans Полина (3 анкеты)', match: t => !/lila|fansly/i.test(t.model || '') && !/paypal|пейпал|прочий/i.test((t.category || '') + ' ' + (t.desc || '')) },
-            { label: '💎 OnlyFans Lila (angelkiss)', match: t => /lila/i.test(t.model || '') },
-            { label: '🦋 Fansly Eva Pinky (минус комса и 35%)', match: t => /fansly/i.test(t.model || '') },
-            { label: '🅿️ PayPal Lollysunnery', match: t => /paypal|пейпал|прочий/i.test((t.category || '') + ' ' + (t.desc || '')) }
+            { label: 'OnlyFans Полина (3 анкеты)', match: t => !/lila|fansly/i.test(t.model || '') && !/paypal|пейпал|прочий/i.test((t.category || '') + ' ' + (t.desc || '')) },
+            { label: 'OnlyFans Lila (angelkiss)', match: t => /lila/i.test(t.model || '') },
+            { label: 'Fansly Eva Pinky (минус комса и 35%)', match: t => /fansly/i.test(t.model || '') },
+            { label: 'PayPal', match: t => /paypal|пейпал|прочий/i.test((t.category || '') + ' ' + (t.desc || '')) }
           ];
           const isPlatFee = t => t.type === 'Расход' && /комисси/i.test(t.category || '') && !/agency/i.test(t.model || '');
           const isFanslyCut = t => t.type === 'Расход' && /выплаты моделям/i.test(t.category || '') && /fansly/i.test(t.model || '');
@@ -2354,7 +2354,7 @@ export function initFinanceModule() {
           return `
             <div style="margin-top: 14px; background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 12px 14px;">
               <div style="font-size: 12px; font-weight: 800; color: #34d399; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em;">
-                📥 Сверка реального прихода на кошелёк за период (без комиссий вывода и 35% Fansly)
+                Сверка реального прихода на кошелек за период (без комиссий вывода и 35% Fansly)
               </div>
               <table style="width: 100%; border-collapse: collapse;">
                 <thead>
@@ -2513,7 +2513,7 @@ export function initFinanceModule() {
             📂 По группам
           </button>
           <button class="btn-expense-groupby" data-groupby="model" style="padding: 5px 12px; font-size: 11px; font-weight: 700; border-radius: 6px; border: none; cursor: pointer; background: ${currentExpenseGroupBy === 'model' ? 'rgba(56, 189, 248, 0.22)' : 'transparent'}; color: ${currentExpenseGroupBy === 'model' ? 'var(--primary)' : 'var(--text-muted)'};">
-            👑 По анкетам
+            По анкетам
           </button>
         </div>
       `;
@@ -2948,13 +2948,13 @@ export function initFinanceModule() {
       alert('Пожалуйста, вставьте URL развернутого веб-приложения Google Apps Script.');
       return;
     }
-    btnGsheetSaveSync.textContent = '⏳ Синхронизация...';
+    btnGsheetSaveSync.textContent = 'Синхронизация...';
     btnGsheetSaveSync.disabled = true;
 
     manager.saveGSheetUrl(url);
     const result = await manager.syncWithGoogleSheets(url);
 
-    btnGsheetSaveSync.textContent = '🔄 Синхронизировать';
+    btnGsheetSaveSync.textContent = 'Синхронизировать';
     btnGsheetSaveSync.disabled = false;
 
     if (result.success) {
@@ -3043,7 +3043,7 @@ export function initFinanceModule() {
   const initialGsheetUrl = manager.loadGSheetUrl();
   if (initialGsheetUrl) {
     if (badgeGsheet && manager.transactions.length === 0) {
-      badgeGsheet.textContent = '⏳ Загрузка данных из Google Таблицы...';
+      badgeGsheet.textContent = 'Загрузка из Google Sheets...';
       badgeGsheet.style.background = 'rgba(56, 189, 248, 0.15)';
       badgeGsheet.style.color = 'var(--primary)';
     }
