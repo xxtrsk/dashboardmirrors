@@ -4,7 +4,7 @@
 // Timur (exy sdof): $48.44 Total | PPV $0.00 | Tips $24.00 | OpenRate 0.00% | AvgPriceSold $0.00 | TRT 187.03s | Chats 125
 
 export const availableMonths = [
-  { key: '2026-12', label: 'Декабрь 2026 (1–21 Дек | План $16.55k)', isCurrent: true, totalDays: 31, daysPassed: 21 },
+  { key: '2026-12', label: 'Декабрь 2026 (1–21 Дек | План $17.05k)', isCurrent: true, totalDays: 31, daysPassed: 21 },
   { key: '2026-11', label: 'Ноябрь 2026 (Завершен Итог $16.6k с PP)', isCurrent: false, totalDays: 30, daysPassed: 30 },
   { key: '2026-10', label: 'Октябрь 2026 (Завершен Итог $18.35k с PP)', isCurrent: false, totalDays: 31, daysPassed: 31 },
   { key: '2026-09', label: 'Сентябрь 2026 (Завершен Итог $17.6k с PP)', isCurrent: false, totalDays: 30, daysPassed: 30 },
@@ -17,7 +17,10 @@ export const initialConfig = [
   { id: '47892', modelName: 'Lolly (1lollyhere)', page: '1lollyhere', chatters: ['hinata hyuga', 'karina @sanesskio', 'Igor (Игорь)'] },
   { id: '30201', modelName: 'Eva Blush', page: 'evablush', chatters: ['karina @sanesskio', 'hinata hyuga', 'Igor (Игорь)'] },
   { id: '4967', modelName: 'Lila (angelkiss)', page: 'angelkiss', chatters: ['hinata hyuga', 'Igor (Игорь)'] },
-  { id: '77304', modelName: 'Eva Pinky (Fansly)', page: 'evapinky', chatters: ['karina @sanesskio'] }
+  { id: '77304', modelName: 'Eva Pinky (Fansly)', page: 'evapinky', chatters: ['karina @sanesskio'] },
+  { id: '88101', modelName: 'Lolly (Fansly)', page: 'lollysunnery (Fansly)', chatters: [] },
+  { id: '88102', modelName: 'Medi (medisiren)', page: 'medisiren', chatters: [] },
+  { id: '88103', modelName: 'Medi (callmemedi)', page: 'callmemedi', chatters: [] }
 ];
 
 export const modelPlansByMonth = {
@@ -26,7 +29,10 @@ export const modelPlansByMonth = {
     { id: '47892', name: 'Lolly (1lollyhere)', plan: 3250, totalBonusPool: 65, teamBonusPool: 65, kpiBonusPool: 0, teamPct: '100%', accountId: '47892' },
     { id: '30201', name: 'Eva Blush', plan: 4800, totalBonusPool: 96, teamBonusPool: 96, kpiBonusPool: 0, teamPct: '100%', accountId: '30201' },
     { id: '4967', name: 'Lila (angelkiss)', plan: 1000, totalBonusPool: 20, teamBonusPool: 20, kpiBonusPool: 0, teamPct: '100%', accountId: '4967' },
-    { id: '77304', name: 'Eva Pinky (Fansly)', plan: 1500, totalBonusPool: 30, teamBonusPool: 30, kpiBonusPool: 0, teamPct: '100%', accountId: '77304' }
+    { id: '77304', name: 'Eva Pinky (Fansly)', plan: 1500, totalBonusPool: 30, teamBonusPool: 30, kpiBonusPool: 0, teamPct: '100%', accountId: '77304' },
+    { id: '88101', name: 'Lolly (Fansly)', plan: 500, totalBonusPool: 10, teamBonusPool: 10, kpiBonusPool: 0, teamPct: '100%', accountId: '88101' },
+    { id: '88102', name: 'Medi (medisiren)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88102' },
+    { id: '88103', name: 'Medi (callmemedi)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88103' }
   ],
   '2026-11': [
     { id: '39856', name: 'Lolly (Lollysunnery)', plan: 6000, totalBonusPool: 120, teamBonusPool: 120, kpiBonusPool: 0, teamPct: '100%', accountId: '39856' },
@@ -702,6 +708,69 @@ export const initialModelWeekly = [
     apc: 1.90, 
     apv: 19.40, 
     arppu: 36.94 
+  },
+  { 
+    monthKey: '2026-12', 
+    week: '1–21 Дек', 
+    accountId: '88101', 
+    modelName: 'Lolly (Fansly)', 
+    totalRevenue: 115.87, 
+    plan: 500.00, 
+    goalProgressPct: 23.17, 
+    goalStatusPct: -44.57, 
+    runRate: 163.27, 
+    newFans: 474, 
+    spenders: 4, 
+    newSpenders: 4,
+    conversion: 0.84,
+    ppvRev: 98.68, 
+    tipsRev: 12.40, 
+    transactions: 9, 
+    apc: 2.25, 
+    apv: 12.87, 
+    arppu: 28.97 
+  },
+  { 
+    monthKey: '2026-12', 
+    week: '1–21 Дек', 
+    accountId: '88102', 
+    modelName: 'Medi (medisiren)', 
+    totalRevenue: 35.99, 
+    plan: 0.00, 
+    goalProgressPct: 0, 
+    goalStatusPct: 0, 
+    runRate: 50.71, 
+    newFans: 59, 
+    spenders: 2, 
+    newSpenders: 1,
+    conversion: 2.70,
+    ppvRev: 35.99, 
+    tipsRev: 0.00, 
+    transactions: 2, 
+    apc: 1.00, 
+    apv: 18.00, 
+    arppu: 18.00 
+  },
+  { 
+    monthKey: '2026-12', 
+    week: '1–21 Дек', 
+    accountId: '88103', 
+    modelName: 'Medi (callmemedi)', 
+    totalRevenue: 0.00, 
+    plan: 0.00, 
+    goalProgressPct: 0, 
+    goalStatusPct: 0, 
+    runRate: 0.00, 
+    newFans: 36, 
+    spenders: 0, 
+    newSpenders: 0,
+    conversion: 0.00,
+    ppvRev: 0.00, 
+    tipsRev: 0.00, 
+    transactions: 0, 
+    apc: 0.00, 
+    apv: 0.00, 
+    arppu: 0.00 
   },
   // NOVEMBER 1–30 CRM FINAL REPORT (WITH PAYPAL INCLUDED)
   { 

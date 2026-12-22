@@ -63,9 +63,9 @@ function getModelSummaries() {
     const factRevenue = weeklyRecords.reduce((acc, r) => acc + (r.totalRevenue || 0), 0);
     const latestRec = weeklyRecords[weeklyRecords.length - 1] || {};
     
-    const goalProgressPct = latestRec.goalProgressPct ? latestRec.goalProgressPct : (m.plan > 0 ? (factRevenue / m.plan) * 100 : 0);
-    const runRate = latestRec.runRate ? latestRec.runRate : (daysPassed > 0 ? (factRevenue / daysPassed) * daysInMonth : 0);
-    const goalStatusPct = latestRec.goalStatusPct !== undefined ? latestRec.goalStatusPct : (goalProgressPct - ((daysPassed / daysInMonth) * 100));
+    const goalProgressPct = m.plan > 0 ? (latestRec.goalProgressPct ? latestRec.goalProgressPct : (factRevenue / m.plan) * 100) : 0;
+    const runRate = latestRec.runRate !== undefined ? latestRec.runRate : (daysPassed > 0 ? (factRevenue / daysPassed) * daysInMonth : 0);
+    const goalStatusPct = m.plan > 0 ? (latestRec.goalStatusPct !== undefined ? latestRec.goalStatusPct : (goalProgressPct - ((daysPassed / daysInMonth) * 100))) : 0;
 
     // Aggregate or cumulative CRM fields
     const newFans = latestRec.newFans !== undefined ? latestRec.newFans : weeklyRecords.reduce((acc, r) => acc + (r.newFans || 0), 0);
@@ -190,7 +190,7 @@ function renderHeaderInfo() {
   const cardSubtextEl = document.getElementById('dash-card-subtext-revenue');
   if (cardSubtextEl) {
     if (state.selectedMonthKey === '2026-12') {
-      cardSubtextEl.innerHTML = `Текущая выручка за ${daysPassed} дн. Декабря по всем 5 моделям (План $16.55k)`;
+      cardSubtextEl.innerHTML = `Текущая выручка за ${daysPassed} дн. Декабря по всем 8 анкетам (План $17.05k)`;
     } else if (state.selectedMonthKey === '2026-11') {
       cardSubtextEl.innerHTML = daysPassed >= 30
         ? `Итоговая выручка за 30 дн. Ноября по всем 5 моделям <br><span style="color: var(--accent-purple); font-weight: 600;">(включая +$860.49 PayPal: Sunnery $585.49 + 1lolly $275.00 | План $16.6k | Факт $16,597.65 — Выполнение 100.0%)</span>`
@@ -233,8 +233,8 @@ function renderMainDashboard() {
           <div style="font-family: var(--font-heading); font-size: 18px; font-weight: 700;">
             👑 ${m.name}
           </div>
-          <span class="badge ${m.goalStatusPct >= 0 ? 'badge-on-schedule' : 'badge-behind'}">
-            ${m.goalStatusPct >= 0 ? '🟢 На графике' : '🔴 Отстает'} (${m.goalStatusPct >= 0 ? '+' : ''}${m.goalStatusPct.toFixed(1)}%)
+          <span class="badge ${m.plan === 0 ? '' : (m.goalStatusPct >= 0 ? 'badge-on-schedule' : 'badge-behind')}">
+            ${m.plan === 0 ? 'Запуск' : `${m.goalStatusPct >= 0 ? '🟢 На графике' : '🔴 Отстает'} (${m.goalStatusPct >= 0 ? '+' : ''}${m.goalStatusPct.toFixed(1)}%)`}
           </span>
         </div>
         
@@ -243,17 +243,17 @@ function renderMainDashboard() {
         </div>
         
         <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; align-items: center;">
-          <span>План: <strong class="plan-pill-sm">${formatCurrency(m.plan)}</strong></span>
+          <span>План: <strong class="plan-pill-sm">${m.plan > 0 ? formatCurrency(m.plan) : 'Без плана'}</strong></span>
           <span>Прогноз: <strong style="color: var(--primary); font-family: var(--font-mono); font-size: 13px; font-weight: 600;">${formatCurrency(m.runRate)}</strong></span>
         </div>
 
         <!-- Progress Bar -->
         <div class="progress-bar-bg" style="height: 8px;">
-          <div class="progress-bar-fill" style="width: ${Math.min(m.goalProgressPct, 100)}%;"></div>
+          <div class="progress-bar-fill" style="width: ${m.plan > 0 ? Math.min(m.goalProgressPct, 100) : 0}%;"></div>
         </div>
         <div style="display: flex; justify-content: space-between; font-size: 11px; margin-top: 6px;">
           <span style="color: var(--text-muted);">Выполнение</span>
-          <div style="font-weight: 600; color: var(--accent-amber);">${formatPercent(m.goalProgressPct)}</div>
+          <div style="font-weight: 600; color: var(--accent-amber);">${m.plan > 0 ? formatPercent(m.goalProgressPct) : '—'}</div>
         </div>
 
         <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
@@ -271,16 +271,14 @@ function renderMainDashboard() {
     modelTableBody.innerHTML = models.map(m => `
       <tr>
         <td style="font-weight: 700; color: var(--text-main);">${m.name}</td>
-        <td><span class="plan-pill">${formatCurrency(m.plan)}</span></td>
+        <td><span class="plan-pill">${m.plan > 0 ? formatCurrency(m.plan) : 'Без плана'}</span></td>
         <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent-green);">${formatCurrency(m.totalRevenue)}</td>
         <td style="font-family: var(--font-mono); font-weight: 600; color: var(--primary);">${formatCurrency(m.runRate)}</td>
         <td>
-          <span class="badge-status ${m.goalProgressPct >= 35 ? 'badge-green' : 'badge-amber'}">
-            ${formatPercent(m.goalProgressPct)}
-          </span>
+          ${m.plan > 0 ? `<span class="badge-status ${m.goalProgressPct >= 35 ? 'badge-green' : 'badge-amber'}">${formatPercent(m.goalProgressPct)}</span>` : `<span style="color: var(--text-muted);">—</span>`}
         </td>
-        <td style="font-family: var(--font-mono); color: ${m.goalStatusPct >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)'};">
-          ${m.goalStatusPct >= 0 ? '+' : ''}${m.goalStatusPct.toFixed(1)}%
+        <td style="font-family: var(--font-mono); color: ${m.plan === 0 ? 'var(--text-muted)' : (m.goalStatusPct >= 0 ? 'var(--accent-green)' : 'var(--accent-rose)')};">
+          ${m.plan > 0 ? `${m.goalStatusPct >= 0 ? '+' : ''}${m.goalStatusPct.toFixed(1)}%` : 'Запуск'}
         </td>
         <td>${m.newFans}</td>
         <td>${m.spenders}</td>

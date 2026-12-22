@@ -40,6 +40,9 @@ export const FINANCE_MODELS = [
   'Eva Blush',
   'Lila (angelkiss)',
   'Eva Pinky (Fansly)',
+  'Lolly (Fansly)',
+  'Medi (medisiren)',
+  'Medi (callmemedi)',
   'PayPal',
   'Agency Core (Общие)'
 ];
@@ -49,9 +52,9 @@ export const FINANCE_PROJECTS = [
     id: 'polina',
     name: 'Проект Полина',
     shortName: 'Полина (OF + FA)',
-    subtitle: 'Lollysunnery · Eva Blush · 1lollyhere · Eva Pinky (Fansly)',
+    subtitle: 'Lollysunnery · Eva Blush · 1lollyhere · Eva Pinky · Lolly (Fansly)',
     color: '#a855f7',
-    modelIds: ['sunnery', 'blush', '1lolly', 'fansly']
+    modelIds: ['sunnery', 'blush', '1lolly', 'fansly', 'lolly_fansly']
   },
   {
     id: 'lila',
@@ -60,6 +63,14 @@ export const FINANCE_PROJECTS = [
     subtitle: 'Lila (angelkiss) — OnlyFans',
     color: '#38bdf8',
     modelIds: ['lila']
+  },
+  {
+    id: 'medi',
+    name: 'Проект Medi',
+    shortName: 'Medi (OF)',
+    subtitle: 'medisiren · callmemedi — OnlyFans',
+    color: '#10b981',
+    modelIds: ['medisiren', 'callmemedi']
   }
 ];
 
@@ -709,11 +720,14 @@ class FinanceManager {
   // 2. Сверка выручки и выплат по анкетам за выбранный период (CRM vs Выводы)
   calculateModelEarningsReconciliation(selectedPeriod = this.selectedPeriod, txList = this.getFiltered()) {
     const targetModels = [
-      { id: 'sunnery', name: 'Lolly (Lollysunnery)', shortName: 'Lollysunnery', matchKeys: ['sunnery', 'lollysunnery', '39856'] },
-      { id: 'blush', name: 'Eva Blush', shortName: 'Eva Blush', matchKeys: ['blush', 'eva blush', '48123'] },
-      { id: '1lolly', name: 'Lolly (1lollyhere)', shortName: '1lollyhere', matchKeys: ['1lolly', '1lollyhere', '47892'] },
-      { id: 'fansly', name: 'Eva Pinky (Fansly)', shortName: 'Eva Fansly', matchKeys: ['fansly', 'eva pinky'] },
-      { id: 'lila', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '49015'] },
+      { id: 'sunnery', accountId: '39856', name: 'Lolly (Lollysunnery)', shortName: 'Lollysunnery', matchKeys: ['lollysunnery', '39856'] },
+      { id: 'blush', accountId: '30201', name: 'Eva Blush', shortName: 'Eva Blush', matchKeys: ['blush', 'eva blush', '30201', '48123'] },
+      { id: '1lolly', accountId: '47892', name: 'Lolly (1lollyhere)', shortName: '1lollyhere', matchKeys: ['1lolly', '1lollyhere', '47892'] },
+      { id: 'fansly', accountId: '77304', name: 'Eva Pinky (Fansly)', shortName: 'Eva Fansly', matchKeys: ['eva pinky', 'evapinky', '77304'] },
+      { id: 'lolly_fansly', accountId: '88101', name: 'Lolly (Fansly)', shortName: 'Lolly Fansly', matchKeys: ['lolly (fansly)', 'lolly fansly', '88101'] },
+      { id: 'lila', accountId: '4967', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '4967', '49015'] },
+      { id: 'medisiren', accountId: '88102', name: 'Medi (medisiren)', shortName: 'Medi (siren)', matchKeys: ['medisiren', '88102'] },
+      { id: 'callmemedi', accountId: '88103', name: 'Medi (callmemedi)', shortName: 'Medi (callme)', matchKeys: ['callmemedi', '88103'] },
       { id: 'paypal', name: 'PayPal', shortName: 'PayPal', matchKeys: ['paypal', 'пейпал'] }
     ];
 
@@ -753,6 +767,7 @@ class FinanceManager {
 
       // Если в CRM-импортах есть недельные данные выручки — учитываем их
       const matchingCrm = crmRows.filter(r => {
+        if (m.accountId && r.accountId) return r.accountId === m.accountId;
         if (r.modelName === m.name) return true;
         const low = (r.modelName || '').toLowerCase();
         return m.matchKeys.some(k => low.includes(k));
@@ -1495,11 +1510,14 @@ export function initFinanceModule() {
     const projectCardsContainer = document.getElementById('fin-projects-pnl-cards');
 
     const matrixModels = [
-      { id: 'sunnery', name: 'Lolly (Lollysunnery)', shortName: 'Lollysunnery', matchKeys: ['sunnery', 'lollysunnery', '39856'] },
-      { id: 'blush', name: 'Eva Blush', shortName: 'Eva Blush', matchKeys: ['blush', 'eva blush', '48123'] },
-      { id: '1lolly', name: 'Lolly (1lollyhere)', shortName: '1lollyhere', matchKeys: ['1lolly', '1lollyhere', '47892'] },
-      { id: 'fansly', name: 'Eva Pinky (Fansly)', shortName: 'Eva Fansly', matchKeys: ['fansly', 'eva pinky'] },
-      { id: 'lila', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '49015'] },
+      { id: 'sunnery', accountId: '39856', name: 'Lolly (Lollysunnery)', shortName: 'Lollysunnery', matchKeys: ['lollysunnery', '39856'] },
+      { id: 'blush', accountId: '30201', name: 'Eva Blush', shortName: 'Eva Blush', matchKeys: ['blush', 'eva blush', '30201', '48123'] },
+      { id: '1lolly', accountId: '47892', name: 'Lolly (1lollyhere)', shortName: '1lollyhere', matchKeys: ['1lolly', '1lollyhere', '47892'] },
+      { id: 'fansly', accountId: '77304', name: 'Eva Pinky (Fansly)', shortName: 'Eva Fansly', matchKeys: ['eva pinky', 'evapinky', '77304'] },
+      { id: 'lolly_fansly', accountId: '88101', name: 'Lolly (Fansly)', shortName: 'Lolly Fansly', matchKeys: ['lolly (fansly)', 'lolly fansly', '88101'] },
+      { id: 'lila', accountId: '4967', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '4967', '49015'] },
+      { id: 'medisiren', accountId: '88102', name: 'Medi (medisiren)', shortName: 'Medi (siren)', matchKeys: ['medisiren', '88102'] },
+      { id: 'callmemedi', accountId: '88103', name: 'Medi (callmemedi)', shortName: 'Medi (callme)', matchKeys: ['callmemedi', '88103'] },
       { id: 'paypal', name: 'PayPal', shortName: 'PayPal', matchKeys: ['paypal', 'пейпал'] }
     ];
 
