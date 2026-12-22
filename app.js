@@ -290,13 +290,114 @@ function renderMainDashboard() {
     `).join('');
   }
 
-  // Chatter Performance Table
+  // Chatter Performance Table (supports both per-model KPI mode and aggregated mode without account split)
+  const aggregatedChatters = state.chatterWeekly.filter(cw => cw.monthKey === state.selectedMonthKey && cw.isAggregated);
   const chatterSection = document.getElementById('chatter-performance-section');
-  if (chatterSection) {
-    chatterSection.style.display = chatters.length > 0 ? '' : 'none';
-  }
+  const chatterThead = document.getElementById('thead-chatter-summary');
+  const chatterSubtitle = document.getElementById('chatter-section-subtitle');
   const chatterTableBody = document.getElementById('tbody-chatter-summary') || document.getElementById('chatter-perf-table-body');
-  if (chatterTableBody) {
+
+  if (chatterSection) {
+    chatterSection.style.display = (chatters.length > 0 || aggregatedChatters.length > 0) ? '' : 'none';
+  }
+
+  if (chatterTableBody && aggregatedChatters.length > 0 && chatters.length === 0) {
+    if (chatterSubtitle) {
+      chatterSubtitle.textContent = 'Сводные метрики по всем анкетам (без разделения по страницам)';
+    }
+    if (chatterThead) {
+      chatterThead.innerHTML = `
+        <tr>
+          <th>Чаттер</th>
+          <th>Анкет</th>
+          <th>Часы (Clocked)</th>
+          <th>Продажи ($)</th>
+          <th>Impact</th>
+          <th>$/час</th>
+          <th>Run Rate</th>
+          <th>TRT</th>
+          <th>PPV (Отпр / Купл)</th>
+          <th>Open Rate</th>
+          <th>Avg PPV</th>
+          <th>Покупатели</th>
+        </tr>
+      `;
+    }
+
+    const totalSalesAll = aggregatedChatters.reduce((s, r) => s + (r.totalSales || 0), 0);
+    const totalHoursAll = aggregatedChatters.reduce((s, r) => s + (r.clockedHours || 0), 0);
+    const totalPPVSentAll = aggregatedChatters.reduce((s, r) => s + (r.ppvSent || 0), 0);
+    const totalPPVSoldAll = aggregatedChatters.reduce((s, r) => s + (r.ppvSold || 0), 0);
+    const totalPPVSalesAll = aggregatedChatters.reduce((s, r) => s + (r.ppvSales || 0), 0);
+    const totalSpendersAll = aggregatedChatters.reduce((s, r) => s + (r.spenders || 0), 0);
+    const totalRunRateAll = daysPassed > 0 ? (totalSalesAll / daysPassed) * daysInMonth : 0;
+    const avgOpenRateAll = totalPPVSentAll > 0 ? (totalPPVSoldAll / totalPPVSentAll) * 100 : 0;
+    const avgPPVAll = totalPPVSoldAll > 0 ? (totalPPVSalesAll / totalPPVSoldAll) : 0;
+    const totalHrsInt = Math.floor(totalHoursAll);
+    const totalMinsInt = Math.round((totalHoursAll - totalHrsInt) * 60);
+
+    const rowsHtml = aggregatedChatters.map(r => {
+      const perHour = r.clockedHours > 0 ? (r.totalSales / r.clockedHours) : 0;
+      const runRate = daysPassed > 0 ? (r.totalSales / daysPassed) * daysInMonth : 0;
+      const trtColor = r.trt <= 180 ? 'var(--accent-green)' : (r.trt <= 260 ? 'var(--text-main)' : 'var(--accent-rose)');
+      const orClass = r.openRate >= 35 ? 'badge-green' : 'badge-amber';
+
+      return `
+        <tr>
+          <td style="font-weight: 700; color: var(--text-main);">${r.chatter}</td>
+          <td style="font-family: var(--font-mono); color: var(--text-muted);">${r.accountsCount}</td>
+          <td style="font-family: var(--font-mono); color: var(--text-muted);">${r.clockedTime}</td>
+          <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent-green);">${formatCurrency(r.totalSales)}</td>
+          <td><span class="plan-pill-sm">${r.impact.toFixed(1)}%</span></td>
+          <td style="font-family: var(--font-mono); font-weight: 600;">$${perHour.toFixed(2)}/ч</td>
+          <td style="font-family: var(--font-mono); color: var(--primary); font-weight: 600;">${formatCurrency(runRate)}</td>
+          <td style="font-family: var(--font-mono); font-weight: 600; color: ${trtColor};">${r.trtStr || `${Math.round(r.trt)}s`}</td>
+          <td style="font-family: var(--font-mono);">${r.ppvSent} / <strong>${r.ppvSold}</strong></td>
+          <td><span class="badge-status ${orClass}">${r.openRate.toFixed(1)}%</span></td>
+          <td style="font-family: var(--font-mono); font-weight: 600;">$${r.avgPriceSold.toFixed(2)}</td>
+          <td style="font-family: var(--font-mono);">${r.spenders} <span style="font-size: 11px; color: var(--text-muted);">(${r.newSpenders} нов.)</span></td>
+        </tr>
+      `;
+    }).join('');
+
+    const totalRowHtml = `
+      <tr style="border-top: 2px solid var(--border-color); font-weight: 700;">
+        <td style="color: var(--text-main);">ИТОГО (5 чаттеров)</td>
+        <td style="font-family: var(--font-mono); color: var(--text-muted);">—</td>
+        <td style="font-family: var(--font-mono); color: var(--text-main);">${totalHrsInt}h ${totalMinsInt}m</td>
+        <td style="font-family: var(--font-mono); color: var(--accent-green);">${formatCurrency(totalSalesAll)}</td>
+        <td><span class="plan-pill-sm">100.0%</span></td>
+        <td style="font-family: var(--font-mono);">$${(totalHoursAll > 0 ? totalSalesAll / totalHoursAll : 0).toFixed(2)}/ч</td>
+        <td style="font-family: var(--font-mono); color: var(--primary);">${formatCurrency(totalRunRateAll)}</td>
+        <td style="font-family: var(--font-mono); color: var(--text-muted);">—</td>
+        <td style="font-family: var(--font-mono);">${totalPPVSentAll} / <strong>${totalPPVSoldAll}</strong></td>
+        <td><span class="badge-status badge-green">${avgOpenRateAll.toFixed(1)}%</span></td>
+        <td style="font-family: var(--font-mono);">$${avgPPVAll.toFixed(2)}</td>
+        <td style="font-family: var(--font-mono);">${totalSpendersAll}</td>
+      </tr>
+    `;
+
+    chatterTableBody.innerHTML = rowsHtml + totalRowHtml;
+  } else if (chatterTableBody) {
+    if (chatterSubtitle) {
+      chatterSubtitle.textContent = 'Личные продажи к плану';
+    }
+    if (chatterThead) {
+      chatterThead.innerHTML = `
+        <tr>
+          <th>Чаттер</th>
+          <th>Модель</th>
+          <th>План ($)</th>
+          <th>Факт ($)</th>
+          <th>Выполнение</th>
+          <th>Run Rate</th>
+          <th>TRT (с)</th>
+          <th>Open Rate</th>
+          <th>Avg Price</th>
+          <th>Статус</th>
+        </tr>
+      `;
+    }
     chatterTableBody.innerHTML = chatters.map(c => {
       let statusMarkup = '';
       if (c.completionPct >= 98 || c.isGoalAchieved) {

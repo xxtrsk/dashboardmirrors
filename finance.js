@@ -1045,7 +1045,12 @@ class FinanceManager {
         const desc = (t.desc || '').toLowerCase();
         const cat = (t.category || '').toLowerCase();
         if (!cat.includes('чаттер') && !cat.includes('зарплат') && !desc.includes('чаттер')) return false;
-        return desc.includes(normName) || (normName.includes('тимур') && desc.includes('тимур')) || (normName.includes('karina') && desc.includes('карин'));
+        return desc.includes(normName)
+          || (normName.includes('тимур') && desc.includes('тимур'))
+          || (normName.includes('karina') && desc.includes('карин'))
+          || (normName.includes('hinata') && (desc.includes('влад') || desc.includes('hinata')))
+          || (normName.includes('messi') && (desc.includes('месси') || desc.includes('messi')))
+          || (normName.includes('lucas') && (desc.includes('лукас') || desc.includes('lucas')));
       });
 
       const paidAmount = matchingTxs.reduce((s, t) => s + (Number(t.amount) || 0), 0);
@@ -2856,7 +2861,7 @@ export function initFinanceModule() {
           <tr>
             <td style="font-weight: 700; color: var(--text-main); font-size: 13px;">${c.name}</td>
             <td style="font-size: 12px; color: var(--primary);">
-              ${c.accountsList.length > 0 ? c.accountsList.map(a => `<span style="display: inline-block; padding: 2px 6px; border-radius: 6px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); margin-right: 4px; font-size: 11px; font-family: var(--font-mono);">ID: ${a}</span>`).join('') : '—'}
+              ${c.accountsList.length > 0 ? c.accountsList.map(a => `<span style="display: inline-block; padding: 2px 6px; border-radius: 6px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); margin-right: 4px; font-size: 11px; font-family: var(--font-mono);">${/^\d+$/.test(a) ? 'ID: ' + a : a}</span>`).join('') : '—'}
             </td>
             <td style="font-family: var(--font-mono); font-size: 13px;">$${c.totalSales.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
             <td style="font-family: var(--font-mono); font-weight: 700; color: #a855f7; font-size: 13px;">$${c.dueAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
