@@ -190,7 +190,7 @@ function renderHeaderInfo() {
   const cardSubtextEl = document.getElementById('dash-card-subtext-revenue');
   if (cardSubtextEl) {
     if (state.selectedMonthKey === '2026-12') {
-      cardSubtextEl.innerHTML = `Текущая выручка за ${daysPassed} дн. Декабря по всем 8 анкетам (План $17.05k)`;
+      cardSubtextEl.innerHTML = `Текущая выручка за ${daysPassed} дн. Декабря по всем 8 анкетам (План $17.05k) <br><span style="color: var(--accent-purple); font-weight: 600;">(включая +$822.43 PayPal: Sunnery $576.60 + Blush $170.00 + 1lolly $75.83)</span>`;
     } else if (state.selectedMonthKey === '2026-11') {
       cardSubtextEl.innerHTML = daysPassed >= 30
         ? `Итоговая выручка за 30 дн. Ноября по всем 5 моделям <br><span style="color: var(--accent-purple); font-weight: 600;">(включая +$860.49 PayPal: Sunnery $585.49 + 1lolly $275.00 | План $16.6k | Факт $16,597.65 — Выполнение 100.0%)</span>`

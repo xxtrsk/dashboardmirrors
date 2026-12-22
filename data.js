@@ -4,7 +4,7 @@
 // Timur (exy sdof): $48.44 Total | PPV $0.00 | Tips $24.00 | OpenRate 0.00% | AvgPriceSold $0.00 | TRT 187.03s | Chats 125
 
 export const availableMonths = [
-  { key: '2026-12', label: 'Декабрь 2026 (1–21 Дек | План $17.05k)', isCurrent: true, totalDays: 31, daysPassed: 21 },
+  { key: '2026-12', label: 'Декабрь 2026 (1–21 Дек с PP | План $17.05k)', isCurrent: true, totalDays: 31, daysPassed: 21 },
   { key: '2026-11', label: 'Ноябрь 2026 (Завершен Итог $16.6k с PP)', isCurrent: false, totalDays: 30, daysPassed: 30 },
   { key: '2026-10', label: 'Октябрь 2026 (Завершен Итог $18.35k с PP)', isCurrent: false, totalDays: 31, daysPassed: 31 },
   { key: '2026-09', label: 'Сентябрь 2026 (Завершен Итог $17.6k с PP)', isCurrent: false, totalDays: 30, daysPassed: 30 },
@@ -603,69 +603,69 @@ export const initialChatterWeekly = [
 ];
 
 export const initialModelWeekly = [
-  // DECEMBER 1–21 LIVE REVENUE TRACKING (CRM REPORT)
+  // DECEMBER 1–21 LIVE REVENUE TRACKING (CRM REPORT + PAYPAL)
   { 
     monthKey: '2026-12', 
-    week: '1–21 Дек', 
+    week: '1–21 Дек (с PP)', 
     accountId: '39856', 
     modelName: 'Lolly (Lollysunnery)', 
-    totalRevenue: 3891.04, 
+    totalRevenue: 4467.64, // 3,891.04 CRM + 576.60 PP ($364.10 + $150 + $62.50)
     plan: 6000.00, 
-    goalProgressPct: 64.85, 
-    goalStatusPct: -2.89, // pace norm for 21/31 days is 67.74%
-    runRate: 5537.26, 
+    goalProgressPct: 74.46, 
+    goalStatusPct: 6.72, // pace norm for 21/31 days is 67.74%
+    runRate: 6388.43, 
     newFans: 410, 
     spenders: 53, 
     newSpenders: 13,
     conversion: 3.34,
     ppvRev: 3101.29, // 3035.57 chat + 65.72 priority
-    tipsRev: 789.75, 
-    transactions: 166, 
-    apc: 3.13, 
-    apv: 23.44, 
-    arppu: 73.42 
+    tipsRev: 1366.35, // 789.75 CRM + 576.60 PP
+    transactions: 169, // 166 CRM + 3 PP
+    apc: 3.19, 
+    apv: 26.44, 
+    arppu: 84.30 
   },
   { 
     monthKey: '2026-12', 
-    week: '1–21 Дек', 
+    week: '1–21 Дек (с PP)', 
     accountId: '30201', 
     modelName: 'Eva Blush', 
-    totalRevenue: 3112.49, 
+    totalRevenue: 3282.49, // 3,112.49 CRM + 170.00 PP ($45 + $75 + $50)
     plan: 4800.00, 
-    goalProgressPct: 64.84, 
-    goalStatusPct: -2.90, 
-    runRate: 4609.60, 
+    goalProgressPct: 68.39, 
+    goalStatusPct: 0.64, 
+    runRate: 4860.55, 
     newFans: 546, 
     spenders: 54, 
     newSpenders: 14,
     conversion: 2.59,
     ppvRev: 2425.65, // 2243.16 chat + 182.49 mass
-    tipsRev: 646.16, 
-    transactions: 120, 
-    apc: 2.22, 
-    apv: 25.94, 
-    arppu: 57.64 
+    tipsRev: 816.16, // 646.16 CRM + 170.00 PP
+    transactions: 123, // 120 CRM + 3 PP
+    apc: 2.28, 
+    apv: 26.69, 
+    arppu: 60.79 
   },
   { 
     monthKey: '2026-12', 
-    week: '1–21 Дек', 
+    week: '1–21 Дек (с PP)', 
     accountId: '47892', 
     modelName: 'Lolly (1lollyhere)', 
-    totalRevenue: 1402.08, 
+    totalRevenue: 1477.91, // 1,402.08 CRM + 75.83 PP
     plan: 3250.00, 
-    goalProgressPct: 43.14, 
-    goalStatusPct: -24.60, 
-    runRate: 2202.59, 
+    goalProgressPct: 45.47, 
+    goalStatusPct: -22.27, 
+    runRate: 2314.53, 
     newFans: 579, 
     spenders: 54, 
     newSpenders: 15,
     conversion: 2.66,
     ppvRev: 1044.80, // 934.11 chat + 110.69 mass
-    tipsRev: 266.40, 
-    transactions: 147, 
-    apc: 2.72, 
-    apv: 9.54, 
-    arppu: 25.96 
+    tipsRev: 342.23, // 266.40 CRM + 75.83 PP
+    transactions: 148, // 147 CRM + 1 PP
+    apc: 2.74, 
+    apv: 9.99, 
+    arppu: 27.37 
   },
   { 
     monthKey: '2026-12', 
