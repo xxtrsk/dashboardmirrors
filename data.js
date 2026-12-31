@@ -19,8 +19,9 @@ export const initialConfig = [
   { id: '4967', modelName: 'Lila (angelkiss)', page: 'angelkiss', chatters: ['hinata hyuga', 'Igor (Игорь)'] },
   { id: '77304', modelName: 'Eva Pinky (Fansly)', page: 'evapinky', chatters: ['karina @sanesskio'] },
   { id: '88101', modelName: 'Lolly (Fansly)', page: 'lollysunnery (Fansly)', chatters: [] },
-  { id: '88102', modelName: 'Medi (medisiren)', page: 'medisiren', chatters: [] },
-  { id: '88103', modelName: 'Medi (callmemedi)', page: 'callmemedi', chatters: [] }
+  { id: '88102', modelName: 'Анна (medisiren)', page: 'medisiren', chatters: [] },
+  { id: '88104', modelName: 'Анна (medi_siren)', page: 'medi_siren', chatters: [] },
+  { id: '88103', modelName: 'Анна (callmemedi)', page: 'callmemedi', chatters: [] }
 ];
 
 export const modelPlansByMonth = {
@@ -31,8 +32,9 @@ export const modelPlansByMonth = {
     { id: '4967', name: 'Lila (angelkiss)', plan: 1000, totalBonusPool: 20, teamBonusPool: 20, kpiBonusPool: 0, teamPct: '100%', accountId: '4967' },
     { id: '77304', name: 'Eva Pinky (Fansly)', plan: 1500, totalBonusPool: 30, teamBonusPool: 30, kpiBonusPool: 0, teamPct: '100%', accountId: '77304' },
     { id: '88101', name: 'Lolly (Fansly)', plan: 500, totalBonusPool: 10, teamBonusPool: 10, kpiBonusPool: 0, teamPct: '100%', accountId: '88101' },
-    { id: '88102', name: 'Medi (medisiren)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88102' },
-    { id: '88103', name: 'Medi (callmemedi)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88103' }
+    { id: '88102', name: 'Анна (medisiren)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88102' },
+    { id: '88104', name: 'Анна (medi_siren)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88104' },
+    { id: '88103', name: 'Анна (callmemedi)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88103' }
   ],
   '2026-11': [
     { id: '39856', name: 'Lolly (Lollysunnery)', plan: 6000, totalBonusPool: 120, teamBonusPool: 120, kpiBonusPool: 0, teamPct: '100%', accountId: '39856' },
@@ -895,7 +897,7 @@ export const initialModelWeekly = [
     monthKey: '2026-12', 
     week: '1–21 Дек', 
     accountId: '88102', 
-    modelName: 'Medi (medisiren)', 
+    modelName: 'Анна (medisiren)', 
     totalRevenue: 35.99, 
     plan: 0.00, 
     goalProgressPct: 0, 
@@ -916,13 +918,34 @@ export const initialModelWeekly = [
     monthKey: '2026-12', 
     week: '1–21 Дек', 
     accountId: '88103', 
-    modelName: 'Medi (callmemedi)', 
+    modelName: 'Анна (callmemedi)', 
     totalRevenue: 0.00, 
     plan: 0.00, 
     goalProgressPct: 0, 
     goalStatusPct: 0, 
     runRate: 0.00, 
     newFans: 36, 
+    spenders: 0, 
+    newSpenders: 0,
+    conversion: 0.00,
+    ppvRev: 0.00, 
+    tipsRev: 0.00, 
+    transactions: 0, 
+    apc: 0.00, 
+    apv: 0.00, 
+    arppu: 0.00 
+  },
+  { 
+    monthKey: '2026-12', 
+    week: '1–21 Дек', 
+    accountId: '88104', 
+    modelName: 'Анна (medi_siren)', 
+    totalRevenue: 0.00, 
+    plan: 0.00, 
+    goalProgressPct: 0, 
+    goalStatusPct: 0, 
+    runRate: 0.00, 
+    newFans: 0, 
     spenders: 0, 
     newSpenders: 0,
     conversion: 0.00,

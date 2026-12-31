@@ -41,8 +41,9 @@ export const FINANCE_MODELS = [
   'Lila (angelkiss)',
   'Eva Pinky (Fansly)',
   'Lolly (Fansly)',
-  'Medi (medisiren)',
-  'Medi (callmemedi)',
+  'Анна (medisiren)',
+  'Анна (medi_siren)',
+  'Анна (callmemedi)',
   'PayPal',
   'Agency Core (Общие)'
 ];
@@ -59,18 +60,18 @@ export const FINANCE_PROJECTS = [
   {
     id: 'lila',
     name: 'Проект Lila (angelkiss)',
-    shortName: '🌸 Lila (OF)',
+    shortName: 'Lila (OF)',
     subtitle: 'Lila (angelkiss) — OnlyFans',
     color: '#38bdf8',
     modelIds: ['lila']
   },
   {
-    id: 'medi',
-    name: 'Проект Medi',
-    shortName: 'Medi (OF)',
-    subtitle: 'medisiren · callmemedi — OnlyFans',
-    color: '#10b981',
-    modelIds: ['medisiren', 'callmemedi']
+    id: 'anna',
+    name: 'Проект Анна',
+    shortName: 'Анна (OF)',
+    subtitle: 'medisiren · medi_siren · callmemedi — OnlyFans',
+    color: '#6e3b54',
+    modelIds: ['medisiren', 'medi_siren', 'callmemedi']
   }
 ];
 
@@ -726,8 +727,9 @@ class FinanceManager {
       { id: 'fansly', accountId: '77304', name: 'Eva Pinky (Fansly)', shortName: 'Eva Fansly', matchKeys: ['eva pinky', 'evapinky', '77304'] },
       { id: 'lolly_fansly', accountId: '88101', name: 'Lolly (Fansly)', shortName: 'Lolly Fansly', matchKeys: ['lolly (fansly)', 'lolly fansly', '88101'] },
       { id: 'lila', accountId: '4967', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '4967', '49015'] },
-      { id: 'medisiren', accountId: '88102', name: 'Medi (medisiren)', shortName: 'Medi (siren)', matchKeys: ['medisiren', '88102'] },
-      { id: 'callmemedi', accountId: '88103', name: 'Medi (callmemedi)', shortName: 'Medi (callme)', matchKeys: ['callmemedi', '88103'] },
+      { id: 'medisiren', accountId: '88102', name: 'Анна (medisiren)', shortName: 'Анна (medisiren)', matchKeys: ['medisiren', '88102'] },
+      { id: 'medi_siren', accountId: '88104', name: 'Анна (medi_siren)', shortName: 'Анна (medi_siren)', matchKeys: ['medi_siren', '88104'] },
+      { id: 'callmemedi', accountId: '88103', name: 'Анна (callmemedi)', shortName: 'Анна (callmemedi)', matchKeys: ['callmemedi', '88103'] },
       { id: 'paypal', name: 'PayPal', shortName: 'PayPal', matchKeys: ['paypal', 'пейпал'] }
     ];
 
@@ -1521,8 +1523,9 @@ export function initFinanceModule() {
       { id: 'fansly', accountId: '77304', name: 'Eva Pinky (Fansly)', shortName: 'Eva Fansly', matchKeys: ['eva pinky', 'evapinky', '77304'] },
       { id: 'lolly_fansly', accountId: '88101', name: 'Lolly (Fansly)', shortName: 'Lolly Fansly', matchKeys: ['lolly (fansly)', 'lolly fansly', '88101'] },
       { id: 'lila', accountId: '4967', name: 'Lila (angelkiss)', shortName: 'Lila', matchKeys: ['lila', 'angelkiss', '4967', '49015'] },
-      { id: 'medisiren', accountId: '88102', name: 'Medi (medisiren)', shortName: 'Medi (siren)', matchKeys: ['medisiren', '88102'] },
-      { id: 'callmemedi', accountId: '88103', name: 'Medi (callmemedi)', shortName: 'Medi (callme)', matchKeys: ['callmemedi', '88103'] },
+      { id: 'medisiren', accountId: '88102', name: 'Анна (medisiren)', shortName: 'Анна (medisiren)', matchKeys: ['medisiren', '88102'] },
+      { id: 'medi_siren', accountId: '88104', name: 'Анна (medi_siren)', shortName: 'Анна (medi_siren)', matchKeys: ['medi_siren', '88104'] },
+      { id: 'callmemedi', accountId: '88103', name: 'Анна (callmemedi)', shortName: 'Анна (callmemedi)', matchKeys: ['callmemedi', '88103'] },
       { id: 'paypal', name: 'PayPal', shortName: 'PayPal', matchKeys: ['paypal', 'пейпал'] }
     ];
 
@@ -1610,14 +1613,22 @@ export function initFinanceModule() {
       if (totalModelsPool > 0) s.costsModel += totalModelsPool * revShare;
     });
 
-    // Сплит общих расходов агентства (Agency costs USDT) поровну на 5 активных анкет (без PayPal)
-    const modelCount = matrixModels.filter(m => m.id !== 'paypal').length;
+    const decNewIds = ['lolly_fansly', 'medisiren', 'medi_siren', 'callmemedi'];
+    const isEligibleForSplit = m => {
+      if (m.id === 'paypal') return false;
+      if (selectedPeriod && selectedPeriod !== 'all' && selectedPeriod <= '2026-11' && decNewIds.includes(m.id)) {
+        const s = stats[m.name];
+        return (s.earned + s.costsModel + s.costsMarketing + s.costsFees) > 0;
+      }
+      return true;
+    };
+    const modelCount = matrixModels.filter(isEligibleForSplit).length;
     const agencyPerModel = modelCount > 0 ? totalAgencyOverhead / modelCount : 0;
 
     // Итоговые расчеты по каждой анкете
     matrixModels.forEach(m => {
       const s = stats[m.name];
-      s.agencyCosts = m.id === 'paypal' ? 0 : agencyPerModel;
+      s.agencyCosts = isEligibleForSplit(m) ? agencyPerModel : 0;
       s.costsAll = s.costsModel + s.costsOperators + s.costsMarketing + s.costsFees + s.agencyCosts;
       s.gmp = s.earned - s.costsAll;
       s.costsAllPct = s.earned > 0 ? (s.costsAll / s.earned) * 100 : 0;
@@ -2347,9 +2358,10 @@ export function initFinanceModule() {
         ${(() => {
           const periodTxs = manager.getFiltered() || [];
           const channels = [
-            { label: 'OnlyFans Полина (3 анкеты)', match: t => !/lila|fansly/i.test(t.model || '') && !/paypal|пейпал|прочий/i.test((t.category || '') + ' ' + (t.desc || '')) },
+            { label: 'OnlyFans Полина (3 анкеты)', match: t => !/lila|fansly|анна|anna|medi/i.test(t.model || '') && !/paypal|пейпал|прочий/i.test((t.category || '') + ' ' + (t.desc || '')) },
+            { label: 'OnlyFans Анна (3 анкеты)', match: t => /анна|anna|medi/i.test(t.model || '') },
             { label: 'OnlyFans Lila (angelkiss)', match: t => /lila/i.test(t.model || '') },
-            { label: 'Fansly Eva Pinky (минус комса и 35%)', match: t => /fansly/i.test(t.model || '') },
+            { label: 'Fansly (минус комса и 35%)', match: t => /fansly/i.test(t.model || '') },
             { label: 'PayPal', match: t => /paypal|пейпал|прочий/i.test((t.category || '') + ' ' + (t.desc || '')) }
           ];
           const isPlatFee = t => t.type === 'Расход' && /комисси/i.test(t.category || '') && !/agency/i.test(t.model || '');
