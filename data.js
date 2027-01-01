@@ -26,15 +26,15 @@ export const initialConfig = [
 
 export const modelPlansByMonth = {
   '2026-12': [
-    { id: '39856', name: 'Lolly (Lollysunnery)', plan: 6000, totalBonusPool: 120, teamBonusPool: 120, kpiBonusPool: 0, teamPct: '100%', accountId: '39856' },
-    { id: '47892', name: 'Lolly (1lollyhere)', plan: 3250, totalBonusPool: 65, teamBonusPool: 65, kpiBonusPool: 0, teamPct: '100%', accountId: '47892' },
-    { id: '30201', name: 'Eva Blush', plan: 4800, totalBonusPool: 96, teamBonusPool: 96, kpiBonusPool: 0, teamPct: '100%', accountId: '30201' },
-    { id: '4967', name: 'Lila (angelkiss)', plan: 1000, totalBonusPool: 20, teamBonusPool: 20, kpiBonusPool: 0, teamPct: '100%', accountId: '4967' },
-    { id: '77304', name: 'Eva Pinky (Fansly)', plan: 1500, totalBonusPool: 30, teamBonusPool: 30, kpiBonusPool: 0, teamPct: '100%', accountId: '77304' },
-    { id: '88101', name: 'Lolly (Fansly)', plan: 500, totalBonusPool: 10, teamBonusPool: 10, kpiBonusPool: 0, teamPct: '100%', accountId: '88101' },
-    { id: '88102', name: 'Анна (medisiren)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88102' },
-    { id: '88104', name: 'Анна (medi_siren)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88104' },
-    { id: '88103', name: 'Анна (callmemedi)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '100%', accountId: '88103' }
+    { id: '39856', name: 'Lolly (Lollysunnery)', plan: 6000, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '0%', accountId: '39856' },
+    { id: '47892', name: 'Lolly (1lollyhere)', plan: 3250, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '0%', accountId: '47892' },
+    { id: '30201', name: 'Eva Blush', plan: 4800, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '0%', accountId: '30201' },
+    { id: '4967', name: 'Lila (angelkiss)', plan: 1000, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '0%', accountId: '4967' },
+    { id: '77304', name: 'Eva Pinky (Fansly)', plan: 1500, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '0%', accountId: '77304' },
+    { id: '88101', name: 'Lolly (Fansly)', plan: 500, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '0%', accountId: '88101' },
+    { id: '88102', name: 'Анна (medisiren)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '0%', accountId: '88102' },
+    { id: '88104', name: 'Анна (medi_siren)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '0%', accountId: '88104' },
+    { id: '88103', name: 'Анна (callmemedi)', plan: 0, totalBonusPool: 0, teamBonusPool: 0, kpiBonusPool: 0, teamPct: '0%', accountId: '88103' }
   ],
   '2026-11': [
     { id: '39856', name: 'Lolly (Lollysunnery)', plan: 6000, totalBonusPool: 120, teamBonusPool: 120, kpiBonusPool: 0, teamPct: '100%', accountId: '39856' },
