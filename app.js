@@ -1,4 +1,4 @@
-import { availableMonths, initialConfig, initialModels, initialKPISettings, initialChatterWeekly, initialModelWeekly, modelPlansByMonth, kpiSettingsByMonth } from './data.js';
+import { availableMonths, initialConfig, initialModels, initialKPISettings, initialChatterWeekly, initialModelWeekly, modelPlansByMonth, kpiSettingsByMonth, unallocatedPayPalByMonth } from './data.js';
 import { setupExcelConverter } from './converter.js';
 import { initFinanceModule } from './finance.js';
 
@@ -179,7 +179,9 @@ function renderHeaderInfo() {
 
   const cardTitleEl = document.getElementById('dash-card-title-revenue');
   if (cardTitleEl) {
-    if (state.selectedMonthKey === '2026-11') {
+    if (state.selectedMonthKey === '2026-12') {
+      cardTitleEl.textContent = daysPassed >= 31 ? `Итоговая Выручка (1–31 Дек с PP)` : `Общая Выручка (1–${daysPassed} Дек)`;
+    } else if (state.selectedMonthKey === '2026-11') {
       cardTitleEl.textContent = daysPassed >= 30 ? `Итоговая Выручка (1–30 Ноя с PP)` : `Общая Выручка (1–${daysPassed} Ноя)`;
     } else if (state.selectedMonthKey === '2026-10') {
       cardTitleEl.textContent = `Итоговая Выручка (1–31 Окт)`;
@@ -190,7 +192,9 @@ function renderHeaderInfo() {
   const cardSubtextEl = document.getElementById('dash-card-subtext-revenue');
   if (cardSubtextEl) {
     if (state.selectedMonthKey === '2026-12') {
-      cardSubtextEl.innerHTML = `Текущая выручка за ${daysPassed} дн. Декабря по всем 8 анкетам (План $17.05k) <br><span style="color: var(--accent-purple); font-weight: 600;">(включая +$822.43 PayPal: Sunnery $576.60 + Blush $170.00 + 1lolly $75.83)</span>`;
+      cardSubtextEl.innerHTML = daysPassed >= 31
+        ? `Итоговая выручка за 31 дн. Декабря по всем анкетам <br><span style="color: var(--accent-purple); font-weight: 600;">(включая +$1,217.43 PayPal: $320 + $321.60 + $300.83 + $275 | План $17.05k — Выполнение 101.8%)</span>`
+        : `Текущая выручка за ${daysPassed} дн. Декабря по всем анкетам (План $17.05k)`;
     } else if (state.selectedMonthKey === '2026-11') {
       cardSubtextEl.innerHTML = daysPassed >= 30
         ? `Итоговая выручка за 30 дн. Ноября по всем 5 моделям <br><span style="color: var(--accent-purple); font-weight: 600;">(включая +$860.49 PayPal: Sunnery $585.49 + 1lolly $275.00 | План $16.6k | Факт $16,597.65 — Выполнение 100.0%)</span>`
@@ -214,7 +218,8 @@ function renderMainDashboard() {
 
   // Summary Metrics
   const grandPlan = models.reduce((acc, m) => acc + m.plan, 0);
-  const grandFact = models.reduce((acc, m) => acc + m.totalRevenue, 0);
+  const unallocPP = (unallocatedPayPalByMonth && unallocatedPayPalByMonth[state.selectedMonthKey]) || 0;
+  const grandFact = models.reduce((acc, m) => acc + m.totalRevenue, 0) + unallocPP;
   
   const { daysPassed, daysInMonth, isCurrent } = getDaysInfo(state.selectedMonthKey);
   const grandRunRate = daysPassed > 0 ? (grandFact / daysPassed) * daysInMonth : 0;
